@@ -121,7 +121,7 @@ Notes:
 ## Phase 4: Data layer and migration (branch `phase/04-data`)
 
 - [x] 1. `LightPOS.Data`, EF Core, initial migration, ADR 004
-- [ ] 2. Repositories, rollback on failure (A3)
+- [x] 2. Repositories, rollback on failure (A3)
 - [ ] 3. Configurable database location
 - [ ] 4. Legacy importer
 - [ ] 5. Seed the generic customer (F2)
@@ -134,6 +134,7 @@ Notes:
 - Plan change (2026-12-16): step 6 (switch the application to the new data layer, remove NHibernate and `DataManager`) moves to phase 6. The 32 `DataManager` calls sit in the forms, and phase 6 rewrites exactly those forms as presenters over the Core services; doing step 6 now would change every form twice. Phase 6 therefore ends with removing NHibernate, `DataManager` and `Backend`. Steps 1 to 5 and 7 do not depend on it.
 - Money is stored as integer cents and tax rates as basis points (ADR 004), so Core now refuses prices with more than two decimals and tax rates with more than four.
 - Step 1 (2026-12-16): `src/LightPOS.Data` with EF Core 10.0.16 on SQLite, persistence entities separate from the domain, migration `InitialSchema` (`docs/evidence/phase4/initial-schema.sql`), `dotnet-ef` 10.0.16 as a local tool (`dotnet-tools.json`). Migrations are marked as generated code. `tests/LightPOS.IntegrationTests` (9 schema tests: unique barcode and user name, check constraints, restricted deletes, money sorts by value) runs in the Linux CI job.
+- Step 2 (2026-12-16): repositories and `EfUnitOfWork`: the first write opens a transaction, repositories flush inside it so new rows get ids, `SaveChangesAsync` commits; a failure or a dispose without commit rolls everything back and clears the tracker (A3). `AddLightPosData` registers them per DI scope. 14 integration tests: the Core services on SQLite store and read users, categories, products, a sale with lines, time, cashier and payment, and the audit; selling a product twice keeps both sales (D2); a failed or abandoned unit leaves nothing.
 
 ## Phase 5: Payments and receipts
 

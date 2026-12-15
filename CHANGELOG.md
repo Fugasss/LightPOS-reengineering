@@ -67,6 +67,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `src/LightPOS.Data`: EF Core on SQLite with a versioned migration; money in integer cents, tax
   in basis points, time in UTC milliseconds; uniqueness, check constraints and restricted deletes in
   the schema. `tests/LightPOS.IntegrationTests` tests it on real database files.
+- Repositories and a unit of work on EF Core: a unit either commits completely or rolls back
+  completely (A3).
 
 ### Changed
 
