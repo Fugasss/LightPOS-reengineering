@@ -101,7 +101,7 @@ Notes:
 - [x] 1. `LightPOS.Core` with the domain types (A4)
 - [x] 2. Price parser and price calculator (F3, F4)
 - [x] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
-- [ ] 4. Application services with permissions and audit (S3, S6)
+- [x] 4. Application services with permissions and audit (S3, S6)
 - [x] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
 - [ ] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
 - [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts
@@ -115,6 +115,7 @@ Notes:
 - Step 5 before step 4 (2026-12-16): the services of step 4 need the interfaces, so they come first. `Abstractions`: `IClock`, `ICurrentUser`, `IPasswordHasher` (with a rehash result for phase 7), `IPaymentGateway` (amount, currency, idempotency key; no card data), `IReceiptPrinter`, `IUnitOfWork` and one repository per aggregate plus `IAuditLog`. `Result`/`ServiceError` carry expected failures. The tests get an in-memory store that stages writes until `SaveChangesAsync`, like a transaction.
 - Step 4, split in three commits (2026-12-16). Part 1: `Authorizer` (re-reads the signed-in user on every call), `AuditWriter`, `AuthenticationService` (same error for unknown user and wrong password, failed attempts audited, rehash of old hashes), `UserService` (create, update, deactivate; first administrator only on first run; last active administrator protected; no self-deactivation; every change audited, S6). `User` became immutable so that a failed save leaves nothing behind. 114 unit tests pass.
   Part 2: `CatalogService` (products and categories; each change checks its permission and is audited with the saved values, F6; duplicate barcode refused before writing, F8; a category in use cannot be removed). 135 unit tests pass.
+  Part 3: `SaleService` (cash and card; DoSale and PrintReceipt checked, S3; a declined or failed payment stores nothing and never touches the cart; every sale audited, S6). 144 unit tests pass. The card path is a first version; phase 5 adds timeouts and status queries.
 
 ## Phase 4: Data layer and migration
 
