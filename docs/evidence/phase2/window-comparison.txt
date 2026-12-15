@@ -1,0 +1,10 @@
+# Window comparison, .NET Framework 4.8 (phase 0) against .NET 10 with explicit DPI mode and default font
+# Both captured with PrintWindow at 2560x1440, 100 % scaling, fresh database (first-run window).
+# Compared every second pixel in both directions with System.Drawing.Bitmap.GetPixel.
+baseline: docs/evidence/phase0/first-run-window.png (2560x1440)
+after:    docs/evidence/phase2/net10-first-run-window.png (2560x1440)
+differing sampled pixels: 831 of 921600
+bounding box of the differences: (968,560)-(1594,588)
+that box is the user name text box; on .NET 10 its text is selected (focus), on the baseline it is not.
+Not compared: the login screen (the baseline is the owner's screenshot with a different user list) and
+every window behind the login; they are in the manual checklist of the phase 2 pull request.

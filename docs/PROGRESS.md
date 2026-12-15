@@ -71,7 +71,7 @@ Notes:
 - [x] 4. SDK-style projects, central package management, lock files
 - [x] 5. Package upgrades, `docs/migration_log.md`
 - [x] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
-- [ ] 7. Default font and DPI mode, compare windows with the baseline
+- [x] 7. Default font and DPI mode, compare windows with the baseline
 - [ ] 8. Nullable reference types, analyzers, NuGet audit
 - [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
 
@@ -91,6 +91,8 @@ Notes:
 - Step 5 (2026-12-16): JetBrains.Annotations, System.Data.SQLite.Core and the NHibernate group updated, one commit each (`docs/migration_log.md`). `dotnet list package --vulnerable --include-transitive` reports no vulnerable package (`docs/evidence/phase2/vulnerable-packages.txt`). It first failed on `SharedResources.shproj`, a shared project that only the Visual Studio MSBuild can load; the project only listed images as content that was never copied, so it was removed from the solution and the images stay where they are. dot-net-transitions has no newer version and is replaced in step 6.
 
 - Step 6 (2026-12-16): split in two commits: `dot-net-transitions` replaced by `EaseAnimation` on net48 first, then all projects moved to `net10.0-windows` in one commit (a net48 project cannot reference a net10 one, so the vendored library moves with the rest). `Backend` is `net10.0-windows` too, because it still uses WinForms (A4); `net10.0` comes with `LightPOS.Core` in phase 3. Changes needed: SDK-generated `[SupportedOSPlatform("windows")]` next to the hand-written `AssemblyInfo.cs` (CA1416), WFO1000 set to suggestion for the legacy controls (default serialisation, as on .NET Framework), `MethodInvoker` alias, and the two security tests that used CodeDom and `BinaryFormatter`, which .NET 10 does not have. 58 tests pass; the start check passes; the first-run window looks as on .NET Framework (`docs/evidence/phase2/net10-first-run-window.png`); the fixture generator gives the same output.
+
+- Step 7 (2026-12-16): `Program.Main` sets `HighDpiMode.DpiUnaware` and Microsoft Sans Serif 8.25, the .NET Framework defaults of this application. The first-run window differs from the phase 0 capture only in the selection of the user name text (`docs/evidence/phase2/window-comparison.txt`). The other windows need a login and are in the owner's manual checklist.
 
 ## Phase 3: Core
 

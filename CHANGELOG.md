@@ -50,6 +50,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- The application sets its DPI mode (unaware) and default font (Microsoft Sans Serif 8.25)
+  explicitly, so that the layout stays as on .NET Framework.
 - The application, the backend, the vendored UI library and the tests run on .NET 10
   (`net10.0-windows`). A build needs the .NET 10 Desktop Runtime instead of .NET Framework.
 - NHibernate 4.1.1 to 5.7.1 (GHSA-fg4q-ccq8-3r5q), FluentNHibernate 2.0.3 to 3.5.0,

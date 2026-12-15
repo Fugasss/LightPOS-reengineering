@@ -4,6 +4,7 @@
 //
 
 using System;
+using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using NickAc.LightPOS.Backend.Currency;
@@ -23,6 +24,12 @@ namespace NickAc.LightPOS.Frontend
         [STAThread]
         private static void Main()
         {
+            // Keep the layout of .NET Framework 4.8, which the forms were designed for: no DPI
+            // awareness (the application had no manifest) and Microsoft Sans Serif 8.25 as the
+            // default font. .NET 10 would otherwise use system DPI awareness and Segoe UI 9, which
+            // changes the size of every control that does not set its own font.
+            Application.SetHighDpiMode(HighDpiMode.DpiUnaware);
+            Application.SetDefaultFont(new Font(new FontFamily("Microsoft Sans Serif"), 8.25f));
 
             // Payment methods are listed here; nothing is discovered from the working directory (S2).
             GlobalStorage.CurrencyManager = new CurrencyManager(new AbstractCurrency[] { new MoneyCurrencyImpl() });
