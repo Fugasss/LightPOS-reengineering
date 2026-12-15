@@ -2,11 +2,11 @@
 # exit code: 0
 
 Running tests from tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64)
-tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64) passed (3s 869ms)
+tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64) passed (7s 493ms)
 
 Test run summary: Passed!
-  total: 35
+  total: 47
   failed: 0
-  succeeded: 35
+  succeeded: 47
   skipped: 0
-  duration: 4s 183ms
+  duration: 7s 813ms

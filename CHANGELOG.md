@@ -38,7 +38,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `.github/workflows/ci.yml`: builds the solution on `windows-latest` for every push and pull
   request; actions are pinned to commit SHAs.
 - `tests/LightPOS.Legacy.Tests`: characterisation tests of the legacy backend (login, permissions,
-  prices, catalogue, audit). Each test uses its own database in a temporary folder.
+  prices, catalogue, audit, sales, user removal and the session wrapper). Each test uses its own
+  database in a temporary folder.
 - `global.json`: pins the .NET SDK and selects Microsoft.Testing.Platform for `dotnet test`.
 
 ### Changed
