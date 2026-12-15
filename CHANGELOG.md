@@ -89,6 +89,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Removed
 
+- `SharedResources.shproj`: a shared project that only listed images; the dotnet CLI cannot load it.
+  The images stay in `SharedResources/`.
 - `LightBankBackend`, which no project used and which did not compile, the unused card reader
   wrapper `MioReaderWrapper` and the unused `Money` class (ADR 008).
 - The settings manager: it found no setting holder and loaded and saved nothing. Newtonsoft.Json,

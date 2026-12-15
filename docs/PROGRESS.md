@@ -69,7 +69,7 @@ Notes:
 - [x] 2. Explicit list of payment methods instead of MEF (S2)
 - [x] 3. Remove unused projects and classes (A6, ADR 008)
 - [x] 4. SDK-style projects, central package management, lock files
-- [ ] 5. Package upgrades, `docs/migration_log.md`
+- [x] 5. Package upgrades, `docs/migration_log.md`
 - [ ] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
 - [ ] 7. Default font and DPI mode, compare windows with the baseline
 - [ ] 8. Nullable reference types, analyzers, NuGet audit
@@ -87,6 +87,8 @@ Notes:
 - Step 4 (2026-12-16): all projects are SDK-style on net48 with `PackageReference`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig` and `packages.lock.json`. Everything builds with `dotnet build`; Visual Studio MSBuild is no longer needed, and the test project is back in `LightPOS.sln`. Same package versions as before; unused packages dropped (NHibernate.Mapping.Attributes, System.Data.SQLite.Linq, Transitions in Backend). Added System.Resources.Extensions, which the .NET SDK needs to embed the forms' images. The vendored library changed in the same commit, against the plan's "separate commits" rule, because no intermediate state builds: old-style projects cannot reference an SDK-style one with MSBuild 17. `AssemblyVersion("1.0.0.*")` became `1.0.0.0` (wildcards break deterministic builds; phase 9 sets the version). The unused older copy of `ProductListBoxDrawHandler.cs`, never compiled, is deleted because the SDK would compile it and it duplicates a class. The fixture generator is now `tests/fixtures/legacy/CreateLegacyFixture.csproj`; its output is unchanged. `scripts/metrics.ps1` now builds with the dotnet CLI, so the "after" build figures come from a different MSBuild than the baseline (17.14 from Visual Studio); `evaluation.md` must say so.
 
 - Step 5, split (2026-12-16): the NHibernate 5 upgrade failed 22 characterisation tests with `ObjectDisposedException`: NHibernate 5 refuses a disposed session factory, which the legacy code disposed after every call (A3). The plan put the A3 fix in phase 4.2; the part that keeps the factory open is moved before the upgrade, as its own commit with a test that failed for the right reason (`docs/evidence/phase2/a3-failing-test.txt`). The commit-after-failure part of A3 stays for phase 4.2.
+
+- Step 5 (2026-12-16): JetBrains.Annotations, System.Data.SQLite.Core and the NHibernate group updated, one commit each (`docs/migration_log.md`). `dotnet list package --vulnerable --include-transitive` reports no vulnerable package (`docs/evidence/phase2/vulnerable-packages.txt`). It first failed on `SharedResources.shproj`, a shared project that only the Visual Studio MSBuild can load; the project only listed images as content that was never copied, so it was removed from the solution and the images stay where they are. dot-net-transitions has no newer version and is replaced in step 6.
 
 ## Phase 3: Core
 

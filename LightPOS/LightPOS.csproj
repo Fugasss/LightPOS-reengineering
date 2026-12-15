@@ -70,8 +70,6 @@
     </Compile>
   </ItemGroup>
 
-  <Import Project="..\SharedResources\SharedResources.projitems" Label="Shared" />
-
   <Target Name="DeleteDatabaseForDebugNoDB" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug-NoDB'">
     <Delete Files="$(OutDir)POS.db" />
   </Target>
