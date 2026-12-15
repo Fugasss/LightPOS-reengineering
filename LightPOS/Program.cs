@@ -7,6 +7,7 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using LightPOS.Data;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NickAc.LightPOS.Backend.Data;
@@ -33,7 +34,10 @@ namespace NickAc.LightPOS.Frontend
             Application.SetDefaultFont(new Font(new FontFamily("Microsoft Sans Serif"), 8.25f));
 
             var builder = Host.CreateApplicationBuilder();
-            builder.Services.AddLightPos();
+            var databasePath = DatabaseLocation.Resolve(
+                builder.Configuration[DatabaseLocation.ConfigurationKey],
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+            builder.Services.AddLightPos(databasePath);
             using var host = builder.Build();
 
             // The legacy forms still read the payment methods from GlobalStorage; they get the

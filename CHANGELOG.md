@@ -69,6 +69,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   the schema. `tests/LightPOS.IntegrationTests` tests it on real database files.
 - Repositories and a unit of work on EF Core: a unit either commits completely or rolls back
   completely (A3).
+- The location of the new database is configurable (`Database:Path`, for example the environment
+  variable `Database__Path`); the default is `%LOCALAPPDATA%\LightPOS\LightPOS.db`.
 
 ### Changed
 
