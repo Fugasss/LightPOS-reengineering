@@ -53,6 +53,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   decimals; lines are rounded to cents and a product without a category is not taxed (F3, F4).
 - `Cart`, `Sale`, `SaleLine` and `Payment` in Core: a sale keeps a snapshot of every line, the
   quantity, the UTC time, the cashier and the payment (D1 to D3).
+- Interfaces in Core for repositories, unit of work, clock, current user, password hashing, card
+  payments and receipts, and a `Result` type for expected failures.
 
 ### Changed
 
