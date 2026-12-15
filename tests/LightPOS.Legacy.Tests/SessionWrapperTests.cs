@@ -30,25 +30,18 @@ namespace LightPOS.Legacy.Tests
         }
 
         [Fact]
-        public void Legacy_SessionWrapper_ClosesTheSharedSessionFactory()
+        public void SharedSessionFactory_StaysOpenAfterUse()
         {
             var shared = DataManager.SessionFactory;
-            Assert.False(shared.IsClosed);
 
+            // One call through SessionTransactionWrapper and one through a using block of DataManager.
             DataManager.AddCategory(new Category { Name = "Drinks" });
+            DataManager.GetProducts();
 
-            Assert.True(shared.IsClosed);
-        }
-
-        [Fact]
-        public void Legacy_ClosedSessionFactory_IsStillUsedAndStillWorks()
-        {
-            DataManager.AddCategory(new Category { Name = "First" });
-            Assert.True(DataManager.SessionFactory.IsClosed);
-
-            DataManager.AddCategory(new Category { Name = "Second" });
-
-            Assert.Equal(2, DataManager.GetCategories().Count);
+            // A3: both used to dispose the factory that every later call shares. NHibernate 4
+            // tolerated it; NHibernate 5 throws ObjectDisposedException on the next call.
+            Assert.False(shared.IsClosed);
+            Assert.Single(DataManager.GetCategories());
         }
     }
 }

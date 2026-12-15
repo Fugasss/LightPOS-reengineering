@@ -1,0 +1,26 @@
+# dotnet test --solution LightPOS.sln -c Release, with the new A3 test and the old session handling
+
+LightPOS\LightPOS.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q [LightPOS.sln]
+Backend\Backend.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q [LightPOS.sln]
+tests\LightPOS.Legacy.Tests\LightPOS.Legacy.Tests.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q [LightPOS.sln]
+tests\LightPOS.Legacy.Tests\LightPOS.Legacy.Tests.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q
+Backend\Backend.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q
+LightPOS\LightPOS.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q
+Backend\Utils\Extensions.cs(113,30): warning CS0168: The variable 'ex' is declared but never used [Backend\Backend.csproj]
+Running tests from tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64)
+failed LightPOS.Legacy.Tests.SessionWrapperTests.SharedSessionFactory_StaysOpenAfterUse (1s 493ms)
+  from tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64)
+  Assert.False() Failure
+  Expected: False
+  Actual:   True
+tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64) failed with 1 error(s) (6s 172ms)
+Exit code: 2
+  Standard output: Loaded Money Currency!
+
+Test run summary: Failed!
+  total: 53
+  failed: 1
+  succeeded: 52
+  skipped: 0
+  duration: 6s 628ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

@@ -79,6 +79,11 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - Payment methods are listed in `Program.Main` instead of being discovered with MEF in every
   assembly of the working directory. A DLL placed next to the application was loaded and run (S2).
 
+### Fixed
+
+- The shared NHibernate session factory is no longer disposed after every database call. NHibernate 4
+  ignored it; NHibernate 5 throws (A3, first part).
+
 ### Removed
 
 - `LightBankBackend`, which no project used and which did not compile, the unused card reader

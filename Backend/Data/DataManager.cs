@@ -164,15 +164,12 @@ namespace NickAc.LightPOS.Backend.Data
         public static IList<User> GetUsersWithSales()
         {
             IList<User> users;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    users = session
-                        .QueryOver<User>()
-                        .Fetch(u => u.Sales).Eager
-                        .List();
-                }
+                users = session
+                    .QueryOver<User>()
+                    .Fetch(u => u.Sales).Eager
+                    .List();
             }
 
             return users;
@@ -182,17 +179,14 @@ namespace NickAc.LightPOS.Backend.Data
         public static User GetUserWithActions(int id)
         {
             User user;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    user = session
-                        .QueryOver<User>()
-                        .Fetch(u => u.Actions).Eager
-                        .Where(u => u.UserId == id)
-                        .List()
-                        .FirstOrDefault();
-                }
+                user = session
+                    .QueryOver<User>()
+                    .Fetch(u => u.Actions).Eager
+                    .Where(u => u.UserId == id)
+                    .List()
+                    .FirstOrDefault();
             }
 
             return user;
@@ -202,17 +196,14 @@ namespace NickAc.LightPOS.Backend.Data
         public static User GetUserWithSales(int id)
         {
             User user;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    user = session
-                        .QueryOver<User>()
-                        .Fetch(u => u.Sales).Eager
-                        .Where(u => u.UserId == id)
-                        .List()
-                        .FirstOrDefault();
-                }
+                user = session
+                    .QueryOver<User>()
+                    .Fetch(u => u.Sales).Eager
+                    .Where(u => u.UserId == id)
+                    .List()
+                    .FirstOrDefault();
             }
 
             return user;
@@ -222,15 +213,12 @@ namespace NickAc.LightPOS.Backend.Data
         public static IList<User> GetUsersWithActions()
         {
             IList<User> users;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    users = session
-                        .QueryOver<User>()
-                        .Fetch(u => u.Actions).Eager
-                        .List();
-                }
+                users = session
+                    .QueryOver<User>()
+                    .Fetch(u => u.Actions).Eager
+                    .List();
             }
 
             return users;
@@ -247,57 +235,45 @@ namespace NickAc.LightPOS.Backend.Data
             };
             freshUser.Actions.Add(action);
 
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
-                    {
-                        session.SaveOrUpdate(action);
-                        if (!NHibernateUtil.IsInitialized(freshUser.Actions))
-                            NHibernateUtil.Initialize(freshUser.Actions);
-                        session.SaveOrUpdate(freshUser);
-                        trans.Commit();
-                    }
+                    session.SaveOrUpdate(action);
+                    if (!NHibernateUtil.IsInitialized(freshUser.Actions))
+                        NHibernateUtil.Initialize(freshUser.Actions);
+                    session.SaveOrUpdate(freshUser);
+                    trans.Commit();
                 }
             }
         }
 
         public static Product GetProduct(int id)
         {
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    var product = session.QueryOver<Product>()
-                        .Fetch(p => p.Category).Eager
-                        .Where(x => x.Id == id).List().FirstOrDefault();
-                    return product;
-                }
+                var product = session.QueryOver<Product>()
+                    .Fetch(p => p.Category).Eager
+                    .Where(x => x.Id == id).List().FirstOrDefault();
+                return product;
             }
         }
 
         public static Product GetProduct(string barcode)
         {
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    var product = session.QueryOver<Product>().Where(x => x.Barcode == barcode).List().FirstOrDefault();
-                    return product;
-                }
+                var product = session.QueryOver<Product>().Where(x => x.Barcode == barcode).List().FirstOrDefault();
+                return product;
             }
         }
 
         public static IList<Product> GetProducts()
         {
             IList<Product> list;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
-                {
-                    list = session.QueryOver<Product>().Fetch(p => p.Category).Eager.List();
-                }
+                list = session.QueryOver<Product>().Fetch(p => p.Category).Eager.List();
             }
 
             return list;
@@ -328,30 +304,24 @@ namespace NickAc.LightPOS.Backend.Data
 
         public static void RemoveCategory(Category c)
         {
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
-                    {
-                        session.Delete(c);
-                        trans.Commit();
-                    }
+                    session.Delete(c);
+                    trans.Commit();
                 }
             }
         }
 
         public static void RemoveProduct(Product p)
         {
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
-                    {
-                        session.Delete(p);
-                        trans.Commit();
-                    }
+                    session.Delete(p);
+                    trans.Commit();
                 }
             }
         }
@@ -359,15 +329,12 @@ namespace NickAc.LightPOS.Backend.Data
 
         public static void RemoveUser(User u)
         {
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
-                    {
-                        session.Delete(u);
-                        trans.Commit();
-                    }
+                    session.Delete(u);
+                    trans.Commit();
                 }
             }
         }
@@ -375,19 +342,16 @@ namespace NickAc.LightPOS.Backend.Data
         public static void RemoveUserSales(User u)
         {
             if (u.Sales.Count == 0) return;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
+                    u.Sales.All(x =>
                     {
-                        u.Sales.All(x =>
-                        {
-                            session.Delete(x);
-                            return true;
-                        });
-                        trans.Commit();
-                    }
+                        session.Delete(x);
+                        return true;
+                    });
+                    trans.Commit();
                 }
             }
         }
@@ -395,19 +359,16 @@ namespace NickAc.LightPOS.Backend.Data
         public static void RemoveUserActions(User u)
         {
             if (u.Actions.Count == 0) return;
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
+                    u.Actions.All(x =>
                     {
-                        u.Actions.All(x =>
-                        {
-                            session.Delete(x);
-                            return true;
-                        });
-                        trans.Commit();
-                    }
+                        session.Delete(x);
+                        return true;
+                    });
+                    trans.Commit();
                 }
             }
         }
@@ -421,15 +382,12 @@ namespace NickAc.LightPOS.Backend.Data
 
         public static void RemoveProduct(int productId)
         {
-            using (var sf = SessionFactory)
+            using (var session = SessionFactory.OpenSession())
             {
-                using (var session = sf.OpenSession())
+                using (var trans = session.BeginTransaction())
                 {
-                    using (var trans = session.BeginTransaction())
-                    {
-                        session.Delete("from Product p where p.ID = ?", productId, NHibernateUtil.Int32);
-                        trans.Commit();
-                    }
+                    session.Delete("from Product p where p.ID = ?", productId, NHibernateUtil.Int32);
+                    trans.Commit();
                 }
             }
         }
