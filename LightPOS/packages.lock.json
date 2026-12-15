@@ -16,9 +16,12 @@
       },
       "System.Data.SQLite.Core": {
         "type": "Direct",
-        "requested": "[1.0.108, )",
-        "resolved": "1.0.108",
-        "contentHash": "BwfMIy9q4OBRCKlAPMOfu2SuVm/5sfHHCqIWqT9n3U4ytmv9vXSXIkpntmYACBbwcTFh1tqcoJPSLKFOsD5ruA=="
+        "requested": "[1.0.119, )",
+        "resolved": "1.0.119",
+        "contentHash": "bhQB8HVtRA+OOYw8UTD1F1kU+nGJ0/OZvH1JmlVUI4bGvgVEWeX1NcHjA765NvUoRVuCPlt8PrEpZ1thSsk1jg==",
+        "dependencies": {
+          "Stub.System.Data.SQLite.Core.NetFramework": "[1.0.119]"
+        }
       },
       "System.Resources.Extensions": {
         "type": "Direct",
@@ -34,6 +37,11 @@
         "type": "Transitive",
         "resolved": "6.0.0",
         "contentHash": "GI4jcoi6eC9ZhNOQylIBaWOQjyGaR8T6N3tC1u8p3EXfndLCVNNWa+Zp+ocjvvS3kNBN09Zma2HXL0ezO0dRfw=="
+      },
+      "Stub.System.Data.SQLite.Core.NetFramework": {
+        "type": "Transitive",
+        "resolved": "1.0.119",
+        "contentHash": "8b4SbSXAxXJ8tfn6bnBu0m+HXMZvkE+BfogUKITRFm+snxfT5BTK7fLZaAsNoFX8DkBBjtCEDd+ajWkcyu55QA=="
       },
       "System.Buffers": {
         "type": "Transitive",
@@ -100,7 +108,7 @@
           "JetBrains.Annotations": "[2026.2.0, )",
           "ModernUIDoneRight": "[1.0.0, )",
           "NHibernate": "[4.1.1.4000, )",
-          "System.Data.SQLite.Core": "[1.0.108, )"
+          "System.Data.SQLite.Core": "[1.0.119, )"
         }
       },
       "modernuidoneright": {

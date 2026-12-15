@@ -11,7 +11,7 @@
     <PackageVersion Include="Iesi.Collections" Version="4.0.2" />
     <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
     <PackageVersion Include="NHibernate" Version="4.1.1.4000" />
-    <PackageVersion Include="System.Data.SQLite.Core" Version="1.0.108" />
+    <PackageVersion Include="System.Data.SQLite.Core" Version="1.0.119" />
     <PackageVersion Include="System.Resources.Extensions" Version="10.0.16" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
