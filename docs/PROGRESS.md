@@ -100,7 +100,7 @@ Notes:
 
 - [x] 1. `LightPOS.Core` with the domain types (A4)
 - [x] 2. Price parser and price calculator (F3, F4)
-- [ ] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
+- [x] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
 - [ ] 4. Application services with permissions and audit (S3, S6)
 - [ ] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
 - [ ] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
@@ -111,6 +111,7 @@ Notes:
 - Deviation (2026-12-16): step 1 says "move the domain types". The legacy NHibernate entities carry the defects F4 (price), D2 and D3 (sale lines) and a shape made for lazy loading. The Core types are written from the domain rules of the plan instead; the legacy entities stay in `Backend` until phase 4.6, and the legacy importer maps them. A4 is answered by `LightPOS.Core` having no UI, database or HTTP reference.
 - Step 1 (2026-12-16): `src/LightPOS.Core` (`net10.0`): `Permissions` (legacy values), `User` (deactivated, never deleted), `Category` (tax as a fraction), `Product` (no category means no tax), `AuditEntry`. `tests/LightPOS.UnitTests` (`net10.0`) with 18 tests, including an architecture test that Core references only `System.*`. CI gains a `test-linux` job on `ubuntu-latest` for these tests.
 - Step 2 (2026-12-16): `PriceParser` (dot or comma, at most two decimals, no thousands separators, positive, at most 9 integer digits, a reason instead of an exception) and `PriceCalculator` (line rounded to cents, midpoint away from zero; total is the sum of rounded lines). Tests written first; 61 unit tests pass. The legacy defects F3 and F4 stay pinned by the legacy tests until the forms use these classes (phase 6).
+- Step 3 (2026-12-16): `Cart` (immutable line snapshots, merge on re-add, quantity at least 1), `Payment` (cash: received at least the total, change; card: reference), `Sale` (lines with name, barcode, unit price, tax rate and quantity snapshot, UTC time, cashier, payment, status; payment must equal the cart total). 82 unit tests pass.
 
 ## Phase 4: Data layer and migration
 

@@ -51,6 +51,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   `tests/LightPOS.UnitTests`, which also run on Linux in CI.
 - `PriceParser` and `PriceCalculator` in Core: prices accept a dot or a comma and at most two
   decimals; lines are rounded to cents and a product without a category is not taxed (F3, F4).
+- `Cart`, `Sale`, `SaleLine` and `Payment` in Core: a sale keeps a snapshot of every line, the
+  quantity, the UTC time, the cashier and the payment (D1 to D3).
 
 ### Changed
 
