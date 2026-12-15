@@ -76,6 +76,13 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   nothing.
 - `lightpos-migrate`, `docs/rollback.md` and `scripts/rollback-drill.ps1`: the migration of a legacy
   database, the way back, and a drill that rehearses both.
+- `SimulatedPaymentGateway`: an in-process MOCK card terminal with the scenarios approve, decline,
+  timeout and error; a repeated idempotency key returns the first result.
+- `src/LightPOS.PaymentMock`: a MOCK card terminal as an ASP.NET Core minimal API with OpenAPI,
+  health check and the scenarios approve, decline, timeout and error.
+- `HttpPaymentGateway`: after a timeout it asks the terminal for the payment status instead of
+  charging again.
+- `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
 
 ### Changed
 

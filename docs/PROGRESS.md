@@ -141,15 +141,22 @@ Notes:
 - Step 7 (2026-12-16): `src/LightPOS.Migrator` (`lightpos-migrate import|inspect`, with `--fail-after` for drills), `docs/rollback.md`, `scripts/rollback-drill.ps1`. `smoke-start.ps1` gained `-WorkingDirectory` and `-ForbiddenTitle`, checked both ways. The drill passed (`docs/evidence/phase4/rollback-drill.log`): a failure injected after the products step leaves no new database and an unchanged legacy file; the legacy application then shows its users, not the first-run window; the real import matches all counts and sums; a second run changes nothing; after setting the new database aside, the legacy application works on the restored backup.
 - Acceptance (2026-12-16): the fixture is imported without loss (counts and sums equal, `LegacyImporterTests.Fixture_IsImportedWithoutLoss` and the drill log), an injected failure leaves the old database usable (drill steps 2 and 3, five importer tests), and the drill log is in `docs/evidence/phase4/`.
 
-## Phase 5: Payments and receipts
+## Phase 5: Payments and receipts (branch `phase/05-payments`)
 
-- [ ] 1. Cash payment (F1)
-- [ ] 2. `IPaymentGateway` and the in-process simulator
-- [ ] 3. `LightPOS.PaymentMock`
-- [ ] 4. `HttpPaymentGateway` with timeout and idempotency key
-- [ ] 5. `FileReceiptPrinter`
-- [ ] 6. Integration tests for all scenarios
-- [ ] Acceptance: both payment methods store a complete sale, a declined payment stores nothing
+- [x] 1. Cash payment (F1) (Core part in phase 3, see notes)
+- [x] 2. `IPaymentGateway` and the in-process simulator
+- [x] 3. `LightPOS.PaymentMock`
+- [x] 4. `HttpPaymentGateway` with timeout and idempotency key
+- [x] 5. `FileReceiptPrinter`
+- [x] 6. Integration tests for all scenarios
+- [x] Acceptance: both payment methods store a complete sale, a declined payment stores nothing (`PaymentSaleTests`, through the services and SQLite; the windows use it in phase 6)
+
+Notes:
+
+- Step 1 (2026-12-16): the cash rules were built in phase 3: `Payment.Cash` (received at least the total, change) and `SaleService.PayCashAsync` (`InsufficientCash`), with unit tests and the EF integration test of phase 4. The cash window uses them in phase 6, which closes F1 in the UI.
+- Step 2 (2026-12-16): `IPaymentGateway` documents that terminal problems are results, not exceptions, and that a timeout is resolved by a status query. `SimulatedPaymentGateway` (Infrastructure, marked MOCK) answers by scenario (approve, decline, timeout, error) and returns the first result for a repeated idempotency key. 153 unit tests pass.
+- Steps 3, 4 and 6 in one commit (2026-12-16): the tests of the mock service go through the HTTP gateway, so they belong together. `src/LightPOS.PaymentMock`: `POST /payments`, `GET /payments/{id}` (the id is the idempotency key), `GET /health`, OpenAPI at `/openapi/v1.json`, logs with key, amount, currency, status and scenario only. The timeout scenario records the charge and answers late, as a lost reply would. `HttpPaymentGateway` cancels after its timeout and then asks for the status of the same id, never posting again. 19 new integration tests: approve, decline, timeout (resolved by a status query, one charge), error, repeated key, key reused for another amount (409), validation, unknown id, unreachable terminal; and sales through the services, both terminals and SQLite: approved card and cash payments store a complete sale, a declined one stores nothing. 48 integration tests pass.
+- Step 5 (2026-12-16): `FileReceiptPrinter` writes `receipt-<sale>-<time>.txt` with the MOCK notice in the first line, lines with quantity, unit price, tax and total, payment, change or card reference. Gate: build, 263 tests, format, vulnerable packages, start check all pass.
 
 ## Phase 6: MVP
 
