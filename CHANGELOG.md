@@ -24,6 +24,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   the schedule up to the deadline of 2026-12-18, responsibilities, change control
   and risk register.
 - `docs/evidence/governance/code-size.txt`: raw output behind the code size figures.
+- `external/ModernUIDoneRight/`: the UI library by NickAc (MIT), vendored as source
+  from commit `29ee8f1`. Upstream LightPOS referenced a DLL outside its repository,
+  so a clean clone could not build.
 
 ### Changed
 
