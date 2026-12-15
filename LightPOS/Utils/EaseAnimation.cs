@@ -35,7 +35,7 @@ namespace NickAc.LightPOS.Frontend.Utils
         }
 
         public static int Interpolate(int from, int to, double progress) =>
-            (int) Math.Round(from + (to - from) * progress);
+            (int)Math.Round(from + (to - from) * progress);
 
         public void Dispose()
         {
@@ -45,7 +45,7 @@ namespace NickAc.LightPOS.Frontend.Utils
 
         private void Tick()
         {
-            var linear = Math.Min(1d, _clock.ElapsedMilliseconds / (double) _durationMs);
+            var linear = Math.Min(1d, _clock.ElapsedMilliseconds / (double)_durationMs);
             _step(Ease(linear));
             if (linear >= 1d) Dispose();
         }

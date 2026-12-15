@@ -10,9 +10,9 @@ using NickAc.LightPOS.Backend.Objects;
 using NickAc.LightPOS.Backend.Translation;
 using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Controls;
+using NickAc.LightPOS.Frontend.Utils;
 using NickAc.ModernUIDoneRight.Controls;
 using NickAc.ModernUIDoneRight.Forms;
-using NickAc.LightPOS.Frontend.Utils;
 using static NickAc.LightPOS.Frontend.Controls.UserPanel;
 
 namespace NickAc.LightPOS.Frontend.Forms.Users

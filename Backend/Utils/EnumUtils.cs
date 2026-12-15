@@ -20,7 +20,7 @@ namespace NickAc.LightPOS.Backend.Utils
             var fi = value.GetType().GetField(value.ToString());
 
             var attributes =
-                (DescriptionAttribute[]) fi.GetCustomAttributes(
+                (DescriptionAttribute[])fi.GetCustomAttributes(
                     typeof(DescriptionAttribute),
                     false);
 
@@ -35,7 +35,7 @@ namespace NickAc.LightPOS.Backend.Utils
             var result = new List<T>();
             foreach (Enum r in Enum.GetValues(val.GetType()))
                 if (val.HasFlag(r))
-                    result.Add((T) Enum.Parse(typeof(T), r.ToString()));
+                    result.Add((T)Enum.Parse(typeof(T), r.ToString()));
             return result;
         }
 
@@ -44,7 +44,7 @@ namespace NickAc.LightPOS.Backend.Utils
             var fi = value.GetType().GetField(value.ToString());
 
             var attributes =
-                (DescriptionAttribute[]) fi.GetCustomAttributes(
+                (DescriptionAttribute[])fi.GetCustomAttributes(
                     typeof(DescriptionAttribute),
                     false);
 
@@ -58,8 +58,8 @@ namespace NickAc.LightPOS.Backend.Utils
         {
             // consider adding argument validation here
             if (Enum.GetUnderlyingType(a.GetType()) != typeof(ulong))
-                return (Enum) Enum.ToObject(a.GetType(), Convert.ToInt64(a) & Convert.ToInt64(b));
-            return (Enum) Enum.ToObject(a.GetType(), Convert.ToUInt64(a) & Convert.ToUInt64(b));
+                return (Enum)Enum.ToObject(a.GetType(), Convert.ToInt64(a) & Convert.ToInt64(b));
+            return (Enum)Enum.ToObject(a.GetType(), Convert.ToUInt64(a) & Convert.ToUInt64(b));
         }
 
         //Code taken from StackOverflow Answer (https://stackoverflow.com/questions/24172370/operator-cannot-be-applied-to-operands-of-type-system-enum-and-system-enu)
@@ -67,7 +67,7 @@ namespace NickAc.LightPOS.Backend.Utils
         public static Enum Not(this Enum a)
         {
             // consider adding argument validation here
-            return (Enum) Enum.ToObject(a.GetType(), ~Convert.ToInt64(a));
+            return (Enum)Enum.ToObject(a.GetType(), ~Convert.ToInt64(a));
         }
 
         //Code taken from StackOverflow Answer (https://stackoverflow.com/questions/24172370/operator-cannot-be-applied-to-operands-of-type-system-enum-and-system-enu)
@@ -76,8 +76,8 @@ namespace NickAc.LightPOS.Backend.Utils
         {
             // consider adding argument validation here
             if (Enum.GetUnderlyingType(a.GetType()) != typeof(ulong))
-                return (Enum) Enum.ToObject(a.GetType(), Convert.ToInt64(a) | Convert.ToInt64(b));
-            return (Enum) Enum.ToObject(a.GetType(), Convert.ToUInt64(a) | Convert.ToUInt64(b));
+                return (Enum)Enum.ToObject(a.GetType(), Convert.ToInt64(a) | Convert.ToInt64(b));
+            return (Enum)Enum.ToObject(a.GetType(), Convert.ToUInt64(a) | Convert.ToUInt64(b));
         }
 
         #endregion

@@ -23,7 +23,7 @@ namespace NickAc.LightPOS.Frontend.Utils
         {
             return price.ToString("C", CultureInfo.CurrentCulture);
         }
-        
+
         public static void LoadProducts(this NickCustomTabControl tab, Action<object, EventArgs> evt)
         {
             Extensions.RunInAnotherThread(() =>
@@ -33,7 +33,7 @@ namespace NickAc.LightPOS.Frontend.Utils
                 var splitProducts = allProds.GroupBy(c => c.Category);
                 foreach (var prods in splitProducts)
                 {
-                    var page = new TabPage(prods.Key.Name) {BackColor = Color.Transparent};
+                    var page = new TabPage(prods.Key.Name) { BackColor = Color.Transparent };
                     var pnl = new FlowLayoutPanel
                     {
                         Dock = DockStyle.Fill,
@@ -112,7 +112,7 @@ namespace NickAc.LightPOS.Frontend.Utils
         {
             void CloseDialog(object s, IDisposable templateForm)
             {
-                ((Control) s).Dispose();
+                ((Control)s).Dispose();
                 templateForm.Dispose();
             }
 
@@ -158,7 +158,7 @@ namespace NickAc.LightPOS.Frontend.Utils
             };
 
             dialogForm.Sizable = false;
-            
+
             dialogForm.Show();
 
             dialogForm.Deactivate += (s, e) =>
@@ -200,7 +200,7 @@ namespace NickAc.LightPOS.Frontend.Utils
                             bmpsFinal.Add(null);
 
                             Parallel.ForEach(bmps,
-                                (bmps2, _, index) => { bmpsFinal[(int) index] = BlurAndShade(bmps2); });
+                                (bmps2, _, index) => { bmpsFinal[(int)index] = BlurAndShade(bmps2); });
 
                             finalBmp = new Bitmap(bmp);
                             using (var g = Graphics.FromImage(finalBmp))

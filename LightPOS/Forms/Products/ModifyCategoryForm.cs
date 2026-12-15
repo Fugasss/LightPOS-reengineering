@@ -93,8 +93,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
 
         private enum PortugueseTax
         {
-            [UsedImplicitly] [Description("6%")] Six,
-            [UsedImplicitly] [Description("13%")] Thirteen,
+            [UsedImplicitly][Description("6%")] Six,
+            [UsedImplicitly][Description("13%")] Thirteen,
             [Description("23%")] TwentyTree,
             Custom
         }

@@ -58,7 +58,7 @@ namespace NickAc.LightPOS.Frontend.Controls
                 using (var gfx = Graphics.FromImage(bmp))
                 {
                     //create a color matrix object  
-                    var matrix = new ColorMatrix {Matrix33 = opacity};
+                    var matrix = new ColorMatrix { Matrix33 = opacity };
 
                     //create image attributes  
                     var attributes = new ImageAttributes();
@@ -118,7 +118,7 @@ namespace NickAc.LightPOS.Frontend.Controls
             }, false);
         }
 
-        
+
         private Bitmap StackBlurTiled(Bitmap bmp)
         {
             var bmps = new List<Bitmap>(2);
@@ -152,7 +152,7 @@ namespace NickAc.LightPOS.Frontend.Controls
                                 (bmps2, _, index) =>
                                 {
                                     StackBlur.StackBlur.Process(bmps2, SHADOW_OFFSET * 2);
-                                    bmpsFinal[(int) index] = bmps2;
+                                    bmpsFinal[(int)index] = bmps2;
                                 });
 
                             finalBmp = new Bitmap(bmp);

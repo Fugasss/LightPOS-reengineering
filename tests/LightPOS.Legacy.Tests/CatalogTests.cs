@@ -40,7 +40,11 @@ namespace LightPOS.Legacy.Tests
             var drinks = new Category { Name = "Drinks", Tax = 0.23m };
             DataManager.AddProduct(new Product
             {
-                Barcode = "111", Name = "Water", Category = drinks, UnitPrice = 1.50m, Price = 1.50m
+                Barcode = "111",
+                Name = "Water",
+                Category = drinks,
+                UnitPrice = 1.50m,
+                Price = 1.50m
             });
 
             var stored = DataManager.GetProducts().Single();
@@ -65,7 +69,11 @@ namespace LightPOS.Legacy.Tests
         {
             DataManager.AddProduct(new Product
             {
-                Barcode = "111", Name = "Water", UnitPrice = 1m, Quantity = 1, Category = new Category { Name = "D", Tax = 0.1m }
+                Barcode = "111",
+                Name = "Water",
+                UnitPrice = 1m,
+                Quantity = 1,
+                Category = new Category { Name = "D", Tax = 0.1m }
             });
 
             var product = DataManager.GetProduct("111");

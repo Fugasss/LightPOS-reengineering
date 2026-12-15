@@ -30,7 +30,7 @@ namespace NickAc.LightPOS.Backend.Data
         {
             using (SessionFactory.OpenSessionWithTransaction(out var session))
             {
-               session.SaveOrUpdate(c);
+                session.SaveOrUpdate(c);
             }
         }
 
@@ -131,7 +131,7 @@ namespace NickAc.LightPOS.Backend.Data
             IList<User> list;
             using (SessionFactory.OpenSession(out var session))
             {
-                    list = session.QueryOver<User>().List();
+                list = session.QueryOver<User>().List();
             }
 
             return list;
@@ -143,7 +143,7 @@ namespace NickAc.LightPOS.Backend.Data
             IList<Category> list;
             using (SessionFactory.OpenSession(out var session))
             {
-                    list = session.QueryOver<Category>().List();
+                list = session.QueryOver<Category>().List();
             }
 
             return list;
@@ -154,8 +154,8 @@ namespace NickAc.LightPOS.Backend.Data
             User user;
             using (SessionFactory.OpenSession(out var session))
             {
-                    user = session.QueryOver<User>().Fetch(u => u.Actions)
-                        .Eager.Where(u => u.UserId == id).List().FirstOrDefault();
+                user = session.QueryOver<User>().Fetch(u => u.Actions)
+                    .Eager.Where(u => u.UserId == id).List().FirstOrDefault();
             }
 
             return user;

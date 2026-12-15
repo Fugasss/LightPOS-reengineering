@@ -8,11 +8,11 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using NickAc.LightPOS.Backend.Currency;
-using CurrencyManager = NickAc.LightPOS.Backend.Currency.CurrencyManager;
 using NickAc.LightPOS.Backend.Data;
 using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.CurrencyImpl;
 using NickAc.LightPOS.Frontend.Forms.Users;
+using CurrencyManager = NickAc.LightPOS.Backend.Currency.CurrencyManager;
 
 namespace NickAc.LightPOS.Frontend
 {

@@ -56,7 +56,7 @@ namespace NickAc.LightPOS.Frontend.Forms.POS
             listBox1.BeginUpdate();
             if (existingItem == null)
             {
-                listBox1.Items.Add((ProductListBoxItem) prod);
+                listBox1.Items.Add((ProductListBoxItem)prod);
             }
             else
             {
@@ -70,11 +70,9 @@ namespace NickAc.LightPOS.Frontend.Forms.POS
         private void UpdateSaleButton()
         {
             var loc = translationHelper1.GetTranslationLocation(modernButton1);
-            modernButton1.Text = translationHelper1.GetTranslation(loc).AppendLine($@"({
-                    DataManager.CalculateTotal(listBox1.Items.OfType<ProductListBoxItem>()
+            modernButton1.Text = translationHelper1.GetTranslation(loc).AppendLine($@"({DataManager.CalculateTotal(listBox1.Items.OfType<ProductListBoxItem>()
                             .Select(c => c.Product))
-                        .ToCurrency()
-                })");
+                        .ToCurrency()})");
         }
 
         private void modernButton1_Click(object sender, EventArgs e)

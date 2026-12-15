@@ -124,7 +124,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
                 if (expandoObject.EnumValue is UserPermission value) final = final.Or(value);
             }
 
-            return (UserPermission) final;
+            return (UserPermission)final;
         }
 
         private void InitializePermissions(ListBox listBox)

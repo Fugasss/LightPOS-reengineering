@@ -57,7 +57,7 @@ namespace NickAc.LightPOS.Frontend.Controls
 
             for (var i = 0; i < enumValues.Length; i++)
             {
-                var value = (Enum) enumValues.GetValue(i);
+                var value = (Enum)enumValues.GetValue(i);
                 var rect = new Rectangle(ContentRectangle.X + cellSize * i, ContentRectangle.Y, cellSize,
                     ContentRectangle.Height + 1);
                 if (i + 1 == enumValues.Length) rect.Width += ContentRectangle.Right - rect.Right + 1;
@@ -105,7 +105,7 @@ namespace NickAc.LightPOS.Frontend.Controls
                         {
                             for (var i = 0; i < enumValues.Length; i++)
                             {
-                                var value = (Enum) enumValues.GetValue(i);
+                                var value = (Enum)enumValues.GetValue(i);
                                 var rect = new Rectangle(containerRect.X + cellSize * i, containerRect.Y, cellSize,
                                     containerRect.Height + 1);
                                 if (i + 1 == enumValues.Length) rect.Width += ContentRectangle.Right - rect.Right + 1;

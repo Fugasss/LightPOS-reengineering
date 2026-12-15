@@ -4,10 +4,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using NickAc.LightPOS.Frontend.Utils;
 using NickAc.ModernUIDoneRight.Forms;
 using NickAc.ModernUIDoneRight.Objects;
 using NickAc.ModernUIDoneRight.Utils;
-using NickAc.LightPOS.Frontend.Utils;
 
 namespace NickAc.LightPOS.Frontend.Controls
 {
