@@ -82,6 +82,7 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   health check and the scenarios approve, decline, timeout and error.
 - `HttpPaymentGateway`: after a timeout it asks the terminal for the payment status instead of
   charging again.
+- `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
 
 ### Changed
 
