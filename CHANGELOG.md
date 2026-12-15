@@ -78,6 +78,10 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   database, the way back, and a drill that rehearses both.
 - `SimulatedPaymentGateway`: an in-process MOCK card terminal with the scenarios approve, decline,
   timeout and error; a repeated idempotency key returns the first result.
+- `src/LightPOS.PaymentMock`: a MOCK card terminal as an ASP.NET Core minimal API with OpenAPI,
+  health check and the scenarios approve, decline, timeout and error.
+- `HttpPaymentGateway`: after a timeout it asks the terminal for the payment status instead of
+  charging again.
 
 ### Changed
 

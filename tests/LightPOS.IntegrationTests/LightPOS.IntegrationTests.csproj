@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
 
   <ItemGroup>
@@ -23,6 +24,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\LightPOS.Core\LightPOS.Core.csproj" />
     <ProjectReference Include="..\..\src\LightPOS.Data\LightPOS.Data.csproj" />
+    <ProjectReference Include="..\..\src\LightPOS.Infrastructure\LightPOS.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\LightPOS.PaymentMock\LightPOS.PaymentMock.csproj" />
   </ItemGroup>
 
 </Project>
