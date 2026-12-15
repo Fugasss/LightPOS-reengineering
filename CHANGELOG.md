@@ -49,6 +49,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `docs/adr/`: architecture decision records 001 to 008.
 - `src/LightPOS.Core`: the domain model without UI, database or HTTP dependencies, and
   `tests/LightPOS.UnitTests`, which also run on Linux in CI.
+- `PriceParser` and `PriceCalculator` in Core: prices accept a dot or a comma and at most two
+  decimals; lines are rounded to cents and a product without a category is not taxed (F3, F4).
 
 ### Changed
 
