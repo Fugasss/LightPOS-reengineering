@@ -2,12 +2,6 @@
   "version": 2,
   "dependencies": {
     ".NETFramework,Version=v4.8": {
-      "dot-net-transitions": {
-        "type": "Direct",
-        "requested": "[1.2.1, )",
-        "resolved": "1.2.1",
-        "contentHash": "9fDmNS28thlHiY1r7x2AV1zsuWBgrqmaH1XH5eiUeei6bQnyh8/TA0Ntb04b+fk6rR4PIsLO6AHeTY6lcmnwEA=="
-      },
       "JetBrains.Annotations": {
         "type": "Direct",
         "requested": "[2026.2.0, )",

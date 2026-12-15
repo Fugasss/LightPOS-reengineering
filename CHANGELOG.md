@@ -89,6 +89,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Removed
 
+- dot-net-transitions, which supports .NET Framework only. A small timer-based animation
+  (`EaseAnimation`) keeps the tab highlight and the password window fade-in.
 - `SharedResources.shproj`: a shared project that only listed images; the dotnet CLI cannot load it.
   The images stay in `SharedResources/`.
 - `LightBankBackend`, which no project used and which did not compile, the unused card reader

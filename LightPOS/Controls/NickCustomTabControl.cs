@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using NickAc.ModernUIDoneRight.Forms;
 using NickAc.ModernUIDoneRight.Objects;
 using NickAc.ModernUIDoneRight.Utils;
-using Transitions;
+using NickAc.LightPOS.Frontend.Utils;
 
 namespace NickAc.LightPOS.Frontend.Controls
 {
@@ -251,11 +251,17 @@ namespace NickAc.LightPOS.Frontend.Controls
         {
             base.OnSelectedIndexChanged(e);
             var tabRect = GetTabRect(SelectedIndex);
-            var t = new Transition(new TransitionType_EaseInEaseOut(350));
-            t.add(this, nameof(HotRectangleX), tabRect.X);
-            t.add(this, nameof(HotRectangleWidth), tabRect.Width);
-            t.run();
+            var fromX = HotRectangleX;
+            var fromWidth = HotRectangleWidth;
+            _hotRectangleAnimation?.Dispose();
+            _hotRectangleAnimation = EaseAnimation.Start(350, progress =>
+            {
+                HotRectangleX = EaseAnimation.Interpolate(fromX, tabRect.X, progress);
+                HotRectangleWidth = EaseAnimation.Interpolate(fromWidth, tabRect.Width, progress);
+            });
         }
+
+        private EaseAnimation _hotRectangleAnimation;
 
         private readonly Color _hotRectColor = ColorTranslator.FromHtml("#f5f5f5");
 

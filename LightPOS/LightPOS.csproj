@@ -21,7 +21,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="dot-net-transitions" />
     <PackageReference Include="JetBrains.Annotations" />
     <!-- Referenced directly: the package's build targets copy the native SQLite library
          (x86/, x64/) next to the executable, and build targets do not flow through Backend. -->

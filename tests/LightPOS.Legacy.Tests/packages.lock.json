@@ -281,18 +281,11 @@
           "JetBrains.Annotations": "[2026.2.0, )",
           "ModernUIDoneRight": "[1.0.0, )",
           "System.Data.SQLite.Core": "[1.0.119, )",
-          "System.Resources.Extensions": "[10.0.16, )",
-          "dot-net-transitions": "[1.2.1, )"
+          "System.Resources.Extensions": "[10.0.16, )"
         }
       },
       "modernuidoneright": {
         "type": "Project"
-      },
-      "dot-net-transitions": {
-        "type": "CentralTransitive",
-        "requested": "[1.2.1, )",
-        "resolved": "1.2.1",
-        "contentHash": "9fDmNS28thlHiY1r7x2AV1zsuWBgrqmaH1XH5eiUeei6bQnyh8/TA0Ntb04b+fk6rR4PIsLO6AHeTY6lcmnwEA=="
       },
       "FluentNHibernate": {
         "type": "CentralTransitive",

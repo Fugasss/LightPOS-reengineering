@@ -12,7 +12,7 @@ using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Controls;
 using NickAc.ModernUIDoneRight.Controls;
 using NickAc.ModernUIDoneRight.Forms;
-using Transitions;
+using NickAc.LightPOS.Frontend.Utils;
 using static NickAc.LightPOS.Frontend.Controls.UserPanel;
 
 namespace NickAc.LightPOS.Frontend.Forms.Users
@@ -164,7 +164,11 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
             form.AcceptButton = btn;
             textBox.KeyUp += EscapeKeyHandler;
             form.KeyUp += EscapeKeyHandler;
-            form.Load += (ss, ee) => Transition.run(form, "Opacity", 1d, new TransitionType_EaseInEaseOut(400));
+            form.Load += (ss, ee) =>
+            {
+                var fromOpacity = form.Opacity;
+                EaseAnimation.Start(400, progress => form.Opacity = fromOpacity + (1d - fromOpacity) * progress);
+            };
             translationHelper.Dispose();
             form.TopMost = true;
         }
