@@ -58,6 +58,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `AuthenticationService` and `UserService` in Core: permission checks in the service, audit of
   sign-in, failed sign-in, sign-out and every user change (S3, S6); users are deactivated instead of
   deleted, and the last administrator is protected.
+- `CatalogService` in Core: product and category changes check their permission and are audited
+  with the saved values (F6); a duplicate barcode is refused before anything is written (F8).
 
 ### Changed
 
