@@ -32,6 +32,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   database created with the legacy backend, for the legacy importer and its tests.
 - `docs/architecture-baseline.md`: projects, classes, windows, database and the sale path of
   the legacy application as Mermaid diagrams.
+- `scripts/metrics.ps1`: measures lines, complexity, duplication, build warnings, vulnerable
+  packages, InspectCode inspections, `DataManager` calls from the UI and churn, with pinned
+  tools; the baseline is in `docs/evidence/baseline/`.
 
 ### Changed
 

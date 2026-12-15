@@ -17,6 +17,7 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 | Area | Change |
 |---|---|
 | Build | A clean clone builds with one command. The UI library is part of the repository, all projects target .NET Framework 4.8, and the LibZ packaging step is gone. |
+| Quality | The baseline is measured with pinned tools (`scripts/metrics.ps1`, results in `docs/evidence/baseline/summary.md`). |
 | Development | Commit messages are checked by a `commit-msg` hook that rejects attribution trailers. Enable it with `git config core.hooksPath .githooks`. |
 
 ## Building

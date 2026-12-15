@@ -1,0 +1,12 @@
+# MSBuild LightPOS.sln -restore -t:Rebuild -p:Configuration=Release
+# exit code: 0
+
+
+  Determining projects to restore...
+Backend\Backend.csproj : warning NU1903: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr [LightPOS.sln]
+LightPOS\LightPOS.csproj : warning NU1903: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr [LightPOS.sln]
+Backend\Backend.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q [LightPOS.sln]
+  ModernUIDoneRight -> external\ModernUIDoneRight\bin\Release\ModernUIDoneRight.dll
+Backend\Utils\Extensions.cs(113,30): warning CS0168: Переменная "ex" объявлена, но ни разу не использована. [Backend\Backend.csproj]
+  Backend -> Backend\bin\Release\Backend.dll
+  LightPOS -> LightPOS\bin\Release\LightPOS.exe

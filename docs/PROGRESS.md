@@ -15,9 +15,9 @@ Notes record splits, deviations from the plan and anything that was not run.
 - [x] 7. Vendor `ModernUIDoneRight` into `external/`
 - [x] 8. Legacy solution builds on .NET Framework 4.8
 - [x] 9. Synthetic legacy database fixture and its script
-- [ ] 10. `scripts/metrics.ps1` and baseline evidence
+- [x] 10. `scripts/metrics.ps1` and baseline evidence
 - [x] 11. `docs/architecture-baseline.md`
-- [ ] Acceptance: clean clone builds, login screen reached (screenshot from the owner), evidence committed
+- [x] Acceptance: clean clone builds, login screen reached (screenshot from the owner), evidence committed
 
 Notes:
 
@@ -35,6 +35,10 @@ Notes:
   - Observation: the stored sale total is unrounded (`5.1210`).
 - Governance diagrams (2026-12-16, owner's request): eight Mermaid diagrams added to `governance.md` (stakeholder map, phase workflow, phase dependencies, MoSCoW pie, effort chart, Gantt schedule, change control, risk matrix). Not rendered locally: running mermaid-cli in Docker was not permitted in this session. The syntax was reviewed by hand; GitHub rendering after the push is the check.
 - Step 11 before step 10 (2026-12-16): running `scripts/metrics.ps1` was not permitted in the session (it installs lizard from PyPI into `artifacts/.tools`), so the architecture document came first. It links to `docs/evidence/baseline/summary.md`, which step 10 creates.
+- Step 10 (2026-12-16): `scripts/metrics.ps1` with lizard 1.26.1 and InspectCode (JetBrains.ReSharper.GlobalTools 2026.3.1, the engine of Rider's inspections, added at the owner's suggestion), both pinned and installed into `artifacts/.tools`. Results in `docs/evidence/baseline/summary.md`. Lizard skips generated `*.Designer.cs` files: with them the duplicate rate was 17.37 %, almost all in designer code; without them 5.16 %. The plan's "32 calls" are the whole UI project; 28 of them are in `Forms/`. The home directory in `inspectcode.log` was replaced by `<home>` by hand after the run; the script now does it itself.
+- Acceptance (2026-12-16): clean-worktree build (step 8), login screen "LightPOS - User Login" in the owner's screenshot `docs/evidence/phase0/login-screen.png`, evidence committed.
+- Phase gate: `dotnet format`, `dotnet build`, `dotnet test` and `dotnet list package --vulnerable` do not apply yet: the projects are old-style `.csproj` with `packages.config` and there are no tests. Run instead: the MSBuild build (exit code 0) and the NuGet audit warnings in `docs/evidence/baseline/vulnerable-packages.txt`. `docker compose config` starts in phase 8.
+- Merge: the owner asked to open the phase 0 pull request and merge it directly, instead of merging it themselves.
 - Step 3: the tag is local until the phase branch is pushed.
 - Step 5, deviation (2026-12-16): by the owner's decision `CLAUDE.md` and `docs/` stay out of the repository (`.git/info/exclude`). Key changes go into `README.md` (section "Key changes"), the detailed list into `CHANGELOG.md`. Consequences: everything the plan puts under `docs/` (governance, ADRs, findings, evidence, report) exists only locally unless the owner decides otherwise; the plan's "Update `PROGRESS.md` in the same commit" becomes "update `PROGRESS.md` locally and `CHANGELOG.md` in the commit". Commit `3710484`.
 - Step 5, revised (2026-12-16): the owner decided to make `docs/` public after all, so that the evidence, findings and report are in the repository. `CLAUDE.md` stays local. `README.md` and `CHANGELOG.md` keep their role. The plan's rule "update `PROGRESS.md` in the same commit" applies again.

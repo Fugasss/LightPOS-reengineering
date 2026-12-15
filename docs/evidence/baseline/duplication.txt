@@ -1,0 +1,509 @@
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+       4      1      9      0       4 CurrencyManager::CurrencyManager@16-19@Backend\Currency\CurrencyManager.cs
+       7      1     48      0       7 CurrencyManager::LoadCatalog@29-35@Backend\Currency\CurrencyManager.cs
+       5      2     26      0       5 CurrencyManager::LoadCurrencies@37-41@Backend\Currency\CurrencyManager.cs
+       5      1     18      2       5 DataFactory::DataFactory@24-28@Backend\Data\DataFactory.cs
+       9      2     43      0       9 DataFactory::Create@30-38@Backend\Data\DataFactory.cs
+       5      1     14      0       5 DataFactory::CreateSessionFactory@40-44@Backend\Data\DataFactory.cs
+      30      3    171      0      33 DataFactory::GetConfiguration@46-78@Backend\Data\DataFactory.cs
+       7      3     46      1       8 DataFactory::BuildSchema@80-87@Backend\Data\DataFactory.cs
+       7      1     27      1       7 DataManager::AddCategory@29-35@Backend\Data\DataManager.cs
+       8      1     36      1       8 DataManager::AddProduct@37-44@Backend\Data\DataManager.cs
+      12      2     81      1      12 DataManager::AddSale@46-57@Backend\Data\DataManager.cs
+      17      4     78      1      18 DataManager::AddUser@59-76@Backend\Data\DataManager.cs
+      10      1     40      1      10 DataManager::CalculateTotal@79-88@Backend\Data\DataManager.cs
+      17      2     93      4      17 DataManager::CreateSale@90-106@Backend\Data\DataManager.cs
+       8      1     54      1       8 DataManager::GetCustomer@109-116@Backend\Data\DataManager.cs
+       9      1     48      0      10 DataManager::GetNumberOfUsers@118-127@Backend\Data\DataManager.cs
+       9      1     42      0      10 DataManager::GetUsers@129-138@Backend\Data\DataManager.cs
+       9      1     42      0      10 DataManager::GetCategories@141-150@Backend\Data\DataManager.cs
+      10      1     67      1      11 DataManager::GetUser@152-162@Backend\Data\DataManager.cs
+      15      1     62      0      16 DataManager::GetUsersWithSales@164-179@Backend\Data\DataManager.cs
+      17      1     76      1      18 DataManager::GetUserWithActions@182-199@Backend\Data\DataManager.cs
+      17      1     76      1      18 DataManager::GetUserWithSales@202-219@Backend\Data\DataManager.cs
+      15      1     62      0      16 DataManager::GetUsersWithActions@222-237@Backend\Data\DataManager.cs
+      25      2    131      3      26 DataManager::LogAction@239-264@Backend\Data\DataManager.cs
+      13      1     74      1      13 DataManager::GetProduct@266-278@Backend\Data\DataManager.cs
+      11      1     63      1      11 DataManager::GetProduct@280-290@Backend\Data\DataManager.cs
+      12      1     62      0      13 DataManager::GetProducts@292-304@Backend\Data\DataManager.cs
+      12      4     70      1      13 DataManager::Initialize@306-318@Backend\Data\DataManager.cs
+       5      1     19      0       5 DataManager::InitStuff@323-327@Backend\Data\DataManager.cs
+      14      1     55      1      14 DataManager::RemoveCategory@329-342@Backend\Data\DataManager.cs
+      14      1     55      1      14 DataManager::RemoveProduct@344-357@Backend\Data\DataManager.cs
+      14      1     55      1      14 DataManager::RemoveUser@360-373@Backend\Data\DataManager.cs
+      19      2     82      1      19 DataManager::RemoveUserSales@375-393@Backend\Data\DataManager.cs
+      19      2     82      1      19 DataManager::RemoveUserActions@395-413@Backend\Data\DataManager.cs
+       5      1     20      1       5 DataManager::RemoveUser@416-420@Backend\Data\DataManager.cs
+      14      1     61      1      14 DataManager::RemoveProduct@422-435@Backend\Data\DataManager.cs
+       3      1     14      1       3 MioReaderWrapper::MioReaderWrapper@15-17@Backend\Data\MioReaderWrapper.cs
+      12      2     45      1      13 MioReaderWrapper::MioReaderWrapper@19-31@Backend\Data\MioReaderWrapper.cs
+       4      1     11      0       4 MioReaderWrapper::Dispose@42-45@Backend\Data\MioReaderWrapper.cs
+      44      7    221      1      48 MioReaderWrapper::StartReadingPort@49-96@Backend\Data\MioReaderWrapper.cs
+      11      3     34      1      11 SessionExtensions::InitializeProxy@11-21@Backend\Data\SessionExtensions.cs
+       6      1     32      2       6 SessionExtensions::OpenSession@23-28@Backend\Data\SessionExtensions.cs
+       7      1     42      3       7 SessionExtensions::OpenSessionWithTransaction@29-35@Backend\Data\SessionExtensions.cs
+       4      1     24      2       4 SessionExtensions::OpenSessionWithTransaction@36-39@Backend\Data\SessionExtensions.cs
+      10      8     45      0      10 SessionTransactionWrapper::Dispose@12-21@Backend\Data\SessionTransactionWrapper.cs
+       7      2     34      2       7 SessionTransactionWrapper::SessionTransactionWrapper@27-33@Backend\Data\SessionTransactionWrapper.cs
+       5      1     17      0       5 SettingsManager::Initialize@12-16@Backend\Data\SettingsManager.cs
+      13      1     65      1      14 SettingsManager::GetSettingRaw@18-31@Backend\Data\SettingsManager.cs
+      15      1     68      1      15 SettingsManager::SaveSetting@33-47@Backend\Data\SettingsManager.cs
+      16      2     95      1      16 SettingsManager::SaveSettings@49-64@Backend\Data\SettingsManager.cs
+       4      1     23      2       4 SettingsManager::SaveSetting<T>@67-70@Backend\Data\SettingsManager.cs
+       8      1     26      2       8 SettingsManager::GetSettingObject<T>@72-79@Backend\Data\SettingsManager.cs
+       5      1     31      1       5 SettingsManager::GetSetting<T>@81-85@Backend\Data\SettingsManager.cs
+       6      4     43      2       6 ColorUserType::Equals@22-27@Backend\Mapping\Other\ColorUserType.cs
+       4      2     29      1       4 ColorUserType::GetHashCode@29-32@Backend\Mapping\Other\ColorUserType.cs
+       7      2     57      3       7 ColorUserType::NullSafeGet@34-40@Backend\Mapping\Other\ColorUserType.cs
+       7      2     62      3       7 ColorUserType::NullSafeSet@42-48@Backend\Mapping\Other\ColorUserType.cs
+       4      1     10      1       4 ColorUserType::DeepCopy@50-53@Backend\Mapping\Other\ColorUserType.cs
+       4      1     16      3       4 ColorUserType::Replace@55-58@Backend\Mapping\Other\ColorUserType.cs
+       4      1     13      2       4 ColorUserType::Assemble@60-63@Backend\Mapping\Other\ColorUserType.cs
+       4      1     10      1       4 ColorUserType::Disassemble@65-68@Backend\Mapping\Other\ColorUserType.cs
+       4      1     15      1       4 ReferenceConvention::Apply@24-27@Backend\Mapping\Other\ReferenceConvention.cs
+       4      2     37      1       4 ReferenceConvention::Accept@29-32@Backend\Mapping\Other\ReferenceConvention.cs
+       4      1     15      1       4 ReferenceConvention::Apply@34-37@Backend\Mapping\Other\ReferenceConvention.cs
+       5      2     43      1       5 ReferenceConvention::Accept@39-43@Backend\Mapping\Other\ReferenceConvention.cs
+       7      1     43      0       7 CategoryMap::CategoryMap@13-19@Backend\Mapping\CategoryMap.cs
+       9      1     61      0      10 CustomerMap::CustomerMap@13-22@Backend\Mapping\CustomerMap.cs
+      11      1     83      0      12 ProductMap::ProductMap@13-24@Backend\Mapping\ProductMap.cs
+      11      1     79      0      12 SaleMap::SaleMap@13-24@Backend\Mapping\SaleMap.cs
+       5      1     27      0       5 StoredSettingMap::StoredSettingMap@8-12@Backend\Mapping\StoredSettingMap.cs
+       8      1     59      0       8 UserActionMap::UserActionMap@14-21@Backend\Mapping\UserActionMap.cs
+      11      1    109      0      13 UserMap::UserMap@13-25@Backend\Mapping\UserMap.cs
+       4      1      9      0       4 Category::ToString@16-19@Backend\Objects\Category.cs
+       4      3     21      0       4 Product::CalculatePrice@26-29@Backend\Objects\Product.cs
+       4      3     19      0       4 Product::CalculateUnitPrice@31-34@Backend\Objects\Product.cs
+       5      1      9      0       5 Product::ToString@36-40@Backend\Objects\Product.cs
+       4      2     24      1       4 User::HasPermission@30-33@Backend\Objects\User.cs
+      13      1     89      3      13 User::CreateUser@35-47@Backend\Objects\User.cs
+       4      1     22      1       4 User::CheckPassword@49-52@Backend\Objects\User.cs
+       4      1     18      2       4 User::HashWithSalt@54-57@Backend\Objects\User.cs
+       4      1     16      1       4 User::ChangePassword@59-62@Backend\Objects\User.cs
+       8      1     73      1       8 User::Sha256@64-71@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanDoSale@73-76@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanCreateUsers@78-81@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanRemoveUsers@83-86@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanModifyUsers@88-91@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanApplyDiscounts@93-96@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanPrintReceipts@98-101@Backend\Objects\User.cs
+       4      1     15      0       4 User::CanManageProducts@103-106@Backend\Objects\User.cs
+       4      4     22      0       4 User::CanOpenManagement@108-111@Backend\Objects\User.cs
+       4      1     12      1       4 TranslationHelper::CanExtend@30-33@Backend\Translation\TranslationHelper.cs
+      14      2     51      1      16 TranslationHelper::EnsureProviderExists@35-50@Backend\Translation\TranslationHelper.cs
+       4      1     15      1       4 TranslationHelper::GetTranslationLocation@54-57@Backend\Translation\TranslationHelper.cs
+       4      1     19      2       4 TranslationHelper::SetTranslationLocation@59-62@Backend\Translation\TranslationHelper.cs
+       9      1     39      1      10 TranslationHelper::Translate@64-73@Backend\Translation\TranslationHelper.cs
+       4      1     18      1       4 TranslationHelper::GetTranslation@75-78@Backend\Translation\TranslationHelper.cs
+      19      4     96      1      20 TranslationHelper::TranslateControl@80-99@Backend\Translation\TranslationHelper.cs
+       6      3     57      2       6 TranslationHelper::GetTranslation@101-106@Backend\Translation\TranslationHelper.cs
+       7      1     40      1       7 TranslationHelper::TranslateMultilineResult@109-115@Backend\Translation\TranslationHelper.cs
+      17      4    116      1      18 TranslationHelper::TranslateResult@117-134@Backend\Translation\TranslationHelper.cs
+       4      1     12      1       4 TranslationHelper::GetLanguage@136-139@Backend\Translation\TranslationHelper.cs
+       4      1      9      0       4 TranslationProvider::TranslationProvider@145-148@Backend\Translation\TranslationHelper.cs
+      20      4     64      0      22 Animation::Animation@14-35@Backend\Utils\Animation.cs
+       6      1     21      0       6 Animation::Dispose@37-42@Backend\Utils\Animation.cs
+       6      1     38      1       7 Animation::WithDisposal@44-50@Backend\Utils\Animation.cs
+       5      1     17      1       5 Animation::WithAction@52-56@Backend\Utils\Animation.cs
+       5      1     14      1       5 Animation::WithLimit@58-62@Backend\Utils\Animation.cs
+       5      1     14      0       5 Animation::Start@64-68@Backend\Utils\Animation.cs
+       5      1     14      0       5 Animation::Stop@70-74@Backend\Utils\Animation.cs
+       4      1      9      0       4 Animation::~Animation@77-80@Backend\Utils\Animation.cs
+      14      4     88      1      16 EnumUtils::GetDescription@16-31@Backend\Utils\EnumUtils.cs
+      10      2     57      1      12 EnumUtils::HasDescription@42-53@Backend\Utils\EnumUtils.cs
+       6      2     87      2       7 EnumUtils::And@57-63@Backend\Utils\EnumUtils.cs
+       4      1     30      1       5 EnumUtils::Not@67-71@Backend\Utils\EnumUtils.cs
+       6      2     87      2       7 EnumUtils::Or@75-81@Backend\Utils\EnumUtils.cs
+       9      2     65      1      11 Extensions::GetEnumDescription@18-28@Backend\Utils\Extensions.cs
+       4      1     20      2       4 Extensions::AppendLine@36-39@Backend\Utils\Extensions.cs
+       4      1     21      1       4 Extensions::RunInAnotherApplication@48-51@Backend\Utils\Extensions.cs
+       4      1     23      1       4 Extensions::RunInAnotherApplicationAndJoin@52-55@Backend\Utils\Extensions.cs
+       7      3     45      2       7 Extensions::RunInAnotherThread@75-81@Backend\Utils\Extensions.cs
+      18      2    131      2      29 Extensions::SetImageOpacity@89-117@Backend\Utils\Extensions.cs
+       7      4     39      2       7 Extensions::InvokeIfRequired@122-128@Backend\Utils\Extensions.cs
+       5      1     18      0       5 GlobalStorage::GlobalStorage@8-12@Backend\Utils\GlobalStorage.cs
+       4      1     14      1       4 TimeMeasurer::MeasureTime@13-16@Backend\Utils\TimeMeasurer.cs
+       8      3     47      2      12 TimeMeasurer::MeasureTime@18-29@Backend\Utils\TimeMeasurer.cs
+      11      1     57      1      12 LightBankDataManager::CreateUser@22-33@LightBankBackend\Data\LightBankDataManager.cs
+      12      1     77      2      13 LightBankDataManager::AddCardToUser@35-47@LightBankBackend\Data\LightBankDataManager.cs
+       8      1     46      0       8 CardMapping::CardMapping@12-19@LightBankBackend\Mapping\CardMapping.cs
+       9      1     55      0      12 TransactionMapping::TransactionMapping@12-23@LightBankBackend\Mapping\TransactionMapping.cs
+       8      1     46      0      11 UserMapping::UserMapping@12-22@LightBankBackend\Mapping\UserMapping.cs
+       7      1     31      1       7 ListBoxDrawHandler::ListBoxDrawHandler@13-19@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       6      1     25      0       6 ListBoxDrawHandler::Dispose@23-28@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       4      1     15      2       4 ListBoxDrawHandler::MeasureItemEventHandler@30-33@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       4      1     15      2       4 ListBoxDrawHandler::DrawItemEventHandler@35-38@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       4      1     19      1       4 ProductListBoxDrawHandler::ProductListBoxDrawHandler@24-27@LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+      20      3    168      1      24 ProductListBoxDrawHandler::DrawItem@31-54@LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+       5      2     42      1       5 ProductListBoxDrawHandler::MeasureItem@56-60@LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+     223     17   1683      2     279 StackBlur::Process@92-370@LightPOS\Controls\StackBlur\StackBlur.cs
+       6      1     26      0       6 CurrencyButton::CurrencyButton@30-35@LightPOS\Controls\CurrencyButton.cs
+       4      1     11      0       4 CurrencyButton::ResetButtonColor@65-68@LightPOS\Controls\CurrencyButton.cs
+       5      1     19      1       5 CurrencyButton::OnPaintBackground@70-74@LightPOS\Controls\CurrencyButton.cs
+       5      1     19      1       5 CurrencyButton::OnPaint@76-80@LightPOS\Controls\CurrencyButton.cs
+      18      5    113      1      19 CurrencyButton::DrawButtonForeground@82-100@LightPOS\Controls\CurrencyButton.cs
+       6      3     37      1       6 CurrencyButton::OnClick@102-107@LightPOS\Controls\CurrencyButton.cs
+       8      1     59      3       8 CurrencyButton::ZoomDrawImage@109-116@LightPOS\Controls\CurrencyButton.cs
+      22      2    140      2      23 CurrencyButton::DrawShadow@118-140@LightPOS\Controls\CurrencyButton.cs
+       5      1     18      1       5 CurrencyButton::OnResize@142-146@LightPOS\Controls\CurrencyButton.cs
+       5      1     13      0       5 CurrencyButton::InvalidateCachedShadow@148-152@LightPOS\Controls\CurrencyButton.cs
+       6      1     29      1       6 CurrencyButton::OnMouseMove@154-159@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseUp@161-166@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseDown@168-173@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseLeave@175-180@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseEnter@182-187@LightPOS\Controls\CurrencyButton.cs
+      11      3     56      1      11 CurrencyButton::DrawButtonBackground@189-199@LightPOS\Controls\CurrencyButton.cs
+       4      1     18      1       4 CurrencyButton::Darken2@201-204@LightPOS\Controls\CurrencyButton.cs
+       4      1     15      1       4 CurrencyButton::Lighten@206-209@LightPOS\Controls\CurrencyButton.cs
+       5      1     27      0       6 ListBoxNoFlicker::ListBoxNoFlicker@13-18@LightPOS\Controls\ListBoxNoFlicker.cs
+       5      1     18      1       5 ListBoxNoFlicker::OnMouseLeave@20-24@LightPOS\Controls\ListBoxNoFlicker.cs
+       5      2     22      1       5 ListBoxNoFlicker::OnNotifyMessage@26-30@LightPOS\Controls\ListBoxNoFlicker.cs
+       4      1     11      1       4 ModernProductButton::ModernProductButton@10-13@LightPOS\Controls\ModernProductButton.cs
+       3      1     19      5       3 ModernTabDrawHandler::DrawCustomTabBackground@7-9@LightPOS\Controls\ModernTabDrawHandler.cs
+      15      1     83      5      15 ModernTabDrawHandler::DrawTabContent@11-25@LightPOS\Controls\ModernTabDrawHandler.cs
+       4      1     13      2       4 ModernTabDrawHandler::HandleTabClick@27-30@LightPOS\Controls\ModernTabDrawHandler.cs
+       6      1     26      0       6 NickCustomTabControl::NickCustomTabControl@21-26@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     16      1       5 NickCustomTabControl::if@56-60@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     18      0       5 NickCustomTabControl::OnCreateControl@68-72@LightPOS\Controls\NickCustomTabControl.cs
+       8      1     58      1       8 NickCustomTabControl::OnFontChanged@74-81@LightPOS\Controls\NickCustomTabControl.cs
+       6      1     45      1       6 NickCustomTabControl::OnMouseMove@83-88@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     19      1       5 NickCustomTabControl::OnMouseLeave@90-94@LightPOS\Controls\NickCustomTabControl.cs
+       4      1     29      2       4 NickCustomTabControl::DrawControlShadow@98-101@LightPOS\Controls\NickCustomTabControl.cs
+      17      3    136      1      20 NickCustomTabControl::OnPaintBackground@107-126@LightPOS\Controls\NickCustomTabControl.cs
+       5      3     56      0       5 NickCustomTabControl::GetHeaderRectangle@128-132@LightPOS\Controls\NickCustomTabControl.cs
+       6      2     37      1       6 NickCustomTabControl::OnPaint@134-139@LightPOS\Controls\NickCustomTabControl.cs
+      23      9    141      1      26 NickCustomTabControl::WndProc@141-166@LightPOS\Controls\NickCustomTabControl.cs
+       4      1     28      2       4 NickCustomTabControl::Makelparam@172-175@LightPOS\Controls\NickCustomTabControl.cs
+       6      1     22      1       6 NickCustomTabControl::HotRectangleFromTabRect@189-194@LightPOS\Controls\NickCustomTabControl.cs
+       4      1     33      1       4 NickCustomTabControl::HotRectangleFromTabRect@235-238@LightPOS\Controls\NickCustomTabControl.cs
+       6      1     25      1       6 NickCustomTabControl::GetTabRect@243-248@LightPOS\Controls\NickCustomTabControl.cs
+       9      1     73      1       9 NickCustomTabControl::OnSelectedIndexChanged@250-258@LightPOS\Controls\NickCustomTabControl.cs
+       8      2     55      2      17 NickCustomTabControl::DrawTabBackground@262-278@LightPOS\Controls\NickCustomTabControl.cs
+       4      2     33      2      67 NickCustomTabControl::DrawTabContent@280-346@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     26      2       5 Tchittestinfo::Tchittestinfo@365-369@LightPOS\Controls\NickCustomTabControl.cs
+       3      1     10      0       3 OuterShadowPanel::OuterShadowPanel@21-23@LightPOS\Controls\OuterShadowPanel.cs
+      11      2     79      1      11 OuterShadowPanel::OuterShadowPanel@25-35@LightPOS\Controls\OuterShadowPanel.cs
+      21      2    139      2      32 OuterShadowPanel::SetImageOpacity@50-81@LightPOS\Controls\OuterShadowPanel.cs
+       9      1     50      0      10 OuterShadowPanel::Freeze@83-92@LightPOS\Controls\OuterShadowPanel.cs
+       5      1     13      0       5 OuterShadowPanel::UnFreeze@94-98@LightPOS\Controls\OuterShadowPanel.cs
+       6      2     24      1       6 OuterShadowPanel::OnSizeChanged@100-105@LightPOS\Controls\OuterShadowPanel.cs
+      12      4     68      1      13 OuterShadowPanel::OnPaint@107-119@LightPOS\Controls\OuterShadowPanel.cs
+      50      1    426      1      56 OuterShadowPanel::StackBlurTiled@122-177@LightPOS\Controls\OuterShadowPanel.cs
+      23      3    191      3      26 OuterShadowPanel::DrawControlShadow@179-204@LightPOS\Controls\OuterShadowPanel.cs
+       5      1     36      0       5 PriceKeypadControl::PriceKeypadControl@16-20@LightPOS\Controls\PriceKeypadControl.cs
+      26     12    108      1      37 PriceKeypadControl::GetRectangleText@31-67@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     22      1       6 PriceKeypadControl::OnMouseDown@112-117@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     22      1       6 PriceKeypadControl::OnMouseUp@119-124@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     22      1       6 PriceKeypadControl::OnMouseLeave@126-131@LightPOS\Controls\PriceKeypadControl.cs
+       5      1     18      1       5 PriceKeypadControl::OnMouseMove@133-137@LightPOS\Controls\PriceKeypadControl.cs
+      32      3    186      1      34 PriceKeypadControl::OnPaint@139-172@LightPOS\Controls\PriceKeypadControl.cs
+       4      2     17      1       4 PriceKeypadControl::OnButtonClicked@180-183@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     26      0       6 SimpleSelectionControl::SimpleSelectionControl@12-17@LightPOS\Controls\SimpleSelectionControl.cs
+       5      2     26      1       6 SimpleSelectionControl::OnSelectionChanged@44-49@LightPOS\Controls\SimpleSelectionControl.cs
+      16      6    138      1      19 SimpleSelectionControl::GetEnumItemAtLocation@51-69@LightPOS\Controls\SimpleSelectionControl.cs
+       5      1     23      1       5 SimpleSelectionControl::OnMouseClick@71-75@LightPOS\Controls\SimpleSelectionControl.cs
+       8      2     58      1       8 SimpleSelectionControl::ColorForBackground@77-84@LightPOS\Controls\SimpleSelectionControl.cs
+      42      8    299      1      44 SimpleSelectionControl::OnPaint@86-129@LightPOS\Controls\SimpleSelectionControl.cs
+       4      1     11      1       4 EnumEventArgs::EnumEventArgs@133-136@LightPOS\Controls\SimpleSelectionControl.cs
+      30     10    171      2      35 TextBoxEx::ProcessCmdKey@7-41@LightPOS\Controls\TextBoxEx.cs
+       4      1     11      1       4 UserEventArgs::UserEventArgs@15-18@LightPOS\Controls\UserEventArgs.cs
+      42      8    292      1      49 UserPanel::SetupUsers@55-103@LightPOS\Controls\UserPanel.cs
+       5      2     26      1       6 UserPanel::OnUserClick@105-110@LightPOS\Controls\UserPanel.cs
+       5      2     22      1       6 UserPanel::OnUserTilesCreated@112-117@LightPOS\Controls\UserPanel.cs
+       7      1     29      1       7 MoneyCurrencyForm::MoneyCurrencyForm@17-23@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+       4      1     13      0       4 MoneyCurrencyImpl::Init@18-21@LightPOS\CurrencyImpl\MoneyCurrencyImpl.cs
+       6      1     29      1       6 MoneyCurrencyImpl::RequestTransaction@23-28@LightPOS\CurrencyImpl\MoneyCurrencyImpl.cs
+       3      1      5      0       3 MoneyCurrencyImpl::Dispose@31-33@LightPOS\CurrencyImpl\MoneyCurrencyImpl.cs
+       6      1     22      1       6 CurrencyPickerForm::CurrencyPickerForm@24-29@LightPOS\Forms\POS\CurrencyPickerForm.cs
+      14      1     68      0      15 CurrencyPickerForm::LoadCurrencies@31-45@LightPOS\Forms\POS\CurrencyPickerForm.cs
+      12      3     86      2      13 CurrencyPickerForm::CurrencyButton_Click@47-59@LightPOS\Forms\POS\CurrencyPickerForm.cs
+      23      4    163      0      26 PointOfSaleForm::PointOfSaleForm@16-41@LightPOS\Forms\POS\PointOfSaleForm.cs
+      19      4    121      2      20 PointOfSaleForm::ProductButton_Click@49-68@LightPOS\Forms\POS\PointOfSaleForm.cs
+       9      1     33      0       9 PointOfSaleForm::UpdateSaleButton@70-78@LightPOS\Forms\POS\PointOfSaleForm.cs
+       5      1     43      2       9 PointOfSaleForm::modernButton1_Click@80-88@LightPOS\Forms\POS\PointOfSaleForm.cs
+       4      1     11      1       4 ProductListBoxItem::ProductListBoxItem@92-95@LightPOS\Forms\POS\PointOfSaleForm.cs
+       6      1     27      1       6 ProductListBoxItem::operator ProductListBoxItem@108-113@LightPOS\Forms\POS\PointOfSaleForm.cs
+      26      4    177      1      27 ModifyCategoryForm::ModifyCategoryForm@19-45@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       9      1     57      1      11 ModifyCategoryForm::ModifyCategoryForm@47-57@LightPOS\Forms\Products\ModifyCategoryForm.cs
+      33      5    204      2      34 ModifyCategoryForm::MetroButton1_Click@59-92@LightPOS\Forms\Products\ModifyCategoryForm.cs
+      30      3    235      1      35 ModifyProductForm::ModifyProductForm@22-56@LightPOS\Forms\Products\ModifyProductForm.cs
+      10      1     72      1      10 ModifyProductForm::ModifyProductForm@59-68@LightPOS\Forms\Products\ModifyProductForm.cs
+       7      1     52      0       7 ModifyProductForm::LoadCategories@76-82@LightPOS\Forms\Products\ModifyProductForm.cs
+       4      2     34      2       4 ModifyProductForm::AdaptToErrorImage@84-87@LightPOS\Forms\Products\ModifyProductForm.cs
+       7      1     40      2       7 ModifyProductForm::ModernButton2_Click@89-95@LightPOS\Forms\Products\ModifyProductForm.cs
+      38      4    256      2      40 ModifyProductForm::MetroButton1_Click@97-136@LightPOS\Forms\Products\ModifyProductForm.cs
+      31      6    174      1      35 ModifyUserForm::ModifyUserForm@23-57@LightPOS\Forms\Users\ModifyUserForm.cs
+       5      1     16      1       5 ModifyUserForm::WithAction@79-83@LightPOS\Forms\Users\ModifyUserForm.cs
+       5      1     14      0       5 ModifyUserForm::WithReadOnlyPermissions@85-89@LightPOS\Forms\Users\ModifyUserForm.cs
+       5      1     16      1       5 ModifyUserForm::WithName@91-95@LightPOS\Forms\Users\ModifyUserForm.cs
+      12      4     78      1      13 ModifyUserForm::WithPermissions@97-109@LightPOS\Forms\Users\ModifyUserForm.cs
+       5      1     26      1       5 ModifyUserForm::WithUser@111-115@LightPOS\Forms\Users\ModifyUserForm.cs
+      11      3     65      1      12 ModifyUserForm::GetPermissions@117-128@LightPOS\Forms\Users\ModifyUserForm.cs
+      16      2    101      1      17 ModifyUserForm::InitializePermissions@130-146@LightPOS\Forms\Users\ModifyUserForm.cs
+      20      7    143      2      21 ModifyUserForm::MetroButton1_Click@148-168@LightPOS\Forms\Users\ModifyUserForm.cs
+       9      3     75      1       9 ModifyUserForm::OnLoad@170-178@LightPOS\Forms\Users\ModifyUserForm.cs
+      14      3     96      2      15 ModifyUserForm::ModifyUser@180-194@LightPOS\Forms\Users\ModifyUserForm.cs
+       8      1     33      0       8 SecureUserLoginForm::SecureUserLoginForm@24-31@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       8      4     73      3       8 SecureUserLoginForm::Recenter@59-66@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       7      1     24      1       7 SecureUserLoginForm::SecureRequest@68-74@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       5      2     26      1       6 SecureUserLoginForm::OnLoginSucceded@76-81@LightPOS\Forms\Users\SecureUserLoginForm.cs
+      74      7    482      1      88 SecureUserLoginForm::AddControls@83-170@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       7      1     28      0       7 SelectUserForm::SelectUserForm@23-29@LightPOS\Forms\Users\SelectUserForm.cs
+       6      1     33      1       6 SelectUserForm::ShowUserSelectionDialog@56-61@LightPOS\Forms\Users\SelectUserForm.cs
+       5      1     16      1       5 SelectUserForm::CanSelectCurrentUser@63-67@LightPOS\Forms\Users\SelectUserForm.cs
+       8      4     73      3       8 SelectUserForm::Recenter@69-76@LightPOS\Forms\Users\SelectUserForm.cs
+      18      1    104      1      19 SelectUserForm::OnLoad@78-96@LightPOS\Forms\Users\SelectUserForm.cs
+      21      3    113      0      29 SelectUserForm::InitEverything@98-126@LightPOS\Forms\Users\SelectUserForm.cs
+       6      1     27      2       7 SelectUserForm::Panel1_UserClick@128-134@LightPOS\Forms\Users\SelectUserForm.cs
+       9      1     41      2       9 SelectUserForm::Panel1_UserTilesCreated@136-144@LightPOS\Forms\Users\SelectUserForm.cs
+       6      1     22      0       6 UserLoginForm::UserLoginForm@23-28@LightPOS\Forms\Users\UserLoginForm.cs
+       8      5     76      3       8 UserLoginForm::Recenter@50-57@LightPOS\Forms\Users\UserLoginForm.cs
+      18      1    104      1      19 UserLoginForm::OnLoad@59-77@LightPOS\Forms\Users\UserLoginForm.cs
+       9      1     41      2       9 UserLoginForm::Panel1_UserTilesCreated@79-87@LightPOS\Forms\Users\UserLoginForm.cs
+      11      2     53      2      15 UserLoginForm::Panel1_UserClick@89-103@LightPOS\Forms\Users\UserLoginForm.cs
+      22      2    182      2      28 UserLoginForm::Form_LoginSucceded@105-132@LightPOS\Forms\Users\UserLoginForm.cs
+      15      3     99      0      20 UserLoginForm::InitEverything@134-153@LightPOS\Forms\Users\UserLoginForm.cs
+       5      1     16      0       5 MainMenuForm::MainMenuForm@19-23@LightPOS\Forms\MainMenuForm.cs
+       5      2     29      2       5 MainMenuForm::TilePanelReborn2_Click_1@37-41@LightPOS\Forms\MainMenuForm.cs
+       3      1     10      2       3 MainMenuForm::MainMenuForm_Load@43-45@LightPOS\Forms\MainMenuForm.cs
+       4      1     20      2       4 MainMenuForm::tilePanelReborn1_Click@47-50@LightPOS\Forms\MainMenuForm.cs
+       5      1     16      0       5 ManagementForm::ManagementForm@13-17@LightPOS\Forms\ManagementForm.cs
+      12      4     93      2      12 ManagementForm::TilePanelReborn2_Click@25-36@LightPOS\Forms\ManagementForm.cs
+       7      2     44      2       7 ManagementForm::TilePanelReborn3_Click@38-44@LightPOS\Forms\ManagementForm.cs
+       7      2     47      2       8 ManagementForm::TilePanelReborn1_Click@46-53@LightPOS\Forms\ManagementForm.cs
+       7      2     47      2       7 ManagementForm::TilePanelReborn4_Click@55-61@LightPOS\Forms\ManagementForm.cs
+       4      1     19      1       4 ProductListBoxDrawHandler::ProductListBoxDrawHandler@17-20@LightPOS\Forms\ProductListBoxDrawHandler.cs
+      14      1    121      1      17 ProductListBoxDrawHandler::DrawItem@22-38@LightPOS\Forms\ProductListBoxDrawHandler.cs
+       5      2     42      1       5 ProductListBoxDrawHandler::MeasureItem@42-46@LightPOS\Forms\ProductListBoxDrawHandler.cs
+       4      1     11      0       4 TemplateForm::CenterToParent@15-18@LightPOS\Forms\TemplateForm.cs
+       4      1     11      0       4 TemplateForm::CenterToScreen@19-22@LightPOS\Forms\TemplateForm.cs
+      10      3     49      0      10 TemplateForm::TemplateForm@24-33@LightPOS\Forms\TemplateForm.cs
+       5      1     20      1       5 TemplateForm::OnLoad@35-39@LightPOS\Forms\TemplateForm.cs
+       4      2     26      1       5 TemplateForm::WndProc@41-45@LightPOS\Forms\TemplateForm.cs
+       4      1      9      0       4 SettingsManager::SettingsManager@16-19@LightPOS\Settings\SettingsManager.cs
+       5      1     26      0       5 SettingsManager::LoadCatalog@29-33@LightPOS\Settings\SettingsManager.cs
+      12      3     86      0      12 SettingsManager::LoadSettings@35-46@LightPOS\Settings\SettingsManager.cs
+       9      1     63      0       9 SettingsManager::SaveSettings@48-56@LightPOS\Settings\SettingsManager.cs
+       4      1     20      1       4 FrontendExtensions::ToCurrency@22-25@LightPOS\Utils\FrontendExtensions.cs
+      31      2    206      2      33 FrontendExtensions::LoadProducts@27-59@LightPOS\Utils\FrontendExtensions.cs
+       4      1     18      1       4 FrontendExtensions::GetButtonTextForProduct@61-64@LightPOS\Utils\FrontendExtensions.cs
+      26      3    153      1      31 FrontendExtensions::DrawToBitmapEx@67-97@LightPOS\Utils\FrontendExtensions.cs
+       5      1     27      2       5 FrontendExtensions::CloseDialog@113-117@LightPOS\Utils\FrontendExtensions.cs
+      46      1    416      1      52 FrontendExtensions::StackBlurTiled@173-224@LightPOS\Utils\FrontendExtensions.cs
+       4      1     17      1       4 FrontendExtensions::GetShadedFormBitmap@226-229@LightPOS\Utils\FrontendExtensions.cs
+      13      1     85      1      14 FrontendExtensions::BlurAndShade@231-244@LightPOS\Utils\FrontendExtensions.cs
+      61      8    506      4      66 GraphicsExtension::GenerateRoundedRectangle@25-90@LightPOS\Utils\GraphicsExtensions.cs
+      42      4    207      2      43 GraphicsExtension::GenerateCapsule@92-134@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     88      8      17 GraphicsExtension::DrawRoundedRectangle@136-152@LightPOS\Utils\GraphicsExtensions.cs
+      18      1     47      7      18 GraphicsExtension::DrawRoundedRectangle@154-171@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     68      7      17 GraphicsExtension::DrawRoundedRectangle@173-189@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::DrawRoundedRectangle@191-206@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::DrawRoundedRectangle@208-222@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::DrawRoundedRectangle@224-239@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::DrawRoundedRectangle@241-255@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     88      8      17 GraphicsExtension::FillRoundedRectangle@257-273@LightPOS\Utils\GraphicsExtensions.cs
+      18      1     47      7      18 GraphicsExtension::FillRoundedRectangle@275-292@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     68      7      17 GraphicsExtension::FillRoundedRectangle@294-310@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::FillRoundedRectangle@312-327@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::FillRoundedRectangle@329-343@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::FillRoundedRectangle@345-360@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::FillRoundedRectangle@362-376@LightPOS\Utils\GraphicsExtensions.cs
+       4      1     11      1       4 Money::Money@17-20@LightPOS\Utils\Money.cs
+       4      1     11      1       4 Money::Money@22-25@LightPOS\Utils\Money.cs
+       4      1     19      1       4 Money::GenerateStringValue@41-44@LightPOS\Utils\Money.cs
+       4      1     24      2       4 Money::operator +@63-66@LightPOS\Utils\Money.cs
+       4      1     24      2       4 Money::operator -@68-71@LightPOS\Utils\Money.cs
+       4      1     24      2       4 Money::operator /@73-76@LightPOS\Utils\Money.cs
+       4      1     24      2       4 Money::operator *@78-81@LightPOS\Utils\Money.cs
+       4      2     26      1       4 Money::OnPropertyChanged@86-89@LightPOS\Utils\Money.cs
+      11      3     75      0      17 Program::Main@21-37@LightPOS\Program.cs
+      29      3    124      0      32 Program::CreateGenericProducts@39-70@LightPOS\Program.cs
+       5      1     20      0       5 Program::InitializeDatabase@72-76@LightPOS\Program.cs
+79 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+     16       0.0     0.0        0.0         0     Backend\Currency\AbstractCurrency.cs
+     33       5.3     1.3       27.7         3     Backend\Currency\CurrencyManager.cs
+      9       0.0     0.0        0.0         0     Backend\Currency\TransactionResult.cs
+     22       0.0     0.0        0.0         0     Backend\Currency\TransactionState.cs
+     74      11.2     2.0       58.4         5     Backend\Data\DataFactory.cs
+    373      12.8     1.4       61.2        28     Backend\Data\DataManager.cs
+     79      15.8     2.8       72.8         4     Backend\Data\MioReaderWrapper.cs
+     35       7.0     1.5       33.0         4     Backend\Data\SessionExtensions.cs
+     28       8.5     5.0       39.5         2     Backend\Data\SessionTransactionWrapper.cs
+     80       9.4     1.1       46.4         7     Backend\Data\SettingsManager.cs
+     56       5.0     1.8       30.0         8     Backend\Mapping\Other\ColorUserType.cs
+     33       4.2     1.5       27.5         4     Backend\Mapping\Other\ReferenceConvention.cs
+     15       7.0     1.0       43.0         1     Backend\Mapping\CategoryMap.cs
+     17       9.0     1.0       61.0         1     Backend\Mapping\CustomerMap.cs
+     19      11.0     1.0       83.0         1     Backend\Mapping\ProductMap.cs
+     19      11.0     1.0       79.0         1     Backend\Mapping\SaleMap.cs
+     13       5.0     1.0       27.0         1     Backend\Mapping\StoredSettingMap.cs
+     17       8.0     1.0       59.0         1     Backend\Mapping\UserActionMap.cs
+     19      11.0     1.0      109.0         1     Backend\Mapping\UserMap.cs
+     13       4.0     1.0        9.0         1     Backend\Objects\Category.cs
+     12       0.0     0.0        0.0         0     Backend\Objects\Customer.cs
+     27       4.3     2.3       16.3         3     Backend\Objects\Product.cs
+     14       0.0     0.0        0.0         0     Backend\Objects\Sale.cs
+      9       0.0     0.0        0.0         0     Backend\Objects\StoredSetting.cs
+     87       4.9     1.3       26.4        14     Backend\Objects\User.cs
+     27       0.0     0.0        0.0         0     Backend\Objects\UserAction.cs
+     29       0.0     0.0        0.0         0     Backend\Objects\UserPermission.cs
+     14       0.0     0.0        0.0         0     Backend\Properties\AssemblyInfo.cs
+    124       8.0     1.8       40.3        12     Backend\Translation\TranslationHelper.cs
+     69       7.0     1.4       23.9         8     Backend\Utils\Animation.cs
+     57       8.0     2.2       69.8         5     Backend\Utils\EnumUtils.cs
+     91       7.6     2.0       49.1         7     Backend\Utils\Extensions.cs
+     20       5.0     1.0       18.0         1     Backend\Utils\GlobalStorage.cs
+     20       6.0     2.0       30.5         2     Backend\Utils\TimeMeasurer.cs
+     33      11.5     1.0       67.0         2     LightBankBackend\Data\LightBankDataManager.cs
+     16       8.0     1.0       46.0         1     LightBankBackend\Mapping\CardMapping.cs
+     17       9.0     1.0       55.0         1     LightBankBackend\Mapping\TransactionMapping.cs
+     16       8.0     1.0       46.0         1     LightBankBackend\Mapping\UserMapping.cs
+     10       0.0     0.0        0.0         0     LightBankBackend\Objects\Card.cs
+     10       0.0     0.0        0.0         0     LightBankBackend\Objects\Transaction.cs
+     11       0.0     0.0        0.0         0     LightBankBackend\Objects\User.cs
+     15       0.0     0.0        0.0         0     LightBankBackend\Properties\AssemblyInfo.cs
+     32       5.2     1.0       21.5         4     LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+     51       9.7     2.0       76.3         3     LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+    280     223.0    17.0     1683.0         1     LightPOS\Controls\StackBlur\StackBlur.cs
+    175       7.4     1.5       36.7        18     LightPOS\Controls\CurrencyButton.cs
+     23       5.0     1.3       22.3         3     LightPOS\Controls\ListBoxNoFlicker.cs
+     23       4.0     1.0       11.0         1     LightPOS\Controls\ModernProductButton.cs
+     29       7.3     1.0       38.3         3     LightPOS\Controls\ModernTabDrawHandler.cs
+    251       7.2     1.8       46.1        19     LightPOS\Controls\NickCustomTabControl.cs
+    169      15.6     1.9      111.1         9     LightPOS\Controls\OuterShadowPanel.cs
+     17       0.0     0.0        0.0         0     LightPOS\Controls\PercentageUpDown.cs
+    136      11.2     2.8       53.9         8     LightPOS\Controls\PriceKeypadControl.cs
+    116      12.3     3.0       83.0         7     LightPOS\Controls\SimpleSelectionControl.cs
+     37      30.0    10.0      171.0         1     LightPOS\Controls\TextBoxEx.cs
+     16       4.0     1.0       11.0         1     LightPOS\Controls\UserEventArgs.cs
+     75      17.3     4.0      113.3         3     LightPOS\Controls\UserPanel.cs
+     30       7.0     1.0       29.0         1     LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+     25       4.3     1.0       15.7         3     LightPOS\CurrencyImpl\MoneyCurrencyImpl.cs
+     55      10.7     1.7       58.7         3     LightPOS\Forms\POS\CurrencyPickerForm.cs
+     98      11.0     2.0       66.3         6     LightPOS\Forms\POS\PointOfSaleForm.cs
+     91      22.7     3.3      146.0         3     LightPOS\Forms\Products\ModifyCategoryForm.cs
+    117      16.0     2.0      114.8         6     LightPOS\Forms\Products\ModifyProductForm.cs
+    157      12.1     2.9       73.1        11     LightPOS\Forms\Users\ModifyUserForm.cs
+    123      20.4     3.0      127.6         5     LightPOS\Forms\Users\SecureUserLoginForm.cs
+    106      10.0     1.6       54.4         8     LightPOS\Forms\Users\SelectUserForm.cs
+    111      12.7     2.1       82.4         7     LightPOS\Forms\Users\UserLoginForm.cs
+     33       4.2     1.2       18.8         4     LightPOS\Forms\MainMenuForm.cs
+     56       7.6     2.2       49.4         5     LightPOS\Forms\ManagementForm.cs
+     40       7.7     1.3       60.7         3     LightPOS\Forms\ProductListBoxDrawHandler.cs
+     37       5.4     1.6       23.4         5     LightPOS\Forms\TemplateForm.cs
+     14       0.0     0.0        0.0         0     LightPOS\Properties\AssemblyInfo.cs
+      6       0.0     0.0        0.0         0     LightPOS\Settings\Holders\GeneralSettings.cs
+      8       0.0     0.0        0.0         0     LightPOS\Settings\ISettingHolder.cs
+     47       7.5     1.5       46.0         4     LightPOS\Settings\SettingsManager.cs
+    209      16.6     1.4      117.8         8     LightPOS\Utils\FrontendExtensions.cs
+    350      20.7     1.6       93.2        16     LightPOS\Utils\GraphicsExtensions.cs
+     71       4.0     1.1       20.4         8     LightPOS\Utils\Money.cs
+     58      15.0     2.3       73.0         3     LightPOS\Program.cs
+
+===========================================================================================================
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+     223     17   1683      2     279 StackBlur::Process@92-370@LightPOS\Controls\StackBlur\StackBlur.cs
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+      4970      10.8     1.9       62.5      320            1      0.00    0.06
+Duplicates
+===================================
+Duplicate block:
+--------------------------
+Backend\Data\DataManager.cs:329 ~ 337
+Backend\Data\DataManager.cs:344 ~ 352
+Backend\Data\DataManager.cs:360 ~ 368
+Backend\Data\DataManager.cs:422 ~ 430
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+Backend\Mapping\CategoryMap.cs:6 ~ 15
+Backend\Mapping\CustomerMap.cs:6 ~ 15
+Backend\Mapping\ProductMap.cs:6 ~ 15
+Backend\Mapping\SaleMap.cs:6 ~ 15
+Backend\Mapping\StoredSettingMap.cs:1 ~ 10
+Backend\Mapping\UserMap.cs:6 ~ 15
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+Backend\Mapping\CategoryMap.cs:6 ~ 16
+Backend\Mapping\CustomerMap.cs:6 ~ 16
+Backend\Mapping\ProductMap.cs:6 ~ 16
+Backend\Mapping\SaleMap.cs:6 ~ 16
+Backend\Mapping\UserMap.cs:6 ~ 16
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+Backend\Mapping\CustomerMap.cs:6 ~ 16
+Backend\Mapping\ProductMap.cs:6 ~ 16
+Backend\Mapping\SaleMap.cs:6 ~ 16
+Backend\Mapping\UserMap.cs:6 ~ 16
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+Backend\Mapping\CustomerMap.cs:6 ~ 17
+Backend\Mapping\ProductMap.cs:6 ~ 17
+Backend\Mapping\SaleMap.cs:6 ~ 17
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+Backend\Properties\AssemblyInfo.cs:6 ~ 40
+LightPOS\Properties\AssemblyInfo.cs:6 ~ 40
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+Backend\Properties\AssemblyInfo.cs:6 ~ 40
+LightBankBackend\Properties\AssemblyInfo.cs:2 ~ 36
+LightPOS\Properties\AssemblyInfo.cs:6 ~ 40
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+LightBankBackend\Mapping\CardMapping.cs:5 ~ 15
+LightBankBackend\Mapping\TransactionMapping.cs:5 ~ 15
+LightBankBackend\Mapping\UserMapping.cs:5 ~ 15
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+LightPOS\Controls\StackBlur\StackBlur.cs:140 ~ 166
+LightPOS\Controls\StackBlur\StackBlur.cs:259 ~ 284
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+LightPOS\Forms\POS\PointOfSaleForm.cs:3 ~ 8
+LightPOS\Forms\Products\ModifyProductForm.cs:9 ~ 14
+LightPOS\Forms\Users\ModifyUserForm.cs:10 ~ 15
+LightPOS\Utils\FrontendExtensions.cs:7 ~ 12
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+LightPOS\Forms\Users\SelectUserForm.cs:9 ~ 26
+LightPOS\Forms\Users\UserLoginForm.cs:9 ~ 26
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+LightPOS\Forms\Users\SelectUserForm.cs:8 ~ 26
+LightPOS\Forms\Users\UserLoginForm.cs:8 ~ 26
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Total duplicate rate: 5.16%
+Total unique rate: 95.60%
