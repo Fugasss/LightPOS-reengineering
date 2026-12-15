@@ -69,6 +69,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   A file planted in the working directory could decide which database was opened, and
   `BinaryFormatter` can run code while reading (S1).
 
+- Payment methods are listed in `Program.Main` instead of being discovered with MEF in every
+  assembly of the working directory. A DLL placed next to the application was loaded and run (S2).
+
 ### Removed
 
 - The LibZ post-build step, which needed a separately downloaded tool and failed without it.

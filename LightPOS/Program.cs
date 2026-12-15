@@ -6,8 +6,11 @@
 using System;
 using System.IO;
 using System.Windows.Forms;
+using NickAc.LightPOS.Backend.Currency;
+using CurrencyManager = NickAc.LightPOS.Backend.Currency.CurrencyManager;
 using NickAc.LightPOS.Backend.Data;
 using NickAc.LightPOS.Backend.Utils;
+using NickAc.LightPOS.Frontend.CurrencyImpl;
 using NickAc.LightPOS.Frontend.Forms.Users;
 
 namespace NickAc.LightPOS.Frontend
@@ -20,6 +23,10 @@ namespace NickAc.LightPOS.Frontend
         [STAThread]
         private static void Main()
         {
+
+            // Payment methods are listed here; nothing is discovered from the working directory (S2).
+            GlobalStorage.CurrencyManager = new CurrencyManager(new AbstractCurrency[] { new MoneyCurrencyImpl() });
+            GlobalStorage.CurrencyManager.LoadCurrencies();
 
             //Load settings prematurely
             SettingsManager.Initialize();

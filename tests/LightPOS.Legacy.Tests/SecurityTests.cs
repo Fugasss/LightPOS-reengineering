@@ -10,6 +10,7 @@ using NickAc.LightPOS.Backend.Currency;
 using NickAc.LightPOS.Backend.Data;
 using NickAc.LightPOS.Backend.Mapping.Other;
 using NickAc.LightPOS.Backend.Objects;
+using NickAc.LightPOS.Frontend.CurrencyImpl;
 using Xunit;
 
 namespace LightPOS.Legacy.Tests
@@ -60,18 +61,18 @@ namespace LightPOS.Legacy.Tests
         }
 
         [Fact]
-        public void Legacy_PaymentPlugins_AreLoadedAndRunFromTheWorkingDirectory()
+        public void PaymentPluginInTheWorkingDirectory_IsNotLoaded()
         {
             var marker = Path.Combine(_db.Folder, "planted-plugin-ran.txt");
             CompilePlantedPlugin(Path.Combine(_db.Folder, "Planted.dll"), marker);
 
-            var manager = new CurrencyManager();
+            // The composition of Program: the payment methods are listed explicitly (S2).
+            var cash = new MoneyCurrencyImpl();
+            var manager = new CurrencyManager(new AbstractCurrency[] { cash });
             manager.LoadCurrencies();
 
-            // Any assembly in the working directory with an AbstractCurrency subclass is loaded and
-            // its Init() runs (finding S2).
-            Assert.Contains(manager.Currencies, c => c.Name == "planted");
-            Assert.True(File.Exists(marker));
+            Assert.Same(cash, Assert.Single(manager.Currencies));
+            Assert.False(File.Exists(marker));
         }
 
         private static void CompilePlantedPlugin(string output, string marker)

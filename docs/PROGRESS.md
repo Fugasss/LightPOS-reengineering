@@ -66,7 +66,7 @@ Notes:
 ## Phase 2: Platform and library upgrade (branch `phase/02-platform`)
 
 - [x] 1. Remove the `BinaryFormatter` cache (S1)
-- [ ] 2. Explicit list of payment methods instead of MEF (S2)
+- [x] 2. Explicit list of payment methods instead of MEF (S2)
 - [ ] 3. Remove unused projects and classes (A6, ADR 008)
 - [ ] 4. SDK-style projects, central package management, lock files
 - [ ] 5. Package upgrades, `docs/migration_log.md`
@@ -78,6 +78,8 @@ Notes:
 Notes:
 
 - Step 1 (2026-12-16): `DataFactory` builds the configuration on every start. The two S1 tests were replaced by tests of the fixed behaviour; both failed against the old code for the right reason (`docs/evidence/phase2/s1-failing-tests.txt`) and pass now (54 tests). `scripts/smoke-start.ps1` added: it starts the build in an empty folder and waits for the LightPOS window; used as the start check of every step from now on.
+
+- Step 2 (2026-12-16): `CurrencyManager` takes its payment methods in the constructor; `Program.Main` lists `MoneyCurrencyImpl`. The new S2 test uses the new constructor, so it cannot be run against the old code; the failing-before evidence is the phase 1 test `Legacy_PaymentPlugins_AreLoadedAndRunFromTheWorkingDirectory`, which passed on the old code (`docs/evidence/phase1/characterisation-tests.txt`). MEF remains in the UI settings manager, which only scans its own assembly; see step 3.
 
 ## Phase 3: Core
 

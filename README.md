@@ -19,7 +19,7 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 | Build | A clean clone builds with one command. The UI library is part of the repository, all projects target .NET Framework 4.8, and the LibZ packaging step is gone. |
 | Quality | The baseline is measured with pinned tools (`scripts/metrics.ps1`, results in `docs/evidence/baseline/summary.md`). |
 | Tests | Characterisation tests pin the behaviour of the legacy backend, including its defects, before anything is changed. They run in CI on every push. |
-| Security | The `BinaryFormatter` configuration cache is gone (S1). |
+| Security | The `BinaryFormatter` configuration cache is gone (S1), and payment methods are no longer loaded from any DLL in the working directory (S2). |
 | Findings | All 30 findings of the analysis have a status and evidence in `docs/FINDINGS.md`; most are reproduced by a test. |
 | Development | Commit messages are checked by a `commit-msg` hook that rejects attribution trailers. Enable it with `git config core.hooksPath .githooks`. |
 
