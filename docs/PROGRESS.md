@@ -141,15 +141,20 @@ Notes:
 - Step 7 (2026-12-16): `src/LightPOS.Migrator` (`lightpos-migrate import|inspect`, with `--fail-after` for drills), `docs/rollback.md`, `scripts/rollback-drill.ps1`. `smoke-start.ps1` gained `-WorkingDirectory` and `-ForbiddenTitle`, checked both ways. The drill passed (`docs/evidence/phase4/rollback-drill.log`): a failure injected after the products step leaves no new database and an unchanged legacy file; the legacy application then shows its users, not the first-run window; the real import matches all counts and sums; a second run changes nothing; after setting the new database aside, the legacy application works on the restored backup.
 - Acceptance (2026-12-16): the fixture is imported without loss (counts and sums equal, `LegacyImporterTests.Fixture_IsImportedWithoutLoss` and the drill log), an injected failure leaves the old database usable (drill steps 2 and 3, five importer tests), and the drill log is in `docs/evidence/phase4/`.
 
-## Phase 5: Payments and receipts
+## Phase 5: Payments and receipts (branch `phase/05-payments`)
 
-- [ ] 1. Cash payment (F1)
-- [ ] 2. `IPaymentGateway` and the in-process simulator
+- [x] 1. Cash payment (F1) (Core part in phase 3, see notes)
+- [x] 2. `IPaymentGateway` and the in-process simulator
 - [ ] 3. `LightPOS.PaymentMock`
 - [ ] 4. `HttpPaymentGateway` with timeout and idempotency key
 - [ ] 5. `FileReceiptPrinter`
 - [ ] 6. Integration tests for all scenarios
 - [ ] Acceptance: both payment methods store a complete sale, a declined payment stores nothing
+
+Notes:
+
+- Step 1 (2026-12-16): the cash rules were built in phase 3: `Payment.Cash` (received at least the total, change) and `SaleService.PayCashAsync` (`InsufficientCash`), with unit tests and the EF integration test of phase 4. The cash window uses them in phase 6, which closes F1 in the UI.
+- Step 2 (2026-12-16): `IPaymentGateway` documents that terminal problems are results, not exceptions, and that a timeout is resolved by a status query. `SimulatedPaymentGateway` (Infrastructure, marked MOCK) answers by scenario (approve, decline, timeout, error) and returns the first result for a repeated idempotency key. 153 unit tests pass.
 
 ## Phase 6: MVP
 
