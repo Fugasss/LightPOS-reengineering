@@ -46,6 +46,7 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   menu item, audit names, control disposal, `nh.config` and payment plug-in loading.
 - `scripts/smoke-start.ps1`: starts the built application in an empty folder and checks that its
   window appears.
+- `docs/adr/`: architecture decision records 001 to 008.
 
 ### Changed
 
