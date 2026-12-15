@@ -43,13 +43,16 @@ internal sealed class NoReceipts : IReceiptPrinter
 /// <summary>The Core services on the real data layer, one DI scope per operation like the application.</summary>
 internal static class AppHarness
 {
-    public static ServiceProvider Build(TestDatabase db, TestCurrentUser currentUser, TestClock? clock = null, IPaymentGateway? gateway = null)
+    public static ServiceProvider Build(TestDatabase db, TestCurrentUser currentUser, TestClock? clock = null, IPaymentGateway? gateway = null, IPasswordHasher? hasher = null)
+        => Build(db.Path, currentUser, clock, gateway, hasher);
+
+    public static ServiceProvider Build(string databasePath, TestCurrentUser currentUser, TestClock? clock = null, IPaymentGateway? gateway = null, IPasswordHasher? hasher = null)
     {
         var services = new ServiceCollection();
-        services.AddLightPosData(db.Path);
+        services.AddLightPosData(databasePath);
         services.AddSingleton<IClock>(clock ?? new TestClock());
         services.AddSingleton<ICurrentUser>(currentUser);
-        services.AddSingleton<IPasswordHasher, TestHasher>();
+        services.AddSingleton(hasher ?? new TestHasher());
         services.AddSingleton(gateway ?? new ApprovingGateway());
         services.AddSingleton<IReceiptPrinter, NoReceipts>();
         services.AddSingleton(new SalesOptions("EUR"));

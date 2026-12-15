@@ -117,6 +117,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Security
 
+- Passwords are hashed with PBKDF2-HMAC-SHA256, 600,000 iterations (OWASP), a random salt per
+  password and a constant-time comparison. Imported legacy hashes work once and are replaced at the
+  next sign-in (S4).
 - The NHibernate configuration is no longer cached in `nh.config` with `BinaryFormatter`.
   A file planted in the working directory could decide which database was opened, and
   `BinaryFormatter` can run code while reading (S1).

@@ -78,6 +78,26 @@ public sealed class LegacyImporterTests : IDisposable
     }
 
     [Fact]
+    public async Task ImportedUser_SignsInWithTheLegacyPassword_AndGetsAPbkdf2Hash()
+    {
+        await Importer.ImportAsync(LegacyPath, TargetPath, Utc, Ct);
+        var hasher = new LightPOS.Infrastructure.Security.Pbkdf2PasswordHasher(1_000);
+        await using var app = AppHarness.Build(TargetPath, new TestCurrentUser(), hasher: hasher);
+
+        // The fixture's documented password (tests/fixtures/legacy/README.md).
+        var signIn = await app.InScopeAsync<LightPOS.Core.Application.AuthenticationService, LightPOS.Core.Application.Result<LightPOS.Core.Domain.User>>(
+            s => s.SignInAsync("Administrator", "admin-fixture-1", Ct));
+        var wrong = await app.InScopeAsync<LightPOS.Core.Application.AuthenticationService, LightPOS.Core.Application.Result<LightPOS.Core.Domain.User>>(
+            s => s.SignInAsync("Cashier", "admin-fixture-1", Ct));
+
+        Assert.True(signIn.IsSuccess);
+        Assert.False(wrong.IsSuccess);
+        await using var db = new TestDatabaseView(TargetPath);
+        Assert.Equal(1, await db.ScalarAsync("SELECT COUNT(*) FROM Users WHERE UserName = 'Administrator' AND PasswordHash LIKE 'pbkdf2-sha256$1000$%'", Ct));
+        Assert.Equal(2, await db.ScalarAsync("SELECT COUNT(*) FROM Users WHERE PasswordHash LIKE 'legacy-sha256$%'", Ct));
+    }
+
+    [Fact]
     public async Task LegacyLocalTimes_BecomeUtc()
     {
         var zone = TimeZoneInfo.CreateCustomTimeZone("UTC+03", TimeSpan.FromHours(3), "UTC+03", "UTC+03");

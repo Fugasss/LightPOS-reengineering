@@ -158,7 +158,7 @@ Notes:
 - Steps 3, 4 and 6 in one commit (2026-12-16): the tests of the mock service go through the HTTP gateway, so they belong together. `src/LightPOS.PaymentMock`: `POST /payments`, `GET /payments/{id}` (the id is the idempotency key), `GET /health`, OpenAPI at `/openapi/v1.json`, logs with key, amount, currency, status and scenario only. The timeout scenario records the charge and answers late, as a lost reply would. `HttpPaymentGateway` cancels after its timeout and then asks for the status of the same id, never posting again. 19 new integration tests: approve, decline, timeout (resolved by a status query, one charge), error, repeated key, key reused for another amount (409), validation, unknown id, unreachable terminal; and sales through the services, both terminals and SQLite: approved card and cash payments store a complete sale, a declined one stores nothing. 48 integration tests pass.
 - Step 5 (2026-12-16): `FileReceiptPrinter` writes `receipt-<sale>-<time>.txt` with the MOCK notice in the first line, lines with quantity, unit price, tax and total, payment, change or card reference. Gate: build, 263 tests, format, vulnerable packages, start check all pass.
 
-## Phase 6: MVP
+## Phase 6: MVP (branch `phase/06-mvp`)
 
 - [ ] 1. `LightPOS.Presentation`, `INavigator`, `ICurrentUser`
 - [ ] 2.1 Product editor
@@ -175,10 +175,14 @@ Notes:
 - [ ] 7. Architecture tests (SC6) and form smoke test
 - [ ] Acceptance: no business logic in forms, manual checklist confirmed
 
+Notes:
+
+- Plan change (2026-12-16): phase 7 steps 1 and 2 (PBKDF2 hashing, legacy hashes accepted once) come first in phase 6, because the login window cannot use the new data layer without a real `IPasswordHasher`. `Pbkdf2PasswordHasher`: PBKDF2-HMAC-SHA256, 600,000 iterations from the OWASP Password Storage Cheat Sheet (`docs/evidence/phase6/owasp-pbkdf2.txt`), 16-byte random salt, format `pbkdf2-sha256$iterations$salt$hash`, `FixedTimeEquals`; legacy and weaker hashes succeed with a rehash request. An imported fixture user signs in with the legacy password and then has a PBKDF2 hash (integration test). Phase 6 also carries phase 4 step 6 (remove NHibernate, `DataManager`, `Backend`).
+
 ## Phase 7: Security hardening
 
-- [ ] 1. PBKDF2 password hashing (S4)
-- [ ] 2. Re-hash legacy hashes after login
+- [x] 1. PBKDF2 password hashing (S4) (done in phase 6, see its notes)
+- [x] 2. Re-hash legacy hashes after login (done in phase 6)
 - [ ] 3. Persistent progressive login delay (S5)
 - [ ] 4. Minimum password length in the service
 - [ ] 5. A test for every permission
