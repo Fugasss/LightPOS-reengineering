@@ -71,6 +71,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   completely (A3).
 - The location of the new database is configurable (`Database:Path`, for example the environment
   variable `Database__Path`); the default is `%LOCALAPPDATA%\LightPOS\LightPOS.db`.
+- `LegacyImporter`: imports a legacy database into a new file after a verified backup, compares
+  counts and sums, switches only on success and never writes to the legacy file; a second run does
+  nothing.
 
 ### Changed
 

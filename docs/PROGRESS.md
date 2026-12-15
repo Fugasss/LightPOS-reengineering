@@ -123,8 +123,8 @@ Notes:
 - [x] 1. `LightPOS.Data`, EF Core, initial migration, ADR 004
 - [x] 2. Repositories, rollback on failure (A3)
 - [x] 3. Configurable database location
-- [ ] 4. Legacy importer
-- [ ] 5. Seed the generic customer (F2)
+- [x] 4. Legacy importer
+- [x] 5. Seed the generic customer (F2) (not needed, see notes)
 - [ ] 6. Switch to the new data layer, remove NHibernate and `DataManager`
 - [ ] 7. `docs/rollback.md`, `scripts/rollback-drill.ps1`
 - [ ] Acceptance: fixture imported without loss, injected failure leaves the old database usable, drill log in `docs/evidence/`
@@ -136,6 +136,8 @@ Notes:
 - Step 1 (2026-12-16): `src/LightPOS.Data` with EF Core 10.0.16 on SQLite, persistence entities separate from the domain, migration `InitialSchema` (`docs/evidence/phase4/initial-schema.sql`), `dotnet-ef` 10.0.16 as a local tool (`dotnet-tools.json`). Migrations are marked as generated code. `tests/LightPOS.IntegrationTests` (9 schema tests: unique barcode and user name, check constraints, restricted deletes, money sorts by value) runs in the Linux CI job.
 - Step 2 (2026-12-16): repositories and `EfUnitOfWork`: the first write opens a transaction, repositories flush inside it so new rows get ids, `SaveChangesAsync` commits; a failure or a dispose without commit rolls everything back and clears the tracker (A3). `AddLightPosData` registers them per DI scope. 14 integration tests: the Core services on SQLite store and read users, categories, products, a sale with lines, time, cashier and payment, and the audit; selling a product twice keeps both sales (D2); a failed or abandoned unit leaves nothing.
 - Step 3 (2026-12-16): `DatabaseLocation`: `Database:Path` from configuration (environment variable `Database__Path`, command line, appsettings) or `%LOCALAPPDATA%\LightPOS\LightPOS.db`; the folder is created. The host resolves it and registers the data layer; nothing opens the new database until the forms use it in phase 6. 225 tests pass.
+- Step 4 (2026-12-16): `LegacyImporter` with migration `LegacyImport` (tables `LegacyImports`, `LegacySales`). It opens the legacy file read-only, checks the schema, makes a backup and compares its SHA-256, imports into `<target>.importing` in one transaction keeping the legacy ids, compares counts and sums, and only then renames the file into place; the same source a second time is a no-op; an existing unrelated target is refused. Legacy money was stored as REAL and is read through double; legacy local times become UTC in a given zone; legacy password hashes are kept as `legacy-sha256$salt$hash` for the hasher of phase 7; legacy sales keep their totals in `LegacySales` because their lines and date are lost (D1 to D3); customers are counted, not imported. 11 importer tests: the fixture is imported without loss, an injected failure after any step leaves no new file and the legacy file unchanged and readable, and a retry then succeeds.
+- Step 5 (2026-12-16), deviation: the new model has no customer at all (customers were never a feature: the legacy code only created a throwaway generic one). A sale needs no customer, so F2 cannot occur and nothing needs seeding.
 
 ## Phase 5: Payments and receipts
 

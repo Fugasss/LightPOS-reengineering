@@ -103,3 +103,37 @@ internal sealed class AuditEntryEntity
 
     public required string Description { get; set; }
 }
+
+/// <summary>One completed import of a legacy database; the source hash makes a second run a no-op.</summary>
+internal sealed class LegacyImportEntity
+{
+    public int Id { get; set; }
+
+    public required string SourceSha256 { get; set; }
+
+    public required string SourceFileName { get; set; }
+
+    public long ImportedAtUtcMs { get; set; }
+
+    public required string Report { get; set; }
+}
+
+/// <summary>
+/// A sale of the legacy application. Its lines cannot be rebuilt (D2, D3) and it has no date (D1),
+/// so it is kept as it was instead of being turned into a sale of the new model. The amounts are
+/// the legacy floating-point values written as invariant text.
+/// </summary>
+internal sealed class LegacySaleEntity
+{
+    public int Id { get; set; }
+
+    public int LegacySaleId { get; set; }
+
+    public int? CashierId { get; set; }
+
+    public required string TotalPrice { get; set; }
+
+    public required string PaidPrice { get; set; }
+
+    public required string ChangePrice { get; set; }
+}

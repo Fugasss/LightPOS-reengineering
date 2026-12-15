@@ -15,6 +15,10 @@ public sealed class LightPosDbContext(DbContextOptions<LightPosDbContext> option
 
     internal DbSet<AuditEntryEntity> AuditEntries => Set<AuditEntryEntity>();
 
+    internal DbSet<LegacyImportEntity> LegacyImports => Set<LegacyImportEntity>();
+
+    internal DbSet<LegacySaleEntity> LegacySales => Set<LegacySaleEntity>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<UserEntity>(user =>
@@ -71,6 +75,20 @@ public sealed class LightPosDbContext(DbContextOptions<LightPosDbContext> option
             entry.Property(a => a.Action).HasMaxLength(40);
             entry.HasOne<UserEntity>().WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.Restrict);
             entry.HasIndex(a => a.TimestampUtcMs);
+        });
+
+        modelBuilder.Entity<LegacyImportEntity>(import =>
+        {
+            import.ToTable("LegacyImports");
+            import.Property(i => i.SourceSha256).HasMaxLength(64);
+            import.HasIndex(i => i.SourceSha256).IsUnique();
+        });
+
+        modelBuilder.Entity<LegacySaleEntity>(sale =>
+        {
+            sale.ToTable("LegacySales");
+            sale.HasOne<UserEntity>().WithMany().HasForeignKey(s => s.CashierId).OnDelete(DeleteBehavior.Restrict);
+            sale.HasIndex(s => s.LegacySaleId).IsUnique();
         });
     }
 }

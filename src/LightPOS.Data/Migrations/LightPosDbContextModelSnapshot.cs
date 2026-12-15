@@ -68,6 +68,70 @@ namespace LightPOS.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LightPOS.Data.Entities.LegacyImportEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ImportedAtUtcMs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Report")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceFileName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SourceSha256")
+                        .IsUnique();
+
+                    b.ToTable("LegacyImports", (string)null);
+                });
+
+            modelBuilder.Entity("LightPOS.Data.Entities.LegacySaleEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CashierId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ChangePrice")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("LegacySaleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PaidPrice")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TotalPrice")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CashierId");
+
+                    b.HasIndex("LegacySaleId")
+                        .IsUnique();
+
+                    b.ToTable("LegacySales", (string)null);
+                });
+
             modelBuilder.Entity("LightPOS.Data.Entities.ProductEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -244,6 +308,14 @@ namespace LightPOS.Data.Migrations
                     b.HasOne("LightPOS.Data.Entities.UserEntity", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("LightPOS.Data.Entities.LegacySaleEntity", b =>
+                {
+                    b.HasOne("LightPOS.Data.Entities.UserEntity", null)
+                        .WithMany()
+                        .HasForeignKey("CashierId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
