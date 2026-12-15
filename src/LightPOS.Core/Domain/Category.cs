@@ -8,6 +8,8 @@ public sealed record Category
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         if (taxRate is < 0m or >= 1m)
             throw new ArgumentOutOfRangeException(nameof(taxRate), taxRate, "The tax rate is a fraction from 0 to below 1.");
+        if (decimal.Round(taxRate, 4) != taxRate)
+            throw new ArgumentOutOfRangeException(nameof(taxRate), taxRate, "A tax rate has at most four decimals (0.01 %).");
         Id = id;
         Name = name.Trim();
         TaxRate = taxRate;

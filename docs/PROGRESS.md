@@ -118,16 +118,28 @@ Notes:
   Part 3: `SaleService` (cash and card; DoSale and PrintReceipt checked, S3; a declined or failed payment stores nothing and never touches the cart; every sale audited, S6). 144 unit tests pass. The card path is a first version; phase 5 adds timeouts and status queries.
 - Step 6 (2026-12-16): `Program.Main` builds a generic host; `ServiceRegistration.AddLightPos` is the composition root. Registered: `SystemClock` (new project `LightPOS.Infrastructure`), `LegacyCurrentUser` (an `ICurrentUser` adapter over `GlobalStorage.CurrentUser`, so presenters and legacy forms see the same user) and the payment methods; the legacy forms take the `CurrencyManager` from the container. Not registered yet: the Core services, because their repositories come with EF Core in phase 4; the container validates on build, so registering them now would fail. Tests: composition resolves with `ValidateOnBuild`, the adapter keeps both sides in step, Infrastructure has no UI reference. 205 tests pass (145 unit, 60 legacy); the start check passes.
 
-## Phase 4: Data layer and migration
+## Phase 4: Data layer and migration (branch `phase/04-data`)
 
-- [ ] 1. `LightPOS.Data`, EF Core, initial migration, ADR 004
-- [ ] 2. Repositories, rollback on failure (A3)
-- [ ] 3. Configurable database location
-- [ ] 4. Legacy importer
-- [ ] 5. Seed the generic customer (F2)
-- [ ] 6. Switch to the new data layer, remove NHibernate and `DataManager`
-- [ ] 7. `docs/rollback.md`, `scripts/rollback-drill.ps1`
-- [ ] Acceptance: fixture imported without loss, injected failure leaves the old database usable, drill log in `docs/evidence/`
+- [x] 1. `LightPOS.Data`, EF Core, initial migration, ADR 004
+- [x] 2. Repositories, rollback on failure (A3)
+- [x] 3. Configurable database location
+- [x] 4. Legacy importer
+- [x] 5. Seed the generic customer (F2) (not needed, see notes)
+- [ ] 6. Switch to the new data layer, remove NHibernate and `DataManager` (moved to phase 6, see notes)
+- [x] 7. `docs/rollback.md`, `scripts/rollback-drill.ps1`
+- [x] Acceptance: fixture imported without loss, injected failure leaves the old database usable, drill log in `docs/evidence/`
+
+Notes:
+
+- Plan change (2026-12-16): step 6 (switch the application to the new data layer, remove NHibernate and `DataManager`) moves to phase 6. The 32 `DataManager` calls sit in the forms, and phase 6 rewrites exactly those forms as presenters over the Core services; doing step 6 now would change every form twice. Phase 6 therefore ends with removing NHibernate, `DataManager` and `Backend`. Steps 1 to 5 and 7 do not depend on it.
+- Money is stored as integer cents and tax rates as basis points (ADR 004), so Core now refuses prices with more than two decimals and tax rates with more than four.
+- Step 1 (2026-12-16): `src/LightPOS.Data` with EF Core 10.0.16 on SQLite, persistence entities separate from the domain, migration `InitialSchema` (`docs/evidence/phase4/initial-schema.sql`), `dotnet-ef` 10.0.16 as a local tool (`dotnet-tools.json`). Migrations are marked as generated code. `tests/LightPOS.IntegrationTests` (9 schema tests: unique barcode and user name, check constraints, restricted deletes, money sorts by value) runs in the Linux CI job.
+- Step 2 (2026-12-16): repositories and `EfUnitOfWork`: the first write opens a transaction, repositories flush inside it so new rows get ids, `SaveChangesAsync` commits; a failure or a dispose without commit rolls everything back and clears the tracker (A3). `AddLightPosData` registers them per DI scope. 14 integration tests: the Core services on SQLite store and read users, categories, products, a sale with lines, time, cashier and payment, and the audit; selling a product twice keeps both sales (D2); a failed or abandoned unit leaves nothing.
+- Step 3 (2026-12-16): `DatabaseLocation`: `Database:Path` from configuration (environment variable `Database__Path`, command line, appsettings) or `%LOCALAPPDATA%\LightPOS\LightPOS.db`; the folder is created. The host resolves it and registers the data layer; nothing opens the new database until the forms use it in phase 6. 225 tests pass.
+- Step 4 (2026-12-16): `LegacyImporter` with migration `LegacyImport` (tables `LegacyImports`, `LegacySales`). It opens the legacy file read-only, checks the schema, makes a backup and compares its SHA-256, imports into `<target>.importing` in one transaction keeping the legacy ids, compares counts and sums, and only then renames the file into place; the same source a second time is a no-op; an existing unrelated target is refused. Legacy money was stored as REAL and is read through double; legacy local times become UTC in a given zone; legacy password hashes are kept as `legacy-sha256$salt$hash` for the hasher of phase 7; legacy sales keep their totals in `LegacySales` because their lines and date are lost (D1 to D3); customers are counted, not imported. 11 importer tests: the fixture is imported without loss, an injected failure after any step leaves no new file and the legacy file unchanged and readable, and a retry then succeeds.
+- Step 5 (2026-12-16), deviation: the new model has no customer at all (customers were never a feature: the legacy code only created a throwaway generic one). A sale needs no customer, so F2 cannot occur and nothing needs seeding.
+- Step 7 (2026-12-16): `src/LightPOS.Migrator` (`lightpos-migrate import|inspect`, with `--fail-after` for drills), `docs/rollback.md`, `scripts/rollback-drill.ps1`. `smoke-start.ps1` gained `-WorkingDirectory` and `-ForbiddenTitle`, checked both ways. The drill passed (`docs/evidence/phase4/rollback-drill.log`): a failure injected after the products step leaves no new database and an unchanged legacy file; the legacy application then shows its users, not the first-run window; the real import matches all counts and sums; a second run changes nothing; after setting the new database aside, the legacy application works on the restored backup.
+- Acceptance (2026-12-16): the fixture is imported without loss (counts and sums equal, `LegacyImporterTests.Fixture_IsImportedWithoutLoss` and the drill log), an injected failure leaves the old database usable (drill steps 2 and 3, five importer tests), and the drill log is in `docs/evidence/phase4/`.
 
 ## Phase 5: Payments and receipts
 

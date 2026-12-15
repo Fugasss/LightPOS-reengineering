@@ -9,6 +9,8 @@ public sealed record Product
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         if (unitPrice <= 0m)
             throw new ArgumentOutOfRangeException(nameof(unitPrice), unitPrice, "A price must be greater than zero.");
+        if (decimal.Round(unitPrice, 2) != unitPrice)
+            throw new ArgumentOutOfRangeException(nameof(unitPrice), unitPrice, "A price has at most two decimals.");
         Id = id;
         Barcode = barcode.Trim();
         Name = name.Trim();

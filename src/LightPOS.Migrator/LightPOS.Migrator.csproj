@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Command-line tool for the legacy import and the rollback drill (docs/rollback.md). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>LightPOS.Migrator</RootNamespace>
+    <AssemblyName>lightpos-migrate</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LightPOS.Data\LightPOS.Data.csproj" />
+    <ProjectReference Include="..\LightPOS.Infrastructure\LightPOS.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

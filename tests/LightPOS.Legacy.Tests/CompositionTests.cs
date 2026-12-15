@@ -23,8 +23,10 @@ namespace LightPOS.Legacy.Tests
             _db.Dispose();
         }
 
-        private static ServiceProvider Compose() =>
-            new ServiceCollection().AddLightPos().BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
+        private ServiceProvider Compose() =>
+            new ServiceCollection()
+                .AddLightPos(System.IO.Path.Combine(_db.Folder, "LightPOS.db"))
+                .BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
         [Fact]
         public void CompositionRoot_ResolvesTheClockAndTheCashPaymentOnly()
