@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "dot-net-transitions": {
+        "type": "Direct",
+        "requested": "[1.2.1, )",
+        "resolved": "1.2.1",
+        "contentHash": "9fDmNS28thlHiY1r7x2AV1zsuWBgrqmaH1XH5eiUeei6bQnyh8/TA0Ntb04b+fk6rR4PIsLO6AHeTY6lcmnwEA=="
+      },
+      "JetBrains.Annotations": {
+        "type": "Direct",
+        "requested": "[11.1.0, )",
+        "resolved": "11.1.0",
+        "contentHash": "umU4AjekbwDeUaAmzThW9m2e1u1VYL2WAcp85CnyI7QDl9EFI547dh9XRKb8ogY+1uGLxOOksQu1T+ADkQOccA=="
+      },
+      "System.Data.SQLite.Core": {
+        "type": "Direct",
+        "requested": "[1.0.108, )",
+        "resolved": "1.0.108",
+        "contentHash": "BwfMIy9q4OBRCKlAPMOfu2SuVm/5sfHHCqIWqT9n3U4ytmv9vXSXIkpntmYACBbwcTFh1tqcoJPSLKFOsD5ruA=="
+      },
+      "System.Resources.Extensions": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "IR7VmmWGaXG0LzRU47qSmy7L1kgo8RJ6I5u4IP8YvCCtvq+ArPEO6S3LBO4uZ2xIcZ6ske1/6LiWXAzAU3arog==",
+        "dependencies": {
+          "System.Formats.Nrbf": "10.0.16",
+          "System.Memory": "4.6.3"
+        }
+      },
+      "Microsoft.Bcl.HashCode": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "GI4jcoi6eC9ZhNOQylIBaWOQjyGaR8T6N3tC1u8p3EXfndLCVNNWa+Zp+ocjvvS3kNBN09Zma2HXL0ezO0dRfw=="
+      },
+      "System.Buffers": {
+        "type": "Transitive",
+        "resolved": "4.6.1",
+        "contentHash": "N8GXpmiLMtljq7gwvyS+1QvKT/W2J8sNAvx+HVg4NGmsG/H+2k/y9QI23auLJRterrzCiDH+IWAw4V/GPwsMlw=="
+      },
+      "System.Collections.Immutable": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "SCVN65XTARHOwxFBkq4YSLdCk4ExJ57rvjW0Mmr5z7huEU/ynYWbvomnhh5XInuoFHMdXIGDLVvKR4CllH2mHw==",
+        "dependencies": {
+          "System.Memory": "4.6.3",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.2"
+        }
+      },
+      "System.Formats.Nrbf": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "mGUbKpfnAW1AGKgEbC2IWaNLLuUSbB01Jep8RgpLhAliIHONVG8rLPpATrZQEpto3p2swJKZ2/r3dhQWD/fuhw==",
+        "dependencies": {
+          "Microsoft.Bcl.HashCode": "6.0.0",
+          "System.Reflection.Metadata": "10.0.16",
+          "System.ValueTuple": "4.6.2"
+        }
+      },
+      "System.Memory": {
+        "type": "Transitive",
+        "resolved": "4.6.3",
+        "contentHash": "qdcDOgnFZY40+Q9876JUHnlHu7bosOHX8XISRoH94fwk6hgaeQGSgfZd8srWRZNt5bV9ZW2TljcegDNxsf+96A==",
+        "dependencies": {
+          "System.Buffers": "4.6.1",
+          "System.Numerics.Vectors": "4.6.1",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.2"
+        }
+      },
+      "System.Numerics.Vectors": {
+        "type": "Transitive",
+        "resolved": "4.6.1",
+        "contentHash": "sQxefTnhagrhoq2ReR0D/6K0zJcr9Hrd6kikeXsA1I8kOCboTavcUC4r7TSfpKFeE163uMuxZcyfO1mGO3EN8Q=="
+      },
+      "System.Reflection.Metadata": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "HECdwQXjBwJ/Djqb5gS3luoEsVSvGRmDadv3zJktuwn4nYod9r2xpjUls/tnQjOAQ/oQzepzGTMtlc4f0tKifQ==",
+        "dependencies": {
+          "System.Collections.Immutable": "10.0.16"
+        }
+      },
+      "System.Runtime.CompilerServices.Unsafe": {
+        "type": "Transitive",
+        "resolved": "6.1.2",
+        "contentHash": "2hBr6zdbIBTDE3EhK7NSVNdX58uTK6iHW/P/Axmm9sl1xoGSLqDvMtpecn226TNwHByFokYwJmt/aQQNlO5CRw=="
+      },
+      "System.ValueTuple": {
+        "type": "Transitive",
+        "resolved": "4.6.2",
+        "contentHash": "yQgmjfFximrNm9LIV3mL6T5MzjeC+epeE5rl4hXxAlYmxby7RM1dPSkIKXk9HNkl6G54h2JHOmLD46+Pey+IRg=="
+      },
+      "backend": {
+        "type": "Project",
+        "dependencies": {
+          "FluentNHibernate": "[2.0.3, )",
+          "Iesi.Collections": "[4.0.2, )",
+          "JetBrains.Annotations": "[11.1.0, )",
+          "ModernUIDoneRight": "[1.0.0, )",
+          "NHibernate": "[4.1.1.4000, )",
+          "System.Data.SQLite.Core": "[1.0.108, )"
+        }
+      },
+      "modernuidoneright": {
+        "type": "Project"
+      },
+      "FluentNHibernate": {
+        "type": "CentralTransitive",
+        "requested": "[2.0.3, )",
+        "resolved": "2.0.3",
+        "contentHash": "qlnjj/a2ClTVWLw0uESCBsmd5r+LaeNXoaUiVyeGzpXmqTs/mfcgZP+GO63xp3VTq4ydNBHKBuWMFMndW/uzOQ==",
+        "dependencies": {
+          "NHibernate": "4.0.0"
+        }
+      },
+      "Iesi.Collections": {
+        "type": "CentralTransitive",
+        "requested": "[4.0.2, )",
+        "resolved": "4.0.2",
+        "contentHash": "Yhgym/O5z/auL4A272UZkxlhXwQbUIBITJBqZS1U25ztziG5BYLylmrxXwz968y7TJXWJvfaL1L4PxUbGRKGwg=="
+      },
+      "NHibernate": {
+        "type": "CentralTransitive",
+        "requested": "[4.1.1.4000, )",
+        "resolved": "4.1.1.4000",
+        "contentHash": "fkEXDonHwL8hbvIn+FlGNKaPnk1OQT+adsAGVlua9EQ8Ba+lNedCkfrWA9D1g5X95DLjFpO4A1iqQHVwDVLayA==",
+        "dependencies": {
+          "Iesi.Collections": "[4.0.0, 5.0.0)"
+        }
+      }
+    }
+  }
+}

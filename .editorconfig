@@ -1,0 +1,20 @@
+# Matches the style the code already uses; rules are tightened project by project in phase 2.8.
+# Line endings are left to .gitattributes (text=auto).
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_size = 4
+csharp_new_line_before_open_brace = all
+dotnet_sort_system_directives_first = true
+
+[*.{csproj,props,targets,resx,config,yml,yaml,json}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

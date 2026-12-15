@@ -50,6 +50,12 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- All projects use the SDK project format with `PackageReference`, central package versions
+  (`Directory.Packages.props`), shared settings (`Directory.Build.props`), `.editorconfig` and lock
+  files. The solution builds with `dotnet build`; the build output moved to `bin\Release\net48\`.
+- CI restores in locked mode, builds and tests with the dotnet CLI and checks that the application
+  starts.
+
 - All projects, including the vendored UI library, target .NET Framework 4.8 instead of 4.0 and 4.5.
   The 4.0 and 4.5 targeting packs are no longer part of current Visual Studio Build Tools.
 - `LightPOS` and `Backend` reference the vendored `ModernUIDoneRight` project instead of a DLL

@@ -22,40 +22,20 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="4.0.4" />
-    <!-- Same version as the legacy backend; brings the native SQLite library into the output. -->
-    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.108" />
+    <PackageReference Include="xunit.v3" />
+    <!-- Brings the native SQLite library into the test output (see LightPOS.csproj). -->
+    <PackageReference Include="System.Data.SQLite.Core" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Backend\Backend.csproj" />
+    <ProjectReference Include="..\..\LightPOS\LightPOS.csproj" />
+    <ProjectReference Include="..\..\external\ModernUIDoneRight\ModernUIDoneRight.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The legacy backend uses packages.config; its assemblies are referenced from the restored packages folder. -->
-    <Reference Include="NHibernate">
-      <HintPath>..\..\packages\NHibernate.4.1.1.4000\lib\net40\NHibernate.dll</HintPath>
-    </Reference>
-    <Reference Include="FluentNHibernate">
-      <HintPath>..\..\packages\FluentNHibernate.2.0.3.0\lib\net40\FluentNHibernate.dll</HintPath>
-    </Reference>
-    <Reference Include="Iesi.Collections">
-      <HintPath>..\..\packages\Iesi.Collections.4.0.2\lib\net40\Iesi.Collections.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- The forms are tested against the application as built by the legacy MSBuild step (see the
-         README), so that the tests exercise the same binary the user starts. -->
-    <Reference Include="LightPOS">
-      <HintPath>..\..\LightPOS\bin\$(Configuration)\LightPOS.exe</HintPath>
-    </Reference>
-    <Reference Include="ModernUIDoneRight">
-      <HintPath>..\..\LightPOS\bin\$(Configuration)\ModernUIDoneRight.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
 </Project>

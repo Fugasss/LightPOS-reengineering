@@ -68,7 +68,7 @@ Notes:
 - [x] 1. Remove the `BinaryFormatter` cache (S1)
 - [x] 2. Explicit list of payment methods instead of MEF (S2)
 - [x] 3. Remove unused projects and classes (A6, ADR 008)
-- [ ] 4. SDK-style projects, central package management, lock files
+- [x] 4. SDK-style projects, central package management, lock files
 - [ ] 5. Package upgrades, `docs/migration_log.md`
 - [ ] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
 - [ ] 7. Default font and DPI mode, compare windows with the baseline
@@ -83,6 +83,8 @@ Notes:
 
 - ADRs 001 to 008 written before step 3 (`docs/adr/`); the plan does not assign them to a phase, and ADR 008 justifies step 3.
 - Step 3 (2026-12-16): removed `LightBankBackend`, `MioReaderWrapper`, `Money` and the settings manager (UI and backend parts), which found no holder and did nothing. Newtonsoft.Json was used only there and is removed with it; one of the three vulnerable package warnings is gone. The `StoredSetting` mapping stays for the legacy schema. Build, 54 tests and the start check pass.
+
+- Step 4 (2026-12-16): all projects are SDK-style on net48 with `PackageReference`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig` and `packages.lock.json`. Everything builds with `dotnet build`; Visual Studio MSBuild is no longer needed, and the test project is back in `LightPOS.sln`. Same package versions as before; unused packages dropped (NHibernate.Mapping.Attributes, System.Data.SQLite.Linq, Transitions in Backend). Added System.Resources.Extensions, which the .NET SDK needs to embed the forms' images. The vendored library changed in the same commit, against the plan's "separate commits" rule, because no intermediate state builds: old-style projects cannot reference an SDK-style one with MSBuild 17. `AssemblyVersion("1.0.0.*")` became `1.0.0.0` (wildcards break deterministic builds; phase 9 sets the version). The unused older copy of `ProductListBoxDrawHandler.cs`, never compiled, is deleted because the SDK would compile it and it duplicates a class. The fixture generator is now `tests/fixtures/legacy/CreateLegacyFixture.csproj`; its output is unchanged. `scripts/metrics.ps1` now builds with the dotnet CLI, so the "after" build figures come from a different MSBuild than the baseline (17.14 from Visual Studio); `evaluation.md` must say so.
 
 ## Phase 3: Core
 

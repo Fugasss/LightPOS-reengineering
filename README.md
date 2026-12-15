@@ -16,7 +16,7 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 
 | Area | Change |
 |---|---|
-| Build | A clean clone builds with one command. The UI library is part of the repository, all projects target .NET Framework 4.8, and the LibZ packaging step is gone. |
+| Build | A clean clone builds with one command, `dotnet build`. The UI library is part of the repository, the projects use the SDK format with central package versions and lock files, and the LibZ packaging step is gone. |
 | Quality | The baseline is measured with pinned tools (`scripts/metrics.ps1`, results in `docs/evidence/baseline/summary.md`). |
 | Tests | Characterisation tests pin the behaviour of the legacy backend, including its defects, before anything is changed. They run in CI on every push. |
 | Security | The `BinaryFormatter` configuration cache is gone (S1), and payment methods are no longer loaded from any DLL in the working directory (S2). |
@@ -25,19 +25,14 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Building
 
-Requirements: Windows, Visual Studio 2022 or its Build Tools with the .NET desktop build tools and the .NET Framework 4.8 targeting pack.
+Requirements: Windows and the .NET 10 SDK (the version in `global.json`). The application still targets .NET Framework 4.8, which is part of Windows 10 and 11.
 
 ```powershell
-& "$(& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find MSBuild\**\Bin\MSBuild.exe)" LightPOS.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Release
+dotnet build LightPOS.sln -c Release
+dotnet test --solution LightPOS.sln -c Release --no-build
 ```
 
-Run the tests after the build, with the .NET 10 SDK:
-
-```powershell
-dotnet test --project tests/LightPOS.Legacy.Tests -c Release
-```
-
-Start `LightPOS\bin\Release\LightPOS.exe`. It creates `POS.db` in the current working directory. On the first start it asks for an administrator account.
+Start `LightPOS\bin\Release\net48\LightPOS.exe`. It creates `POS.db` in the current working directory. On the first start it asks for an administrator account.
 
 ## Credits
 
