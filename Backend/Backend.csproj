@@ -1,10 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- The legacy backend still uses WinForms (A4); it moves to LightPOS.Core in phase 3. -->
+    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NickAc.LightPOS.Backend</RootNamespace>
     <AssemblyName>Backend</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,12 +14,6 @@
     <PackageReference Include="JetBrains.Annotations" />
     <PackageReference Include="NHibernate" />
     <PackageReference Include="System.Data.SQLite.Core" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
 
   <ItemGroup>

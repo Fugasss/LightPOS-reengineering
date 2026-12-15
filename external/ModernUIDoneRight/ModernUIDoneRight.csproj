@@ -1,21 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NickAc.ModernUIDoneRight</RootNamespace>
     <AssemblyName>ModernUIDoneRight</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Not part of the original project file; kept out to build the same code as upstream. -->
     <Compile Remove="Forms\AlphaWindow.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="System.Design" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
 
 </Project>

@@ -18,3 +18,9 @@ indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
+
+# WFO1000 (new in .NET 10) asks every public control property to state how the designer serialises
+# it. The legacy controls rely on the default, which is what .NET Framework did; the behaviour is
+# unchanged. New code is held to the rule.
+[{external/ModernUIDoneRight,LightPOS}/**.cs]
+dotnet_diagnostic.WFO1000.severity = suggestion

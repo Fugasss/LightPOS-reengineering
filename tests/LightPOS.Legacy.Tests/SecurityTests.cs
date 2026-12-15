@@ -1,14 +1,10 @@
 using System;
-using System.CodeDom.Compiler;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
-using FluentNHibernate.Cfg;
-using FluentNHibernate.Cfg.Db;
-using Microsoft.CSharp;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using NickAc.LightPOS.Backend.Currency;
 using NickAc.LightPOS.Backend.Data;
-using NickAc.LightPOS.Backend.Mapping.Other;
 using NickAc.LightPOS.Backend.Objects;
 using NickAc.LightPOS.Frontend.CurrencyImpl;
 using Xunit;
@@ -34,30 +30,18 @@ namespace LightPOS.Legacy.Tests
         public void PlantedNhConfig_IsIgnored_AndTheRequestedDatabaseIsOpened()
         {
             DataManager.AddCategory(new Category { Name = "From the first database" });
-            PlantConfigurationFor(_db.DatabasePath, Path.Combine(_db.Folder, "nh.config"));
+            // .NET 10 has no BinaryFormatter, so the file only carries the header of such a stream;
+            // the test that planted a real configuration ran on .NET Framework in phase 2.1
+            // (docs/evidence/phase2/s1-failing-tests.txt).
+            var planted = Path.Combine(_db.Folder, "nh.config");
+            File.WriteAllBytes(planted, new byte[] { 0x00, 0x01, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x01 });
 
             DataManager.DataFactory = null;
             DataManager.SessionFactory = null;
             DataManager.Initialize(new FileInfo(Path.Combine(_db.Folder, "Other.db")));
 
-            // S1: a valid BinaryFormatter stream in nh.config used to decide which database opened.
             Assert.Empty(DataManager.GetCategories());
-        }
-
-        /// <summary>Writes nh.config as the legacy backend did, pointing at another database.</summary>
-        private static void PlantConfigurationFor(string database, string file)
-        {
-            var configuration = Fluently.Configure()
-                .Database(SQLiteConfiguration.Standard.UsingFile(database))
-                .Mappings(m => m.FluentMappings.AddFromAssemblyOf<DataFactory>()
-                    .Conventions.Add(new ReferenceConvention()))
-                .BuildConfiguration();
-            using (var stream = File.Create(file))
-            {
-#pragma warning disable SYSLIB0011 // Reproduces the legacy cache format on purpose.
-                new BinaryFormatter().Serialize(stream, configuration);
-#pragma warning restore SYSLIB0011
-            }
+            Assert.Equal(10, new FileInfo(planted).Length);
         }
 
         [Fact]
@@ -82,22 +66,19 @@ using System.Drawing;
 using NickAc.LightPOS.Backend.Currency;
 public class PlantedCurrency : AbstractCurrency
 {
-    public override string Name { get { return ""planted""; } }
-    public override Image Image { get { return null; } }
-    public override void Init() { System.IO.File.WriteAllText(@""" + marker + @""", ""ran""); }
-    public override TransactionResult RequestTransaction(ref TransactionState state) { return TransactionResult.Canceled; }
+    public override string Name => ""planted"";
+    public override Image Image => null;
+    public override void Init() => System.IO.File.WriteAllText(@""" + marker + @""", ""ran"");
+    public override TransactionResult RequestTransaction(ref TransactionState state) => TransactionResult.Canceled;
     public override void Dispose() { }
 }";
-            var parameters = new CompilerParameters(new[]
-            {
-                typeof(AbstractCurrency).Assembly.Location, "System.dll", "System.Drawing.dll",
-                "System.ComponentModel.Composition.dll"
-            }, output);
-            using (var compiler = new CSharpCodeProvider())
-            {
-                var result = compiler.CompileAssemblyFromSource(parameters, source);
-                Assert.False(result.Errors.HasErrors, string.Join(Environment.NewLine, result.Errors.Cast<CompilerError>()));
-            }
+            var trusted = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator);
+            var references = trusted.Append(typeof(AbstractCurrency).Assembly.Location)
+                .Select(path => MetadataReference.CreateFromFile(path));
+            var compilation = CSharpCompilation.Create("Planted", new[] { CSharpSyntaxTree.ParseText(source) },
+                references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+            var result = compilation.Emit(output);
+            Assert.True(result.Success, string.Join(Environment.NewLine, result.Diagnostics));
         }
     }
 }

@@ -16,6 +16,7 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 
 | Area | Change |
 |---|---|
+| Platform | .NET 10 (LTS) instead of .NET Framework 4.5, with no known vulnerable package. |
 | Build | A clean clone builds with one command, `dotnet build`. The UI library is part of the repository, the projects use the SDK format with central package versions and lock files, and the LibZ packaging step is gone. |
 | Quality | The baseline is measured with pinned tools (`scripts/metrics.ps1`, results in `docs/evidence/baseline/summary.md`). |
 | Tests | Characterisation tests pin the behaviour of the legacy backend, including its defects, before anything is changed. They run in CI on every push. |
@@ -25,14 +26,14 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Building
 
-Requirements: Windows and the .NET 10 SDK (the version in `global.json`). The application still targets .NET Framework 4.8, which is part of Windows 10 and 11.
+Requirements: Windows and the .NET 10 SDK (the version in `global.json`). To run a build, the .NET 10 Desktop Runtime is needed; the SDK includes it.
 
 ```powershell
 dotnet build LightPOS.sln -c Release
 dotnet test --solution LightPOS.sln -c Release --no-build
 ```
 
-Start `LightPOS\bin\Release\net48\LightPOS.exe`. It creates `POS.db` in the current working directory. On the first start it asks for an administrator account.
+Start `LightPOS\bin\Release\net10.0-windows\LightPOS.exe`. It creates `POS.db` in the current working directory. On the first start it asks for an administrator account.
 
 ## Credits
 

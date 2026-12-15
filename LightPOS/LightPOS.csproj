@@ -2,17 +2,12 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NickAc.LightPOS.Frontend</RootNamespace>
     <AssemblyName>LightPOS</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ApplicationIcon>..\SharedResources\lightpos.ico</ApplicationIcon>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <Prefer32Bit>false</Prefer32Bit>
     <Configurations>Debug;Release;Debug-NoDB</Configurations>
-    <!-- The forms' .resx files contain images. The .NET SDK embeds them pre-serialised, which
-         needs System.Resources.Extensions at run time. -->
-    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
 
   <!-- Debug-NoDB starts with a new database filled with sample products (Program.CreateGenericProducts). -->
@@ -22,16 +17,6 @@
 
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" />
-    <!-- Referenced directly: the package's build targets copy the native SQLite library
-         (x86/, x64/) next to the executable, and build targets do not flow through Backend. -->
-    <PackageReference Include="System.Data.SQLite.Core" />
-    <PackageReference Include="System.Resources.Extensions" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
 
   <ItemGroup>

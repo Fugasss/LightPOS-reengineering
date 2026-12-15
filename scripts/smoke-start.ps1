@@ -9,11 +9,11 @@
     Exits with 1 if the process ends early or no window appears in time.
 
 .EXAMPLE
-    ./scripts/smoke-start.ps1 -Executable LightPOS/bin/Release/net48/LightPOS.exe
+    ./scripts/smoke-start.ps1 -Executable LightPOS/bin/Release/net10.0-windows/LightPOS.exe
 #>
 [CmdletBinding()]
 param(
-    [string] $Executable = (Join-Path $PSScriptRoot '..\LightPOS\bin\Release\net48\LightPOS.exe'),
+    [string] $Executable = (Join-Path $PSScriptRoot '..\LightPOS\bin\Release\net10.0-windows\LightPOS.exe'),
     [int] $TimeoutSeconds = 30
 )
 

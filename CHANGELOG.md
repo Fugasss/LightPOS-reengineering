@@ -50,6 +50,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- The application, the backend, the vendored UI library and the tests run on .NET 10
+  (`net10.0-windows`). A build needs the .NET 10 Desktop Runtime instead of .NET Framework.
 - NHibernate 4.1.1 to 5.7.1 (GHSA-fg4q-ccq8-3r5q), FluentNHibernate 2.0.3 to 3.5.0,
   System.Data.SQLite.Core 1.0.108 to 1.0.119 and JetBrains.Annotations 11.1.0 to 2026.2.0. Details
   in `docs/migration_log.md`.

@@ -70,7 +70,7 @@ Notes:
 - [x] 3. Remove unused projects and classes (A6, ADR 008)
 - [x] 4. SDK-style projects, central package management, lock files
 - [x] 5. Package upgrades, `docs/migration_log.md`
-- [ ] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
+- [x] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
 - [ ] 7. Default font and DPI mode, compare windows with the baseline
 - [ ] 8. Nullable reference types, analyzers, NuGet audit
 - [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
@@ -89,6 +89,8 @@ Notes:
 - Step 5, split (2026-12-16): the NHibernate 5 upgrade failed 22 characterisation tests with `ObjectDisposedException`: NHibernate 5 refuses a disposed session factory, which the legacy code disposed after every call (A3). The plan put the A3 fix in phase 4.2; the part that keeps the factory open is moved before the upgrade, as its own commit with a test that failed for the right reason (`docs/evidence/phase2/a3-failing-test.txt`). The commit-after-failure part of A3 stays for phase 4.2.
 
 - Step 5 (2026-12-16): JetBrains.Annotations, System.Data.SQLite.Core and the NHibernate group updated, one commit each (`docs/migration_log.md`). `dotnet list package --vulnerable --include-transitive` reports no vulnerable package (`docs/evidence/phase2/vulnerable-packages.txt`). It first failed on `SharedResources.shproj`, a shared project that only the Visual Studio MSBuild can load; the project only listed images as content that was never copied, so it was removed from the solution and the images stay where they are. dot-net-transitions has no newer version and is replaced in step 6.
+
+- Step 6 (2026-12-16): split in two commits: `dot-net-transitions` replaced by `EaseAnimation` on net48 first, then all projects moved to `net10.0-windows` in one commit (a net48 project cannot reference a net10 one, so the vendored library moves with the rest). `Backend` is `net10.0-windows` too, because it still uses WinForms (A4); `net10.0` comes with `LightPOS.Core` in phase 3. Changes needed: SDK-generated `[SupportedOSPlatform("windows")]` next to the hand-written `AssemblyInfo.cs` (CA1416), WFO1000 set to suggestion for the legacy controls (default serialisation, as on .NET Framework), `MethodInvoker` alias, and the two security tests that used CodeDom and `BinaryFormatter`, which .NET 10 does not have. 58 tests pass; the start check passes; the first-run window looks as on .NET Framework (`docs/evidence/phase2/net10-first-run-window.png`); the fixture generator gives the same output.
 
 ## Phase 3: Core
 

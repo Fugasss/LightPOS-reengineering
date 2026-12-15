@@ -10,6 +10,7 @@ using System.Drawing.Imaging;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace NickAc.LightPOS.Backend.Utils
 {

@@ -32,7 +32,7 @@ if (-not $NoBuild) {
     if ($LASTEXITCODE -ne 0) { throw "Building the generator failed with exit code $LASTEXITCODE." }
 }
 
-$bin = Join-Path $repo 'tests\fixtures\legacy\bin\Release\net48'
+$bin = Join-Path $repo 'tests\fixtures\legacy\bin\Release\net10.0-windows'
 $work = Join-Path ([IO.Path]::GetTempPath()) ("lightpos-fixture-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $work | Out-Null
 try {
