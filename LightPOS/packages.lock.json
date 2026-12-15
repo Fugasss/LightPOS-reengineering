@@ -10,9 +10,9 @@
       },
       "JetBrains.Annotations": {
         "type": "Direct",
-        "requested": "[11.1.0, )",
-        "resolved": "11.1.0",
-        "contentHash": "umU4AjekbwDeUaAmzThW9m2e1u1VYL2WAcp85CnyI7QDl9EFI547dh9XRKb8ogY+1uGLxOOksQu1T+ADkQOccA=="
+        "requested": "[2026.2.0, )",
+        "resolved": "2026.2.0",
+        "contentHash": "drvAEaI7Xf4wU6dx4UTB9MoZWXZlraaQ0qoeThPQ411FxNhId7QdUTukIC9I8aUHP0ycAaGwZNKqSvfOZQvUlg=="
       },
       "System.Data.SQLite.Core": {
         "type": "Direct",
@@ -97,7 +97,7 @@
         "dependencies": {
           "FluentNHibernate": "[2.0.3, )",
           "Iesi.Collections": "[4.0.2, )",
-          "JetBrains.Annotations": "[11.1.0, )",
+          "JetBrains.Annotations": "[2026.2.0, )",
           "ModernUIDoneRight": "[1.0.0, )",
           "NHibernate": "[4.1.1.4000, )",
           "System.Data.SQLite.Core": "[1.0.108, )"
