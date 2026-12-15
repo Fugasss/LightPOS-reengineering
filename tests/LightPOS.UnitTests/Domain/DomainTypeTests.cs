@@ -29,6 +29,19 @@ public sealed class DomainTypeTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new Product(1, "111", "Water", price, null));
     }
 
+    [Fact]
+    public void Product_RejectsMoreThanTwoDecimals()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Product(1, "111", "Water", 1.505m, null));
+    }
+
+    [Fact]
+    public void Category_RejectsMoreThanFourDecimals()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Category(1, "Drinks", 0.23005m));
+        Assert.Equal(0.0825m, new Category(1, "Drinks", 0.0825m).TaxRate);
+    }
+
     [Theory]
     [InlineData("", "Water")]
     [InlineData("111", " ")]

@@ -118,7 +118,7 @@ Notes:
   Part 3: `SaleService` (cash and card; DoSale and PrintReceipt checked, S3; a declined or failed payment stores nothing and never touches the cart; every sale audited, S6). 144 unit tests pass. The card path is a first version; phase 5 adds timeouts and status queries.
 - Step 6 (2026-12-16): `Program.Main` builds a generic host; `ServiceRegistration.AddLightPos` is the composition root. Registered: `SystemClock` (new project `LightPOS.Infrastructure`), `LegacyCurrentUser` (an `ICurrentUser` adapter over `GlobalStorage.CurrentUser`, so presenters and legacy forms see the same user) and the payment methods; the legacy forms take the `CurrencyManager` from the container. Not registered yet: the Core services, because their repositories come with EF Core in phase 4; the container validates on build, so registering them now would fail. Tests: composition resolves with `ValidateOnBuild`, the adapter keeps both sides in step, Infrastructure has no UI reference. 205 tests pass (145 unit, 60 legacy); the start check passes.
 
-## Phase 4: Data layer and migration
+## Phase 4: Data layer and migration (branch `phase/04-data`)
 
 - [ ] 1. `LightPOS.Data`, EF Core, initial migration, ADR 004
 - [ ] 2. Repositories, rollback on failure (A3)
@@ -128,6 +128,11 @@ Notes:
 - [ ] 6. Switch to the new data layer, remove NHibernate and `DataManager`
 - [ ] 7. `docs/rollback.md`, `scripts/rollback-drill.ps1`
 - [ ] Acceptance: fixture imported without loss, injected failure leaves the old database usable, drill log in `docs/evidence/`
+
+Notes:
+
+- Plan change (2026-12-16): step 6 (switch the application to the new data layer, remove NHibernate and `DataManager`) moves to phase 6. The 32 `DataManager` calls sit in the forms, and phase 6 rewrites exactly those forms as presenters over the Core services; doing step 6 now would change every form twice. Phase 6 therefore ends with removing NHibernate, `DataManager` and `Backend`. Steps 1 to 5 and 7 do not depend on it.
+- Money is stored as integer cents and tax rates as basis points (ADR 004), so Core now refuses prices with more than two decimals and tax rates with more than four.
 
 ## Phase 5: Payments and receipts
 
