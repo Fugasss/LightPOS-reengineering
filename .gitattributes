@@ -64,3 +64,6 @@
 
 # Git hooks are shell scripts and must keep LF line endings
 .githooks/* text eol=lf
+
+# SQLite databases are binary
+*.db binary

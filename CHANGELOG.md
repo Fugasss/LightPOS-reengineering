@@ -28,6 +28,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   from commit `29ee8f1`. Upstream LightPOS referenced a DLL outside its repository,
   so a clean clone could not build.
 
+- `scripts/create-legacy-fixture.ps1` and `tests/fixtures/legacy/`: a synthetic legacy
+  database created with the legacy backend, for the legacy importer and its tests.
+
 ### Changed
 
 - All projects, including the vendored UI library, target .NET Framework 4.8 instead of 4.0 and 4.5.

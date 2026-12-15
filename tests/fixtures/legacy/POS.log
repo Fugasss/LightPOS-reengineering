@@ -1,0 +1,30 @@
+# command: scripts/create-legacy-fixture.ps1
+# date (UTC): 2026-12-15T19:17:41Z
+# exit code: 0
+# sha256 of POS.db: ca400562f245364aff14858cde3567476a029ca237f25a4b144139fb9d9146ec
+
+schema created
+user: Administrator id=1 permissions=All
+user: Cashier id=2 permissions=DoSale, PrintReceipt
+user: Stock clerk id=3 permissions=CreateProducts, ModifyProducts, RemoveProducts
+category: Drinks id=1 tax=0.23
+category: Bakery id=2 tax=0.06
+product: Still water 0.5 l id=1 unit price=1.50
+product: Orange juice 1 l id=2 unit price=3.99
+product: Bread roll id=3 unit price=0.45
+product: Croissant id=4 unit price=1.25
+product: Gift bag id=5 unit price=2.00
+sale failed: 1 application path: user from GetUsers(), default customer
+  NHibernate.HibernateException: collection is not associated with any session
+sale failed: 2 user from GetUserWithSales(), default customer
+  System.NullReferenceException: Object reference not set to an instance of an object.
+sale stored: 3 user from GetUserWithSales(), new customer with a Sales list id=1 total=5.1210 paid=6 change=0.8790
+rows: Categories = 2
+rows: Customers = 1
+rows: Products = 5
+rows: SaleToCustomer = 1
+rows: Sales = 1
+rows: StoredSetting = 0
+rows: UserActions = 13
+rows: Users = 3
+rows: sqlite_sequence = 6
