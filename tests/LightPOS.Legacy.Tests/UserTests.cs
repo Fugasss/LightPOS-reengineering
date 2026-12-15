@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -32,12 +33,8 @@ namespace LightPOS.Legacy.Tests
         {
             var user = User.CreateUser("Cashier", "secret-1", UserPermission.DoSale);
 
-            string expected;
-            using (var sha = SHA256.Create())
-            {
-                expected = string.Concat(sha.ComputeHash(Encoding.UTF8.GetBytes(user.Salt + "secret-1"))
-                    .Select(b => b.ToString("x2")));
-            }
+            var expected = string.Concat(SHA256.HashData(Encoding.UTF8.GetBytes(user.Salt + "secret-1"))
+                .Select(b => b.ToString("x2", CultureInfo.InvariantCulture)));
 
             Assert.Equal(expected, user.HashedPassword);
             Assert.Equal(32, user.Salt.Length);

@@ -269,3 +269,5 @@ __pycache__/
 # Raw command output kept as evidence
 !docs/evidence/**
 !tests/fixtures/**
+tests/fixtures/**/bin/
+tests/fixtures/**/obj/

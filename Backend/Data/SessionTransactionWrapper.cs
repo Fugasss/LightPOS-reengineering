@@ -17,7 +17,7 @@ namespace NickAc.LightPOS.Backend.Data
             }
             OpenTransaction?.Dispose();
             OpenSession?.Dispose();
-            SessionFactory?.Dispose();
+            // The session factory is shared by every call and must stay open (A3).
         }
 
         public ISessionFactory SessionFactory { get; }

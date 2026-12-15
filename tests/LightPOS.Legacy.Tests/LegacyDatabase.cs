@@ -1,5 +1,6 @@
 using System;
 using System.Data.SQLite;
+using System.Globalization;
 using System.IO;
 using NickAc.LightPOS.Backend.Data;
 
@@ -11,10 +12,9 @@ namespace LightPOS.Legacy.Tests
     /// A fresh legacy database in its own temporary folder.
     /// </summary>
     /// <remarks>
-    /// The legacy backend keeps its session factory in static properties and caches its
-    /// configuration in <c>nh.config</c> in the current directory. Each instance therefore
-    /// switches the current directory to its own folder and resets the static state, and the
-    /// tests run one after another.
+    /// The legacy backend keeps its session factory in static properties and works relative to
+    /// the current directory. Each instance therefore switches the current directory to its own
+    /// folder and resets the static state, and the tests run one after another.
     /// </remarks>
     public sealed class LegacyDatabase : IDisposable
     {
@@ -44,7 +44,7 @@ namespace LightPOS.Legacy.Tests
             {
                 connection.Open();
                 var value = command.ExecuteScalar();
-                return value == null || value is DBNull ? -1 : Convert.ToInt64(value);
+                return value == null || value is DBNull ? -1 : Convert.ToInt64(value, CultureInfo.InvariantCulture);
             }
         }
 

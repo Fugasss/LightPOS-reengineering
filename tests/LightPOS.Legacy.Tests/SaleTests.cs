@@ -8,7 +8,7 @@ using Xunit;
 
 namespace LightPOS.Legacy.Tests
 {
-    public class SaleTests : IDisposable
+    public sealed class SaleTests : IDisposable
     {
         private readonly LegacyDatabase _db = new LegacyDatabase();
         private readonly User _cashier;

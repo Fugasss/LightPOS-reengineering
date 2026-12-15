@@ -64,8 +64,6 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Installing InspectCode failed.' }
     }
 
-    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
-    $msbuild = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
 
     $commit = git rev-parse HEAD
     Save-Text 'environment.txt' @(
@@ -75,7 +73,7 @@ try {
         "lizard: $(& $py -m lizard --version)"
         "inspectcode (JetBrains.ReSharper.GlobalTools): $InspectCodeVersion"
         "python: $(& $py --version)"
-        "msbuild: $(& $msbuild -version -nologo | Select-Object -Last 1)"
+        "msbuild: $(dotnet msbuild -version -nologo | Select-Object -Last 1) (dotnet CLI)"
         "dotnet sdk: $(dotnet --version)"
         "git: $(git --version)"
     )
@@ -120,11 +118,11 @@ try {
     # Build --------------------------------------------------------------------------------------
     $env:DOTNET_CLI_UI_LANGUAGE = 'en-US'
     $buildLog = Join-Path $OutDir 'build.raw.log'
-    & $msbuild LightPOS.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Release -t:Rebuild -nologo -v:quiet "-flp:logfile=$buildLog;verbosity=minimal;encoding=utf-8" | Out-Null
+    dotnet build LightPOS.sln -c Release --no-incremental -nologo -v:quiet "-flp:logfile=$buildLog;verbosity=minimal;encoding=utf-8" | Out-Null
     $buildExit = $LASTEXITCODE
     $log = Get-Content -Encoding UTF8 $buildLog | ForEach-Object { ConvertTo-RepoPath $_ }
     Remove-Item $buildLog
-    Save-Text 'build.log' (@("# MSBuild LightPOS.sln -restore -t:Rebuild -p:Configuration=Release", "# exit code: $buildExit", '') + $log)
+    Save-Text 'build.log' (@("# dotnet build LightPOS.sln -c Release --no-incremental", "# exit code: $buildExit", '') + $log)
 
     # A warning is reported once per project and once more per solution; count distinct lines.
     $warnings = @($log | Where-Object { $_ -match ': warning ([A-Z]+\d+)' } | Sort-Object -Unique)

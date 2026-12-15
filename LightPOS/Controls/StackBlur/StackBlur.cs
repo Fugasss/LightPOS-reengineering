@@ -187,14 +187,14 @@ namespace StackBlur
 
                     for (var x = 0; x < width; x++)
                     {
-                        pa = (byte) ((aSum * mulSum) >> shgSum);
+                        pa = (byte)((aSum * mulSum) >> shgSum);
                         pixels[yi + 3] = pa;
                         if (pa != 0)
                         {
-                            pa = (byte) (255 / pa);
-                            pixels[yi] = (byte) (((rSum * mulSum) >> shgSum) * pa);
-                            pixels[yi + 1] = (byte) (((gSum * mulSum) >> shgSum) * pa);
-                            pixels[yi + 2] = (byte) (((bSum * mulSum) >> shgSum) * pa);
+                            pa = (byte)(255 / pa);
+                            pixels[yi] = (byte)(((rSum * mulSum) >> shgSum) * pa);
+                            pixels[yi + 1] = (byte)(((gSum * mulSum) >> shgSum) * pa);
+                            pixels[yi + 2] = (byte)(((bSum * mulSum) >> shgSum) * pa);
                         }
                         else
                         {
@@ -312,14 +312,14 @@ namespace StackBlur
                     for (var y = 0; y < height; y++)
                     {
                         var p = yi << 2;
-                        pa = (byte) ((aSum * mulSum) >> shgSum);
+                        pa = (byte)((aSum * mulSum) >> shgSum);
                         pixels[p + 3] = pa;
                         if (pa > 0)
                         {
-                            pa = (byte) (255 / pa);
-                            pixels[p] = (byte) (((rSum * mulSum) >> shgSum) * pa);
-                            pixels[p + 1] = (byte) (((gSum * mulSum) >> shgSum) * pa);
-                            pixels[p + 2] = (byte) (((bSum * mulSum) >> shgSum) * pa);
+                            pa = (byte)(255 / pa);
+                            pixels[p] = (byte)(((rSum * mulSum) >> shgSum) * pa);
+                            pixels[p + 1] = (byte)(((gSum * mulSum) >> shgSum) * pa);
+                            pixels[p + 2] = (byte)(((bSum * mulSum) >> shgSum) * pa);
                         }
                         else
                         {

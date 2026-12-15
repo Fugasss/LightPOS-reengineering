@@ -18,7 +18,7 @@ namespace LightPOS.Legacy.Tests
     /// <summary>
     /// Findings in the forms, reproduced by calling the form code as the UI would.
     /// </summary>
-    public class FormTests : IDisposable
+    public sealed class FormTests : IDisposable
     {
         private readonly LegacyDatabase _db = new LegacyDatabase();
         private readonly User _admin;
@@ -55,7 +55,7 @@ namespace LightPOS.Legacy.Tests
             Assert.Equal(TransactionResult.Canceled, result);
             Assert.Equal(0, inputControls);
 
-            void CloseCashWindow(object sender, EventArgs e)
+            void CloseCashWindow(object? sender, EventArgs e)
             {
                 var window = Application.OpenForms.OfType<MoneyCurrencyForm>().FirstOrDefault();
                 if (window == null) return;
@@ -102,7 +102,7 @@ namespace LightPOS.Legacy.Tests
         {
             var other = User.CreateUser("Cashier", "password", UserPermission.DoSale);
             DataManager.AddUser(other);
-            string[] menu = null;
+            string[]? menu = null;
 
             Sta.Run(() =>
             {
@@ -117,6 +117,7 @@ namespace LightPOS.Legacy.Tests
             // The administrator may remove users and the user is someone else, but the item is
             // decided in the constructor, before WithUser sets BaseUser (finding F5).
             Assert.True(_admin.CanRemoveUsers());
+            Assert.NotNull(menu);
             Assert.DoesNotContain("Delete user", menu);
         }
 

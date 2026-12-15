@@ -7,19 +7,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LightPOS", "LightPOS\LightP
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Backend", "Backend\Backend.csproj", "{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}"
 EndProject
-Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "SharedResources", "SharedResources\SharedResources.shproj", "{5106580F-0783-475C-BCE2-10E885C9A432}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LightBank", "LightBank", "{3FC371CC-D8A4-47ED-9501-31E22E467BA4}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LightBankBackend", "LightBankBackend\LightBankBackend.csproj", "{8211A3BB-5548-47D2-AE63-FFCD5089AD91}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernUIDoneRight", "external\ModernUIDoneRight\ModernUIDoneRight.csproj", "{2B12BD1B-9601-4B60-9515-F9A756D10753}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9A1C2E33-7B4D-4F5A-8C2E-3D6B1A0F4C21}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LightPOS.Legacy.Tests", "tests\LightPOS.Legacy.Tests\LightPOS.Legacy.Tests.csproj", "{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}"
+EndProject
 Global
-	GlobalSection(SharedMSBuildProjectFiles) = preSolution
-		SharedResources\SharedResources.projitems*{3938ce2b-99b5-4878-8a03-53993e4cf390}*SharedItemsImports = 4
-		SharedResources\SharedResources.projitems*{5106580f-0783-475c-bce2-10e885c9a432}*SharedItemsImports = 13
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Debug-NoDB|Any CPU = Debug-NoDB|Any CPU
@@ -38,21 +32,24 @@ Global
 		{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}.Debug-NoDB|Any CPU.Build.0 = Debug-NoDB|Any CPU
 		{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91}.Debug-NoDB|Any CPU.ActiveCfg = Debug|Any CPU
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug-NoDB|Any CPU.ActiveCfg = Debug|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug-NoDB|Any CPU.Build.0 = Debug|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}.Debug-NoDB|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}.Debug-NoDB|Any CPU.Build.0 = Debug|Any CPU
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91} = {3FC371CC-D8A4-47ED-9501-31E22E467BA4}
+		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10} = {9A1C2E33-7B4D-4F5A-8C2E-3D6B1A0F4C21}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		RESX_ExcelExportMode = SingleSheet

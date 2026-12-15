@@ -44,8 +44,26 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `docs/FINDINGS.md`: every finding with its status, evidence, planned fix and test.
 - Form and security characterisation tests: cash payment, price with a comma, the delete-user
   menu item, audit names, control disposal, `nh.config` and payment plug-in loading.
+- `scripts/smoke-start.ps1`: starts the built application in an empty folder and checks that its
+  window appears.
+- `docs/adr/`: architecture decision records 001 to 008.
 
 ### Changed
+
+- New code builds with nullable reference types, the recommended .NET analyzers and warnings as
+  errors; high and critical NuGet advisories fail the build.
+- The application sets its DPI mode (unaware) and default font (Microsoft Sans Serif 8.25)
+  explicitly, so that the layout stays as on .NET Framework.
+- The application, the backend, the vendored UI library and the tests run on .NET 10
+  (`net10.0-windows`). A build needs the .NET 10 Desktop Runtime instead of .NET Framework.
+- NHibernate 4.1.1 to 5.7.1 (GHSA-fg4q-ccq8-3r5q), FluentNHibernate 2.0.3 to 3.5.0,
+  System.Data.SQLite.Core 1.0.108 to 1.0.119 and JetBrains.Annotations 11.1.0 to 2026.2.0. Details
+  in `docs/migration_log.md`.
+- All projects use the SDK project format with `PackageReference`, central package versions
+  (`Directory.Packages.props`), shared settings (`Directory.Build.props`), `.editorconfig` and lock
+  files. The solution builds with `dotnet build`; the build output moved to `bin\Release\net48\`.
+- CI restores in locked mode, checks the formatting, builds, looks for vulnerable packages, runs
+  the tests and checks that the application starts.
 
 - All projects, including the vendored UI library, target .NET Framework 4.8 instead of 4.0 and 4.5.
   The 4.0 and 4.5 targeting packs are no longer part of current Visual Studio Build Tools.
@@ -61,7 +79,30 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   hook runs under the POSIX shell that Git for Windows uses.
 - `.gitignore`: ignores the personal `.claude/settings.local.json`.
 
+### Security
+
+- The NHibernate configuration is no longer cached in `nh.config` with `BinaryFormatter`.
+  A file planted in the working directory could decide which database was opened, and
+  `BinaryFormatter` can run code while reading (S1).
+
+- Payment methods are listed in `Program.Main` instead of being discovered with MEF in every
+  assembly of the working directory. A DLL placed next to the application was loaded and run (S2).
+
+### Fixed
+
+- The shared NHibernate session factory is no longer disposed after every database call. NHibernate 4
+  ignored it; NHibernate 5 throws (A3, first part).
+
 ### Removed
+
+- dot-net-transitions, which supports .NET Framework only. A small timer-based animation
+  (`EaseAnimation`) keeps the tab highlight and the password window fade-in.
+- `SharedResources.shproj`: a shared project that only listed images; the dotnet CLI cannot load it.
+  The images stay in `SharedResources/`.
+- `LightBankBackend`, which no project used and which did not compile, the unused card reader
+  wrapper `MioReaderWrapper` and the unused `Money` class (ADR 008).
+- The settings manager: it found no setting holder and loaded and saved nothing. Newtonsoft.Json,
+  used only there and affected by CVE-2024-21907, goes with it.
 
 - The LibZ post-build step, which needed a separately downloaded tool and failed without it.
 - The text of the original 2018 README: it described a build process that no longer applies.

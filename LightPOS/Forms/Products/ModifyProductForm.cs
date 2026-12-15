@@ -37,7 +37,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
             textBoxEx1.TextChanged += (sender, args) =>
             {
                 pictureBox1.Visible = existingProducts.Any(c => c == textBoxEx1.Text);
-                AdaptToErrorImage((Control) sender, pictureBox1);
+                AdaptToErrorImage((Control)sender, pictureBox1);
             };
             metroButton1.Click += (s, e) =>
             {
@@ -51,7 +51,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
                     !float.TryParse(textBoxEx2.Text.Replace(',', '.'), NumberStyles.Currency, CultureInfo.InvariantCulture, out _) &&
                     textBoxEx2
                         .Text != "";
-                AdaptToErrorImage((Control) sender, pictureBox2);
+                AdaptToErrorImage((Control)sender, pictureBox2);
             };
         }
 

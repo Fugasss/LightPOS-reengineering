@@ -55,11 +55,11 @@ namespace NickAc.LightPOS.Frontend.Controls
 
         public Rectangle ImageRectangle =>
             Rectangle.FromLTRB(ButtonRectangle.Left, ButtonRectangle.Top + BorderPadding, ButtonRectangle.Right,
-                (int) (ButtonRectangle.Bottom * 0.65f));
+                (int)(ButtonRectangle.Bottom * 0.65f));
 
 
         public Rectangle TextRectangle =>
-            Rectangle.FromLTRB(ButtonRectangle.Left, BorderPadding + (int) (ButtonRectangle.Bottom * 0.65f),
+            Rectangle.FromLTRB(ButtonRectangle.Left, BorderPadding + (int)(ButtonRectangle.Bottom * 0.65f),
                 ButtonRectangle.Right, ButtonRectangle.Bottom - BorderPadding / 2);
 
         public void ResetButtonColor()

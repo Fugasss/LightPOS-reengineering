@@ -7,7 +7,7 @@ using Xunit;
 
 namespace LightPOS.Legacy.Tests
 {
-    public class UserRemovalTests : IDisposable
+    public sealed class UserRemovalTests : IDisposable
     {
         private readonly LegacyDatabase _db = new LegacyDatabase();
 
@@ -20,7 +20,11 @@ namespace LightPOS.Legacy.Tests
             DataManager.LogAction(user, UserAction.Action.Login, "");
             DataManager.AddProduct(new Product
             {
-                Barcode = "111", Name = "Water", Quantity = 1, UnitPrice = 1m, Category = new Category { Name = "D" }
+                Barcode = "111",
+                Name = "Water",
+                Quantity = 1,
+                UnitPrice = 1m,
+                Category = new Category { Name = "D" }
             });
             var product = DataManager.GetProducts().Single();
             product.Quantity = 1;

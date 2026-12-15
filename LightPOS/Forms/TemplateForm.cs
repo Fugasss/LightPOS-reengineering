@@ -38,7 +38,8 @@ namespace NickAc.LightPOS.Frontend.Forms
             ColorScheme = DefaultColorSchemes.Blue;
         }
 
-        protected override void WndProc(ref Message m) {
+        protected override void WndProc(ref Message m)
+        {
             // Suppress the WM_UPDATEUISTATE message
             if (m.Msg == 0x128) return;
             base.WndProc(ref m);

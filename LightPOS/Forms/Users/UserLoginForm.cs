@@ -104,7 +104,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
 
         private void Form_LoginSucceded(object sender, UserPanel.UserEventArgs e)
         {
-            ((IDisposable) sender).Dispose();
+            ((IDisposable)sender).Dispose();
             var usr = e.User;
             var th = new Thread(() =>
             {

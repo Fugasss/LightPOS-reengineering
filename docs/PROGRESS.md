@@ -63,17 +63,38 @@ Notes:
 - Step 4 (2026-12-16): `docs/FINDINGS.md` lists F1 to F12, D1 to D4, S1 to S7 and A1 to A7. 54 tests pass. The UI findings are reproduced by calling the form code from the tests on an STA thread (F1, F3, F5, F6, F7), against `LightPOS.exe` as built by the legacy MSBuild step. Not executed: F11 and the background-thread part of F8, because the exception ends the process and would end the test process too; S3, S5 and S6 are confirmed by code searches (`docs/evidence/phase1/code-searches.txt`). No finding was rejected; D3 and D4 are "changed".
 - Acceptance (2026-12-16): every finding of section 3 has a status and evidence.
 
-## Phase 2: Platform and library upgrade
+## Phase 2: Platform and library upgrade (branch `phase/02-platform`)
 
-- [ ] 1. Remove the `BinaryFormatter` cache (S1)
-- [ ] 2. Explicit list of payment methods instead of MEF (S2)
-- [ ] 3. Remove unused projects and classes (A6, ADR 008)
-- [ ] 4. SDK-style projects, central package management, lock files
-- [ ] 5. Package upgrades, `docs/migration_log.md`
-- [ ] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
-- [ ] 7. Default font and DPI mode, compare windows with the baseline
-- [ ] 8. Nullable reference types, analyzers, NuGet audit
+- [x] 1. Remove the `BinaryFormatter` cache (S1)
+- [x] 2. Explicit list of payment methods instead of MEF (S2)
+- [x] 3. Remove unused projects and classes (A6, ADR 008)
+- [x] 4. SDK-style projects, central package management, lock files
+- [x] 5. Package upgrades, `docs/migration_log.md`
+- [x] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
+- [x] 7. Default font and DPI mode, compare windows with the baseline
+- [x] 8. Nullable reference types, analyzers, NuGet audit
 - [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
+
+Notes:
+
+- Step 1 (2026-12-16): `DataFactory` builds the configuration on every start. The two S1 tests were replaced by tests of the fixed behaviour; both failed against the old code for the right reason (`docs/evidence/phase2/s1-failing-tests.txt`) and pass now (54 tests). `scripts/smoke-start.ps1` added: it starts the build in an empty folder and waits for the LightPOS window; used as the start check of every step from now on.
+
+- Step 2 (2026-12-16): `CurrencyManager` takes its payment methods in the constructor; `Program.Main` lists `MoneyCurrencyImpl`. The new S2 test uses the new constructor, so it cannot be run against the old code; the failing-before evidence is the phase 1 test `Legacy_PaymentPlugins_AreLoadedAndRunFromTheWorkingDirectory`, which passed on the old code (`docs/evidence/phase1/characterisation-tests.txt`). MEF remains in the UI settings manager, which only scans its own assembly; see step 3.
+
+- ADRs 001 to 008 written before step 3 (`docs/adr/`); the plan does not assign them to a phase, and ADR 008 justifies step 3.
+- Step 3 (2026-12-16): removed `LightBankBackend`, `MioReaderWrapper`, `Money` and the settings manager (UI and backend parts), which found no holder and did nothing. Newtonsoft.Json was used only there and is removed with it; one of the three vulnerable package warnings is gone. The `StoredSetting` mapping stays for the legacy schema. Build, 54 tests and the start check pass.
+
+- Step 4 (2026-12-16): all projects are SDK-style on net48 with `PackageReference`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig` and `packages.lock.json`. Everything builds with `dotnet build`; Visual Studio MSBuild is no longer needed, and the test project is back in `LightPOS.sln`. Same package versions as before; unused packages dropped (NHibernate.Mapping.Attributes, System.Data.SQLite.Linq, Transitions in Backend). Added System.Resources.Extensions, which the .NET SDK needs to embed the forms' images. The vendored library changed in the same commit, against the plan's "separate commits" rule, because no intermediate state builds: old-style projects cannot reference an SDK-style one with MSBuild 17. `AssemblyVersion("1.0.0.*")` became `1.0.0.0` (wildcards break deterministic builds; phase 9 sets the version). The unused older copy of `ProductListBoxDrawHandler.cs`, never compiled, is deleted because the SDK would compile it and it duplicates a class. The fixture generator is now `tests/fixtures/legacy/CreateLegacyFixture.csproj`; its output is unchanged. `scripts/metrics.ps1` now builds with the dotnet CLI, so the "after" build figures come from a different MSBuild than the baseline (17.14 from Visual Studio); `evaluation.md` must say so.
+
+- Step 5, split (2026-12-16): the NHibernate 5 upgrade failed 22 characterisation tests with `ObjectDisposedException`: NHibernate 5 refuses a disposed session factory, which the legacy code disposed after every call (A3). The plan put the A3 fix in phase 4.2; the part that keeps the factory open is moved before the upgrade, as its own commit with a test that failed for the right reason (`docs/evidence/phase2/a3-failing-test.txt`). The commit-after-failure part of A3 stays for phase 4.2.
+
+- Step 5 (2026-12-16): JetBrains.Annotations, System.Data.SQLite.Core and the NHibernate group updated, one commit each (`docs/migration_log.md`). `dotnet list package --vulnerable --include-transitive` reports no vulnerable package (`docs/evidence/phase2/vulnerable-packages.txt`). It first failed on `SharedResources.shproj`, a shared project that only the Visual Studio MSBuild can load; the project only listed images as content that was never copied, so it was removed from the solution and the images stay where they are. dot-net-transitions has no newer version and is replaced in step 6.
+
+- Step 6 (2026-12-16): split in two commits: `dot-net-transitions` replaced by `EaseAnimation` on net48 first, then all projects moved to `net10.0-windows` in one commit (a net48 project cannot reference a net10 one, so the vendored library moves with the rest). `Backend` is `net10.0-windows` too, because it still uses WinForms (A4); `net10.0` comes with `LightPOS.Core` in phase 3. Changes needed: SDK-generated `[SupportedOSPlatform("windows")]` next to the hand-written `AssemblyInfo.cs` (CA1416), WFO1000 set to suggestion for the legacy controls (default serialisation, as on .NET Framework), `MethodInvoker` alias, and the two security tests that used CodeDom and `BinaryFormatter`, which .NET 10 does not have. 58 tests pass; the start check passes; the first-run window looks as on .NET Framework (`docs/evidence/phase2/net10-first-run-window.png`); the fixture generator gives the same output.
+
+- Step 7 (2026-12-16): `Program.Main` sets `HighDpiMode.DpiUnaware` and Microsoft Sans Serif 8.25, the .NET Framework defaults of this application. The first-run window differs from the phase 0 capture only in the selection of the user name text (`docs/evidence/phase2/window-comparison.txt`). The other windows need a login and are in the owner's manual checklist.
+
+- Step 8 (2026-12-16): `Directory.Build.props` makes nullable reference types, the recommended analyzers and warnings-as-errors the default for every project; NuGet audit turns NU1903 and NU1904 (high, critical) into errors everywhere (`docs/evidence/phase2/nuget-audit-check.txt`: a throwaway project with Newtonsoft.Json 11.0.2 fails). The tests follow the new rules. Deviation: `Backend`, `LightPOS` and the fixture generator opt out (over 400 nullable and analyzer warnings in code that phases 3 to 6 replace), and so does the vendored library (third-party code). `dotnet format` skips `external/` (`generated_code`), and the `charset` rule is gone because the legacy files carry a BOM; the remaining whitespace findings are fixed in a dedicated formatting commit.
 
 ## Phase 3: Core
 

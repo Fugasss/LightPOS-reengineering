@@ -56,7 +56,7 @@ namespace NickAc.LightPOS.Frontend.Controls.DrawHandler
         public override void MeasureItem(MeasureItemEventArgs e)
         {
             e.ItemHeight = _itemHeight ??
-                           (int) (_itemHeight = (int) (e.Graphics.MeasureString("ABC", Control.Font).Height * 5));
+                           (int)(_itemHeight = (int)(e.Graphics.MeasureString("ABC", Control.Font).Height * 5));
         }
     }
 }
