@@ -1,5 +1,6 @@
 using System;
 using System.Data.SQLite;
+using System.Globalization;
 using System.IO;
 using NickAc.LightPOS.Backend.Data;
 
@@ -43,7 +44,7 @@ namespace LightPOS.Legacy.Tests
             {
                 connection.Open();
                 var value = command.ExecuteScalar();
-                return value == null || value is DBNull ? -1 : Convert.ToInt64(value);
+                return value == null || value is DBNull ? -1 : Convert.ToInt64(value, CultureInfo.InvariantCulture);
             }
         }
 

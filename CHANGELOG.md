@@ -50,6 +50,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- New code builds with nullable reference types, the recommended .NET analyzers and warnings as
+  errors; high and critical NuGet advisories fail the build.
 - The application sets its DPI mode (unaware) and default font (Microsoft Sans Serif 8.25)
   explicitly, so that the layout stays as on .NET Framework.
 - The application, the backend, the vendored UI library and the tests run on .NET 10

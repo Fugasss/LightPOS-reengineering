@@ -5,6 +5,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NickAc.ModernUIDoneRight</RootNamespace>
     <AssemblyName>ModernUIDoneRight</AssemblyName>
+    <!-- Third-party code, vendored unchanged where possible: no nullable annotations and the
+         default analyzers only; its warnings are not errors. -->
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisMode>Default</AnalysisMode>
   </PropertyGroup>
 
   <ItemGroup>

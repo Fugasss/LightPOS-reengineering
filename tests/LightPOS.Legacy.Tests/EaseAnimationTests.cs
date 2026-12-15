@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NickAc.LightPOS.Frontend.Utils;
@@ -16,11 +17,11 @@ namespace LightPOS.Legacy.Tests
 
             Sta.Run(() =>
             {
-                uiThread = System.Threading.Thread.CurrentThread.ManagedThreadId;
+                uiThread = Environment.CurrentManagedThreadId;
                 EaseAnimation.Start(60, progress =>
                 {
                     steps.Add(progress);
-                    stepThreads.Add(System.Threading.Thread.CurrentThread.ManagedThreadId);
+                    stepThreads.Add(Environment.CurrentManagedThreadId);
                 });
                 Assert.True(Sta.PumpUntil(() => steps.Count > 0 && steps.Last() >= 1d, 5000));
             });

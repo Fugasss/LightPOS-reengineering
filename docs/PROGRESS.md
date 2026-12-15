@@ -72,7 +72,7 @@ Notes:
 - [x] 5. Package upgrades, `docs/migration_log.md`
 - [x] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
 - [x] 7. Default font and DPI mode, compare windows with the baseline
-- [ ] 8. Nullable reference types, analyzers, NuGet audit
+- [x] 8. Nullable reference types, analyzers, NuGet audit
 - [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
 
 Notes:
@@ -93,6 +93,8 @@ Notes:
 - Step 6 (2026-12-16): split in two commits: `dot-net-transitions` replaced by `EaseAnimation` on net48 first, then all projects moved to `net10.0-windows` in one commit (a net48 project cannot reference a net10 one, so the vendored library moves with the rest). `Backend` is `net10.0-windows` too, because it still uses WinForms (A4); `net10.0` comes with `LightPOS.Core` in phase 3. Changes needed: SDK-generated `[SupportedOSPlatform("windows")]` next to the hand-written `AssemblyInfo.cs` (CA1416), WFO1000 set to suggestion for the legacy controls (default serialisation, as on .NET Framework), `MethodInvoker` alias, and the two security tests that used CodeDom and `BinaryFormatter`, which .NET 10 does not have. 58 tests pass; the start check passes; the first-run window looks as on .NET Framework (`docs/evidence/phase2/net10-first-run-window.png`); the fixture generator gives the same output.
 
 - Step 7 (2026-12-16): `Program.Main` sets `HighDpiMode.DpiUnaware` and Microsoft Sans Serif 8.25, the .NET Framework defaults of this application. The first-run window differs from the phase 0 capture only in the selection of the user name text (`docs/evidence/phase2/window-comparison.txt`). The other windows need a login and are in the owner's manual checklist.
+
+- Step 8 (2026-12-16): `Directory.Build.props` makes nullable reference types, the recommended analyzers and warnings-as-errors the default for every project; NuGet audit turns NU1903 and NU1904 (high, critical) into errors everywhere (`docs/evidence/phase2/nuget-audit-check.txt`: a throwaway project with Newtonsoft.Json 11.0.2 fails). The tests follow the new rules. Deviation: `Backend`, `LightPOS` and the fixture generator opt out (over 400 nullable and analyzer warnings in code that phases 3 to 6 replace), and so does the vendored library (third-party code). `dotnet format` skips `external/` (`generated_code`), and the `charset` rule is gone because the legacy files carry a BOM; the remaining whitespace findings are fixed in a dedicated formatting commit.
 
 ## Phase 3: Core
 

@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LightPOS.Legacy.Tests
 {
-    public class SessionWrapperTests : IDisposable
+    public sealed class SessionWrapperTests : IDisposable
     {
         private readonly LegacyDatabase _db = new LegacyDatabase();
 

@@ -2,8 +2,8 @@
 # Line endings are left to .gitattributes (text=auto).
 root = true
 
+# Files keep their encoding: the legacy files are UTF-8 with a byte order mark, new files without.
 [*]
-charset = utf-8
 indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
@@ -24,3 +24,11 @@ trim_trailing_whitespace = false
 # unchanged. New code is held to the rule.
 [{external/ModernUIDoneRight,LightPOS}/**.cs]
 dotnet_diagnostic.WFO1000.severity = suggestion
+
+# Test names follow Method_Condition_Result or Legacy_Behaviour; the underscores are intended.
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none
+
+# Vendored third-party code is kept as it was received; dotnet format skips generated code.
+[external/**]
+generated_code = true

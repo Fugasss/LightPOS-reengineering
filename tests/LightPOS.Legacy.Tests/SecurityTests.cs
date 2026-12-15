@@ -11,7 +11,7 @@ using Xunit;
 
 namespace LightPOS.Legacy.Tests
 {
-    public class SecurityTests : IDisposable
+    public sealed class SecurityTests : IDisposable
     {
         private readonly LegacyDatabase _db = new LegacyDatabase();
 
@@ -72,7 +72,7 @@ public class PlantedCurrency : AbstractCurrency
     public override TransactionResult RequestTransaction(ref TransactionState state) => TransactionResult.Canceled;
     public override void Dispose() { }
 }";
-            var trusted = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator);
+            var trusted = (AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") as string ?? string.Empty).Split(Path.PathSeparator);
             var references = trusted.Append(typeof(AbstractCurrency).Assembly.Location)
                 .Select(path => MetadataReference.CreateFromFile(path));
             var compilation = CSharpCompilation.Create("Planted", new[] { CSharpSyntaxTree.ParseText(source) },

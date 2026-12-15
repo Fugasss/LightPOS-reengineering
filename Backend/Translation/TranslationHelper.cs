@@ -121,7 +121,7 @@ namespace NickAc.LightPOS.Backend.Translation
             var split = (original.IndexOf(' ') < 0 ? original + ' ' : original).Split(' ');
             var all = split.All(s =>
             {
-                if (s.StartsWith("$", StringComparison.Ordinal))
+                if (s.StartsWith('$'))
                     final += GetTranslation(lang, s.TrimStart('$')) + " ";
                 else
                     final += s + " ";

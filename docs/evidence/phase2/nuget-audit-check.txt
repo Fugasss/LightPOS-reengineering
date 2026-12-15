@@ -1,0 +1,6 @@
+# A throwaway project under artifacts/ (inherits Directory.Build.props) referencing Newtonsoft.Json 11.0.2
+# dotnet build artifacts/audit-check/AuditCheck.csproj
+# exit code: 1
+
+    1 Error(s)
+artifacts\audit-check\AuditCheck.csproj : error NU1903: Warning As Error: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr

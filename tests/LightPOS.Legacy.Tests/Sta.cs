@@ -15,7 +15,7 @@ namespace LightPOS.Legacy.Tests
         /// </summary>
         public static void Run(Action action)
         {
-            Exception error = null;
+            Exception? error = null;
             var thread = new Thread(() =>
             {
                 try { action(); }
@@ -44,12 +44,18 @@ namespace LightPOS.Legacy.Tests
             return true;
         }
 
-        public static T Field<T>(object owner, string name) =>
-            (T)owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
-                .GetValue(owner);
+        public static T Field<T>(object owner, string name)
+        {
+            var field = owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+                ?? throw new MissingFieldException(owner.GetType().Name, name);
+            return (T)field.GetValue(owner)!;
+        }
 
-        public static void Invoke(object owner, string method, params object[] args) =>
-            owner.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
-                .Invoke(owner, args);
+        public static void Invoke(object owner, string method, params object[] args)
+        {
+            var target = owner.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+                ?? throw new MissingMethodException(owner.GetType().Name, method);
+            target.Invoke(owner, args);
+        }
     }
 }

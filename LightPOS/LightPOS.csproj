@@ -6,6 +6,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NickAc.LightPOS.Frontend</RootNamespace>
     <AssemblyName>LightPOS</AssemblyName>
+    <!-- Legacy code that phases 3 to 6 replace: nullable annotations and the recommended
+         analyzers would add over 400 warnings to code that is going away, so this project keeps
+         the default analyzers, and warnings are not errors. -->
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisMode>Default</AnalysisMode>
     <ApplicationIcon>..\SharedResources\lightpos.ico</ApplicationIcon>
     <Configurations>Debug;Release;Debug-NoDB</Configurations>
   </PropertyGroup>
