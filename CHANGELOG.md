@@ -18,6 +18,11 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   for Claude Code, which is used as a development assistant in this project.
 - `README.md`: a section about the re-engineering, above the original text.
 - This changelog.
+- `docs/REENGINEERING_PLAN.md`: the phases of the re-engineering and their acceptance checks.
+- `docs/PROGRESS.md`: the checklist of all phases and steps, with notes on deviations.
+- `docs/governance.md` (draft): stakeholders, SDLC choice, backlog, effort estimates,
+  responsibilities, change control and risk register.
+- `docs/evidence/governance/code-size.txt`: raw output behind the code size figures.
 
 ### Changed
 
