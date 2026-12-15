@@ -1,0 +1,140 @@
+# Progress
+
+The plan is in [`REENGINEERING_PLAN.md`](REENGINEERING_PLAN.md); the working rules are in [`../CLAUDE.md`](../CLAUDE.md).
+One line per step. A step is checked only after its acceptance check was run and passed.
+Notes record splits, deviations from the plan and anything that was not run.
+
+## Phase 0: Set-up and baseline (branch `phase/00-setup`)
+
+- [x] 1. Check the machine
+- [x] 2. Fork, issues, Actions, `gh` default repository
+- [x] 3. Tag `v0-legacy-baseline`
+- [x] 4. Attribution settings and `commit-msg` hook
+- [x] 5. `CLAUDE.md`, plan, `PROGRESS.md`
+- [ ] 6. `docs/governance.md`, estimates confirmed by the owner (draft committed; waiting for the deadline and the confirmation of the estimates)
+- [ ] 7. Vendor `ModernUIDoneRight` into `external/`
+- [ ] 8. Legacy solution builds on .NET Framework 4.8
+- [ ] 9. Synthetic legacy database fixture and its script
+- [ ] 10. `scripts/metrics.ps1` and baseline evidence
+- [ ] 11. `docs/architecture-baseline.md`
+- [ ] Acceptance: clean clone builds, login screen reached (screenshot from the owner), evidence committed
+
+Notes:
+
+- Step 1 (2026-12-15): `gh` and Visual Studio Build Tools with the .NET Framework 4.8 targeting pack were missing; the owner installed them. Found afterwards: .NET SDK 10.0.301, git 2.51.2, gh 2.106.1, Docker 29.1.2 (Linux engine), Build Tools 2022 17.14.38010.16 with reference assemblies v4.8.
+- Step 2 (2026-12-16): `origin` is `Fugasss/LightPOS-reengineering`, a fork of `NickAcPT/LightPOS`. Actions were already enabled; the owner enabled issues. `gh repo set-default` points to the fork.
+- Step 3: the tag is local until the phase branch is pushed.
+- Step 5, deviation (2026-12-16): by the owner's decision `CLAUDE.md` and `docs/` stay out of the repository (`.git/info/exclude`). Key changes go into `README.md` (section "Key changes"), the detailed list into `CHANGELOG.md`. Consequences: everything the plan puts under `docs/` (governance, ADRs, findings, evidence, report) exists only locally unless the owner decides otherwise; the plan's "Update `PROGRESS.md` in the same commit" becomes "update `PROGRESS.md` locally and `CHANGELOG.md` in the commit". Commit `3710484`.
+- Step 5, revised (2026-12-16): the owner decided to make `docs/` public after all, so that the evidence, findings and report are in the repository. `CLAUDE.md` stays local. `README.md` and `CHANGELOG.md` keep their role. The plan's rule "update `PROGRESS.md` in the same commit" applies again.
+- Step 4: the hook also rejected the first draft of its own commit message, because the body quoted the forbidden strings verbatim.
+
+## Phase 1: Safety net
+
+- [ ] 1. CI workflow on `windows-latest`
+- [ ] 2. Legacy backend test project and characterisation tests
+- [ ] 3. Tests documenting F2, F4, D2, D4, A3
+- [ ] 4. UI findings reproduced, `docs/FINDINGS.md`
+- [ ] Acceptance: every finding confirmed or rejected with evidence
+
+## Phase 2: Platform and library upgrade
+
+- [ ] 1. Remove the `BinaryFormatter` cache (S1)
+- [ ] 2. Explicit list of payment methods instead of MEF (S2)
+- [ ] 3. Remove unused projects and classes (A6, ADR 008)
+- [ ] 4. SDK-style projects, central package management, lock files
+- [ ] 5. Package upgrades, `docs/migration_log.md`
+- [ ] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
+- [ ] 7. Default font and DPI mode, compare windows with the baseline
+- [ ] 8. Nullable reference types, analyzers, NuGet audit
+- [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
+
+## Phase 3: Core
+
+- [ ] 1. `LightPOS.Core` with the domain types (A4)
+- [ ] 2. Price parser and price calculator (F3, F4)
+- [ ] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
+- [ ] 4. Application services with permissions and audit (S3, S6)
+- [ ] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
+- [ ] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
+- [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts
+
+## Phase 4: Data layer and migration
+
+- [ ] 1. `LightPOS.Data`, EF Core, initial migration, ADR 004
+- [ ] 2. Repositories, rollback on failure (A3)
+- [ ] 3. Configurable database location
+- [ ] 4. Legacy importer
+- [ ] 5. Seed the generic customer (F2)
+- [ ] 6. Switch to the new data layer, remove NHibernate and `DataManager`
+- [ ] 7. `docs/rollback.md`, `scripts/rollback-drill.ps1`
+- [ ] Acceptance: fixture imported without loss, injected failure leaves the old database usable, drill log in `docs/evidence/`
+
+## Phase 5: Payments and receipts
+
+- [ ] 1. Cash payment (F1)
+- [ ] 2. `IPaymentGateway` and the in-process simulator
+- [ ] 3. `LightPOS.PaymentMock`
+- [ ] 4. `HttpPaymentGateway` with timeout and idempotency key
+- [ ] 5. `FileReceiptPrinter`
+- [ ] 6. Integration tests for all scenarios
+- [ ] Acceptance: both payment methods store a complete sale, a declined payment stores nothing
+
+## Phase 6: MVP
+
+- [ ] 1. `LightPOS.Presentation`, `INavigator`, `ICurrentUser`
+- [ ] 2.1 Product editor
+- [ ] 2.2 Point of sale
+- [ ] 2.3 Payment picker and cash payment
+- [ ] 2.4 Category editor
+- [ ] 2.5 Login and password prompt
+- [ ] 2.6 User selection and user editor (F5)
+- [ ] 2.7 Main menu and management
+- [ ] 3. F6, F7, F8 with tests
+- [ ] 4. One message loop, async calls, busy state (A5)
+- [ ] 5. Global exception handling
+- [ ] 6. Split large custom controls where it pays off
+- [ ] 7. Architecture tests (SC6) and form smoke test
+- [ ] Acceptance: no business logic in forms, manual checklist confirmed
+
+## Phase 7: Security hardening
+
+- [ ] 1. PBKDF2 password hashing (S4)
+- [ ] 2. Re-hash legacy hashes after login
+- [ ] 3. Persistent progressive login delay (S5)
+- [ ] 4. Minimum password length in the service
+- [ ] 5. A test for every permission
+- [ ] 6. Dependabot and CodeQL
+- [ ] 7. `docs/threat-model.md`
+- [ ] Acceptance: S1 to S7 closed in `docs/FINDINGS.md`
+
+## Phase 8: Containers
+
+- [ ] 1. `Dockerfile` for `LightPOS.PaymentMock`
+- [ ] 2. Test target in the `Dockerfile`
+- [ ] 3. `docker-compose.yml`
+- [ ] 4. Setting to use the container from the desktop application
+- [ ] 5. `.dockerignore` and CI job
+- [ ] Acceptance: the three compose commands work on a clean clone
+
+## Phase 9: CI and releases
+
+- [ ] 1. `ci.yml` with `test-linux`, `test-windows`, `security`, `containers`
+- [ ] 2. `release` job: single-file `.exe` and ZIP, self-test, checksums
+- [ ] 3. Branch protection requested from the owner
+- [ ] Acceptance: the merge publishes a release, the owner starts both assets
+
+## Phase 10: Evaluation and documentation
+
+- [ ] 1. Metrics after, `docs/evidence/after/`
+- [ ] 2. `docs/evaluation.md`
+- [ ] 3. `docs/architecture.md`
+- [ ] 4. `docs/modernization.md`
+- [ ] 5. `CHANGELOG.md`
+- [ ] 6. `docs/demo_script.md`
+- [ ] 7. `docs/DEFENSE_NOTES.md`
+- [ ] 8. `docs/report/report.md` and PDF
+- [ ] 9. "Use of AI tools" section, confirmed by the owner
+- [ ] 10. `docs/presentation_outline.md`
+- [ ] 11. `README.md`
+- [ ] 12. Link check and clean-clone run of every documented command
+- [ ] Acceptance: every number in the documentation is in `docs/evidence/`
