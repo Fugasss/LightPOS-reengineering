@@ -30,6 +30,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 - `scripts/create-legacy-fixture.ps1` and `tests/fixtures/legacy/`: a synthetic legacy
   database created with the legacy backend, for the legacy importer and its tests.
+- `docs/architecture-baseline.md`: projects, classes, windows, database and the sale path of
+  the legacy application as Mermaid diagrams.
 
 ### Changed
 
