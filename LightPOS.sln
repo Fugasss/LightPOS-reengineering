@@ -9,10 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Backend", "Backend\Backend.
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "SharedResources", "SharedResources\SharedResources.shproj", "{5106580F-0783-475C-BCE2-10E885C9A432}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LightBank", "LightBank", "{3FC371CC-D8A4-47ED-9501-31E22E467BA4}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LightBankBackend", "LightBankBackend\LightBankBackend.csproj", "{8211A3BB-5548-47D2-AE63-FFCD5089AD91}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernUIDoneRight", "external\ModernUIDoneRight\ModernUIDoneRight.csproj", "{2B12BD1B-9601-4B60-9515-F9A756D10753}"
 EndProject
 Global
@@ -38,9 +34,6 @@ Global
 		{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}.Debug-NoDB|Any CPU.Build.0 = Debug-NoDB|Any CPU
 		{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{82BEE664-3DBB-40A5-9D4C-C6DB457428DF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91}.Debug-NoDB|Any CPU.ActiveCfg = Debug|Any CPU
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2B12BD1B-9601-4B60-9515-F9A756D10753}.Debug-NoDB|Any CPU.ActiveCfg = Debug|Any CPU
@@ -50,9 +43,6 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{8211A3BB-5548-47D2-AE63-FFCD5089AD91} = {3FC371CC-D8A4-47ED-9501-31E22E467BA4}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		RESX_ExcelExportMode = SingleSheet

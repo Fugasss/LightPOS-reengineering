@@ -67,7 +67,7 @@ Notes:
 
 - [x] 1. Remove the `BinaryFormatter` cache (S1)
 - [x] 2. Explicit list of payment methods instead of MEF (S2)
-- [ ] 3. Remove unused projects and classes (A6, ADR 008)
+- [x] 3. Remove unused projects and classes (A6, ADR 008)
 - [ ] 4. SDK-style projects, central package management, lock files
 - [ ] 5. Package upgrades, `docs/migration_log.md`
 - [ ] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
@@ -80,6 +80,9 @@ Notes:
 - Step 1 (2026-12-16): `DataFactory` builds the configuration on every start. The two S1 tests were replaced by tests of the fixed behaviour; both failed against the old code for the right reason (`docs/evidence/phase2/s1-failing-tests.txt`) and pass now (54 tests). `scripts/smoke-start.ps1` added: it starts the build in an empty folder and waits for the LightPOS window; used as the start check of every step from now on.
 
 - Step 2 (2026-12-16): `CurrencyManager` takes its payment methods in the constructor; `Program.Main` lists `MoneyCurrencyImpl`. The new S2 test uses the new constructor, so it cannot be run against the old code; the failing-before evidence is the phase 1 test `Legacy_PaymentPlugins_AreLoadedAndRunFromTheWorkingDirectory`, which passed on the old code (`docs/evidence/phase1/characterisation-tests.txt`). MEF remains in the UI settings manager, which only scans its own assembly; see step 3.
+
+- ADRs 001 to 008 written before step 3 (`docs/adr/`); the plan does not assign them to a phase, and ADR 008 justifies step 3.
+- Step 3 (2026-12-16): removed `LightBankBackend`, `MioReaderWrapper`, `Money` and the settings manager (UI and backend parts), which found no holder and did nothing. Newtonsoft.Json was used only there and is removed with it; one of the three vulnerable package warnings is gone. The `StoredSetting` mapping stays for the legacy schema. Build, 54 tests and the start check pass.
 
 ## Phase 3: Core
 

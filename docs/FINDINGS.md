@@ -46,7 +46,7 @@ that fixes a finding replaces its test with one that expects the correct behavio
 | S4 | One round of salted SHA-256, compared with `string.Equals` | confirmed | Hash equals `SHA256(salt + password)` as hex; comparison by `string.Equals` (code search) | Phase 7.1 | `UserTests.Legacy_PasswordHash_IsOneRoundOfSha256OverSaltAndPassword` |
 | S5 | Login attempts are not limited | confirmed (code) | `SecureUserLoginForm` calls `CheckPassword` with no counter, delay or lockout | Phase 7.3 | none yet; phase 7 |
 | S6 | Creating, changing and deleting users and completing sales are not audited | confirmed (code) | `LogAction` is called only for login, log-out, categories and products. `AddUser`, `RemoveUser` and `AddSale` have no audit call | Phase 3.4 | none yet; service tests in phase 3 |
-| S7 | Outdated packages with known vulnerabilities | confirmed | NuGet audit: Newtonsoft.Json 11.0.2 (GHSA-5crp-9r3c-p9vr, high) and NHibernate 4.1.1 (GHSA-fg4q-ccq8-3r5q, high); also NHibernate 4.0.0 in `LightBankBackend` | Phase 2.5 | `docs/evidence/baseline/vulnerable-packages.txt` |
+| S7 | Outdated packages with known vulnerabilities | confirmed | NuGet audit: Newtonsoft.Json 11.0.2 (GHSA-5crp-9r3c-p9vr, high) and NHibernate 4.1.1 (GHSA-fg4q-ccq8-3r5q, high); also NHibernate 4.0.0 in `LightBankBackend`. Phase 2.3 removed Newtonsoft.Json and `LightBankBackend` with the dead code | Phase 2.3, 2.5 | `docs/evidence/baseline/vulnerable-packages.txt` |
 
 ## Architecture and code smells
 
@@ -57,7 +57,7 @@ that fixes a finding replaces its test with one that expects the correct behavio
 | A3 | `SessionTransactionWrapper.Dispose` commits after a failure and disposes the shared session factory | confirmed | A category saved in a block that throws is committed; the shared factory is closed after the first call and still used afterwards | Phase 4.2 | `SessionWrapperTests.Legacy_SessionWrapper_CommitsWhenTheBlockThrows`, `SessionWrapperTests.Legacy_SessionWrapper_ClosesTheSharedSessionFactory`, `SessionWrapperTests.Legacy_ClosedSessionFactory_IsStillUsedAndStillWorks` |
 | A4 | The backend references WinForms, `System.Drawing` and UI libraries | confirmed | `Backend.csproj` references `System.Windows.Forms`, `System.Drawing` and `Transitions`; the reference to `ModernUIDoneRight` was replaced by a project reference in phase 0 | Phase 3.1 | none |
 | A5 | Windows run on hand-made threads with their own message loops | confirmed | 4 `new Thread(` and 8 `Application.Run(` calls, 7 of them outside `Program.Main` (code search) | Phase 6.4 | none |
-| A6 | Dead code | confirmed | `MioReaderWrapper` and `Money` are never used outside their own files; `GeneralSettings` is an empty holder; `LightBankBackend` is referenced by no project and does not compile | Phase 2.3 | none |
+| A6 | Dead code | **fixed** (phase 2.3) | `MioReaderWrapper` and `Money` are never used outside their own files; `GeneralSettings` is an empty holder; `LightBankBackend` is referenced by no project and does not compile | Phase 2.3 | none |
 | A7 | Swallowed exceptions | confirmed | 5 empty `catch` blocks (`DataManager`, `SessionExtensions`, 3 in `MioReaderWrapper`) and 3 more that swallow any exception and return a default (`Extensions`, `NickCustomTabControl`, `GraphicsExtensions`) | Phases 2.3, 4, 6.5 | none |
 
 ## Observations

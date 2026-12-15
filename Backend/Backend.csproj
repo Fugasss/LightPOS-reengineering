@@ -86,9 +86,6 @@
       <HintPath>..\packages\JetBrains.Annotations.11.1.0\lib\net20\JetBrains.Annotations.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
     <Reference Include="NHibernate, Version=4.1.0.4000, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
       <HintPath>..\packages\NHibernate.4.1.1.4000\lib\net40\NHibernate.dll</HintPath>
     </Reference>
@@ -121,9 +118,7 @@
     <Compile Include="Currency\TransactionResult.cs" />
     <Compile Include="Currency\TransactionState.cs" />
     <Compile Include="Data\SessionExtensions.cs" />
-    <Compile Include="Data\MioReaderWrapper.cs" />
     <Compile Include="Data\SessionTransactionWrapper.cs" />
-    <Compile Include="Data\SettingsManager.cs" />
     <Compile Include="Mapping\CategoryMap.cs" />
     <Compile Include="Mapping\Other\ColorUserType.cs" />
     <Compile Include="Data\DataFactory.cs" />

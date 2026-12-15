@@ -75,6 +75,11 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Removed
 
+- `LightBankBackend`, which no project used and which did not compile, the unused card reader
+  wrapper `MioReaderWrapper` and the unused `Money` class (ADR 008).
+- The settings manager: it found no setting holder and loaded and saved nothing. Newtonsoft.Json,
+  used only there and affected by CVE-2024-21907, goes with it.
+
 - The LibZ post-build step, which needed a separately downloaded tool and failed without it.
 - The text of the original 2018 README: it described a build process that no longer applies.
   It remains available at the tag `v0-legacy-baseline`.

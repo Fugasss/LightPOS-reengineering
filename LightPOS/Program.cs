@@ -28,19 +28,13 @@ namespace NickAc.LightPOS.Frontend
             GlobalStorage.CurrencyManager = new CurrencyManager(new AbstractCurrency[] { new MoneyCurrencyImpl() });
             GlobalStorage.CurrencyManager.LoadCurrencies();
 
-            //Load settings prematurely
-            SettingsManager.Initialize();
-            var settingsManager = new Settings.SettingsManager();
-            settingsManager.LoadSettings();
-            
             //Do winforms stuff
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new UserLoginForm());
 
-            //Dispose every currency and save settings
+            //Dispose every currency
             GlobalStorage.CurrencyManager?.Currencies?.ForEach(c => c.Dispose());
-            settingsManager.SaveSettings();
         }
 
         public static void CreateGenericProducts()
