@@ -1,12 +1,12 @@
 #!/bin/sh
 # Rejects commit messages with tool attribution or session links.
-# The project rules forbid trailers and signatures of any kind (see CLAUDE.md).
+# The project rules forbid trailers and signatures of any kind (see README.md).
 
 msg_file="$1"
 
 if grep -v '^#' "$msg_file" | grep -qiE 'Co-Authored-By|Generated with|Claude-Session'; then
     echo "commit-msg: the message contains a forbidden trailer or signature" >&2
-    echo "commit-msg: (Co-Authored-By, Generated with or Claude-Session). See CLAUDE.md." >&2
+    echo "commit-msg: (Co-Authored-By, Generated with or Claude-Session). See README.md." >&2
     exit 1
 fi
 

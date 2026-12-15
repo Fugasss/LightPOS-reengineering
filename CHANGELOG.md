@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this fork are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Releases will follow the version scheme `<major.minor>.<build>` once automated releases exist.
+
+The legacy state of the application is tagged `v0-legacy-baseline`
+(upstream `NickAcPT/LightPOS` commit `8ed918fe06579fa564d6734da6a2cc1c0992d2cb`, 2018-09-18).
+
+## [Unreleased]
+
+### Added
+
+- `.githooks/commit-msg`: rejects commit messages that contain co-author trailers,
+  tool signatures or session links. Enable it once per clone with
+  `git config core.hooksPath .githooks`.
+- `.claude/settings.json`: switches off commit and pull request attribution
+  for Claude Code, which is used as a development assistant in this project.
+- `README.md`: a section about the re-engineering, above the original text.
+- This changelog.
+
+### Changed
+
+- `.gitattributes`: files in `.githooks/` keep LF line endings, so that the
+  hook runs under the POSIX shell that Git for Windows uses.
+- `.gitignore`: ignores the personal `.claude/settings.local.json`.

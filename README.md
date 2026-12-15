@@ -1,3 +1,27 @@
+# LightPOS re-engineering
+
+This is a fork of [NickAcPT/LightPOS](https://github.com/NickAcPT/LightPOS) (MIT),
+re-engineered for the course SFT7303 *Software Development Management and Reengineering*.
+The goal is a maintainable, tested and automatically released point-of-sale application,
+reached by upgrading the 2018 code in stages instead of rewriting it.
+
+**Status:** set-up. The application is still the legacy version described in the original README below.
+The legacy state is tagged `v0-legacy-baseline`.
+
+This application is not for real sales. Card payments and receipt printing will be simulated and labelled as mocks.
+
+## Key changes
+
+The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
+
+| Area | Change |
+|---|---|
+| Development | Commit messages are checked by a `commit-msg` hook that rejects attribution trailers. Enable it with `git config core.hooksPath .githooks`. |
+
+---
+
+*The original README follows.*
+
 <img src="https://i.imgur.com/JYXeSag.png" width="150px"></img>
 
 # LightPOS (.NET Framework 4.0)
