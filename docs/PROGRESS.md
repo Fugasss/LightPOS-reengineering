@@ -178,6 +178,7 @@ Notes:
 Notes:
 
 - Plan change (2026-12-16): phase 7 steps 1 and 2 (PBKDF2 hashing, legacy hashes accepted once) come first in phase 6, because the login window cannot use the new data layer without a real `IPasswordHasher`. `Pbkdf2PasswordHasher`: PBKDF2-HMAC-SHA256, 600,000 iterations from the OWASP Password Storage Cheat Sheet (`docs/evidence/phase6/owasp-pbkdf2.txt`), 16-byte random salt, format `pbkdf2-sha256$iterations$salt$hash`, `FixedTimeEquals`; legacy and weaker hashes succeed with a rehash request. An imported fixture user signs in with the legacy password and then has a PBKDF2 hash (integration test). Phase 6 also carries phase 4 step 6 (remove NHibernate, `DataManager`, `Backend`).
+- Step 1, in progress (2026-12-16): `src/LightPOS.Presentation` with `INavigator`, `IApplicationStartup`, `CurrentUserSession`, the view interfaces and presenters for every window. Not yet done: presenter tests (the plan wants them first; they are the next commit), the WinForms views, the composition, and removing `Backend`. The presenters are not used by the application yet.
 
 ## Phase 7: Security hardening
 

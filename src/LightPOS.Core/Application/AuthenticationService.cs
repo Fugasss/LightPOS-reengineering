@@ -51,6 +51,14 @@ public sealed class AuthenticationService(
         currentUser.SignOut();
     }
 
+    /// <summary>The signed-in user as stored now, or null; windows use it to hide what the services would refuse.</summary>
+    public async Task<User?> GetSignedInUserAsync(CancellationToken cancellationToken = default)
+    {
+        if (currentUser.UserId is not int id) return null;
+        var user = await users.FindByIdAsync(id, cancellationToken).ConfigureAwait(false);
+        return user is { IsActive: true } ? user : null;
+    }
+
     /// <summary>Checks the password of a given active user without signing in, for a confirmation prompt.</summary>
     public async Task<Result> ConfirmPasswordAsync(int userId, string password, CancellationToken cancellationToken = default)
     {
