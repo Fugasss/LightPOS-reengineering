@@ -50,6 +50,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- NHibernate 4.1.1 to 5.7.1 (GHSA-fg4q-ccq8-3r5q), FluentNHibernate 2.0.3 to 3.5.0,
+  System.Data.SQLite.Core 1.0.108 to 1.0.119 and JetBrains.Annotations 11.1.0 to 2026.2.0. Details
+  in `docs/migration_log.md`.
 - All projects use the SDK project format with `PackageReference`, central package versions
   (`Directory.Packages.props`), shared settings (`Directory.Build.props`), `.editorconfig` and lock
   files. The solution builds with `dotnet build`; the build output moved to `bin\Release\net48\`.

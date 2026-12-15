@@ -46,7 +46,7 @@ that fixes a finding replaces its test with one that expects the correct behavio
 | S4 | One round of salted SHA-256, compared with `string.Equals` | confirmed | Hash equals `SHA256(salt + password)` as hex; comparison by `string.Equals` (code search) | Phase 7.1 | `UserTests.Legacy_PasswordHash_IsOneRoundOfSha256OverSaltAndPassword` |
 | S5 | Login attempts are not limited | confirmed (code) | `SecureUserLoginForm` calls `CheckPassword` with no counter, delay or lockout | Phase 7.3 | none yet; phase 7 |
 | S6 | Creating, changing and deleting users and completing sales are not audited | confirmed (code) | `LogAction` is called only for login, log-out, categories and products. `AddUser`, `RemoveUser` and `AddSale` have no audit call | Phase 3.4 | none yet; service tests in phase 3 |
-| S7 | Outdated packages with known vulnerabilities | confirmed | NuGet audit: Newtonsoft.Json 11.0.2 (GHSA-5crp-9r3c-p9vr, high) and NHibernate 4.1.1 (GHSA-fg4q-ccq8-3r5q, high); also NHibernate 4.0.0 in `LightBankBackend`. Phase 2.3 removed Newtonsoft.Json and `LightBankBackend` with the dead code | Phase 2.3, 2.5 | `docs/evidence/baseline/vulnerable-packages.txt` |
+| S7 | Outdated packages with known vulnerabilities | **fixed** (phase 2.3 and 2.5) | NuGet audit: Newtonsoft.Json 11.0.2 (GHSA-5crp-9r3c-p9vr, high) and NHibernate 4.1.1 (GHSA-fg4q-ccq8-3r5q, high); also NHibernate 4.0.0 in `LightBankBackend`. Phase 2.3 removed Newtonsoft.Json and `LightBankBackend` with the dead code | Phase 2.3, 2.5 | `docs/evidence/baseline/vulnerable-packages.txt` |
 
 ## Architecture and code smells
 

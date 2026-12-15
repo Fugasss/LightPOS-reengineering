@@ -33,10 +33,28 @@
           "System.Memory": "4.6.3"
         }
       },
+      "Antlr3.Runtime": {
+        "type": "Transitive",
+        "resolved": "3.5.1",
+        "contentHash": "ZwCEpLCLZXkjzf1lYEixp9hgVlYYk33ACHn6xjFyVhGRi2BpoYQez0qtatbetdylASWYTG+cGz0CGR4z66JM4w=="
+      },
       "Microsoft.Bcl.HashCode": {
         "type": "Transitive",
         "resolved": "6.0.0",
         "contentHash": "GI4jcoi6eC9ZhNOQylIBaWOQjyGaR8T6N3tC1u8p3EXfndLCVNNWa+Zp+ocjvvS3kNBN09Zma2HXL0ezO0dRfw=="
+      },
+      "Remotion.Linq": {
+        "type": "Transitive",
+        "resolved": "2.2.0",
+        "contentHash": "fK/76UmpC0FXBlGDFVPLJHQlDLYnGC+XY3eoDgCgbtrhi0vzbXDQ3n/IYHhqSKqXQfGw/u04A1drWs7rFVkRjw=="
+      },
+      "Remotion.Linq.EagerFetching": {
+        "type": "Transitive",
+        "resolved": "2.2.0",
+        "contentHash": "d6bkH5kROJPFsdvDy4yQved9I4ickamytPByPyuQcH9dk1ef4jciajo50vTQhheyOHeWOgLh97UvkiHV8QSgeQ==",
+        "dependencies": {
+          "Remotion.Linq": "2.2.0"
+        }
       },
       "Stub.System.Data.SQLite.Core.NetFramework": {
         "type": "Transitive",
@@ -103,11 +121,11 @@
       "backend": {
         "type": "Project",
         "dependencies": {
-          "FluentNHibernate": "[2.0.3, )",
-          "Iesi.Collections": "[4.0.2, )",
+          "FluentNHibernate": "[3.5.0, )",
+          "Iesi.Collections": "[4.1.1, )",
           "JetBrains.Annotations": "[2026.2.0, )",
           "ModernUIDoneRight": "[1.0.0, )",
-          "NHibernate": "[4.1.1.4000, )",
+          "NHibernate": "[5.7.1, )",
           "System.Data.SQLite.Core": "[1.0.119, )"
         }
       },
@@ -116,26 +134,29 @@
       },
       "FluentNHibernate": {
         "type": "CentralTransitive",
-        "requested": "[2.0.3, )",
-        "resolved": "2.0.3",
-        "contentHash": "qlnjj/a2ClTVWLw0uESCBsmd5r+LaeNXoaUiVyeGzpXmqTs/mfcgZP+GO63xp3VTq4ydNBHKBuWMFMndW/uzOQ==",
+        "requested": "[3.5.0, )",
+        "resolved": "3.5.0",
+        "contentHash": "KTaOmFT8k/TdRayCGzemWxcsNJdhOKIogTQ6fbg4hcT5Q/7OhVqjLpUdRsk4jp4J3L92qiP0y7U8oVvO6a22tA==",
         "dependencies": {
-          "NHibernate": "4.0.0"
+          "NHibernate": "5.4.9"
         }
       },
       "Iesi.Collections": {
         "type": "CentralTransitive",
-        "requested": "[4.0.2, )",
-        "resolved": "4.0.2",
-        "contentHash": "Yhgym/O5z/auL4A272UZkxlhXwQbUIBITJBqZS1U25ztziG5BYLylmrxXwz968y7TJXWJvfaL1L4PxUbGRKGwg=="
+        "requested": "[4.1.1, )",
+        "resolved": "4.1.1",
+        "contentHash": "VBrZi6gKjArcyOqrKoZODtd4V9rGqyxkUTwO9Hg/8+idhe/A391X9nRXuESewb7kfCNo5jRwFKLSjrY0j+0PkA=="
       },
       "NHibernate": {
         "type": "CentralTransitive",
-        "requested": "[4.1.1.4000, )",
-        "resolved": "4.1.1.4000",
-        "contentHash": "fkEXDonHwL8hbvIn+FlGNKaPnk1OQT+adsAGVlua9EQ8Ba+lNedCkfrWA9D1g5X95DLjFpO4A1iqQHVwDVLayA==",
+        "requested": "[5.7.1, )",
+        "resolved": "5.7.1",
+        "contentHash": "DN93k5L0w86Udh0DqRqnP10VsAaoGCU4chr4r/gcQrOog/uB5mM+Si+qI/75NMdF8XxRxM9smnIDrLCbdoGCrg==",
         "dependencies": {
-          "Iesi.Collections": "[4.0.0, 5.0.0)"
+          "Antlr3.Runtime": "[3.5.1, 4.0.0)",
+          "Iesi.Collections": "4.1.1",
+          "Remotion.Linq": "[2.2.0, 3.0.0)",
+          "Remotion.Linq.EagerFetching": "[2.2.0, 3.0.0)"
         }
       }
     }
