@@ -73,7 +73,7 @@ Notes:
 - [x] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
 - [x] 7. Default font and DPI mode, compare windows with the baseline
 - [x] 8. Nullable reference types, analyzers, NuGet audit
-- [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
+- [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed (tests and packages: done, PR #3; the owner's manual window checklist is pending and listed in the PR)
 
 Notes:
 
@@ -96,15 +96,27 @@ Notes:
 
 - Step 8 (2026-12-16): `Directory.Build.props` makes nullable reference types, the recommended analyzers and warnings-as-errors the default for every project; NuGet audit turns NU1903 and NU1904 (high, critical) into errors everywhere (`docs/evidence/phase2/nuget-audit-check.txt`: a throwaway project with Newtonsoft.Json 11.0.2 fails). The tests follow the new rules. Deviation: `Backend`, `LightPOS` and the fixture generator opt out (over 400 nullable and analyzer warnings in code that phases 3 to 6 replace), and so does the vendored library (third-party code). `dotnet format` skips `external/` (`generated_code`), and the `charset` rule is gone because the legacy files carry a BOM; the remaining whitespace findings are fixed in a dedicated formatting commit.
 
-## Phase 3: Core
+## Phase 3: Core (branch `phase/03-core`)
 
-- [ ] 1. `LightPOS.Core` with the domain types (A4)
-- [ ] 2. Price parser and price calculator (F3, F4)
-- [ ] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
-- [ ] 4. Application services with permissions and audit (S3, S6)
-- [ ] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
-- [ ] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
-- [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts
+- [x] 1. `LightPOS.Core` with the domain types (A4)
+- [x] 2. Price parser and price calculator (F3, F4)
+- [x] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
+- [x] 4. Application services with permissions and audit (S3, S6)
+- [x] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
+- [x] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
+- [x] Acceptance: `Core` builds and tests pass on Linux, the application starts (`docs/evidence/phase3/linux-tests.txt`: 145 of 145 on ubuntu-latest; start check green on windows-latest)
+
+Notes:
+
+- Deviation (2026-12-16): step 1 says "move the domain types". The legacy NHibernate entities carry the defects F4 (price), D2 and D3 (sale lines) and a shape made for lazy loading. The Core types are written from the domain rules of the plan instead; the legacy entities stay in `Backend` until phase 4.6, and the legacy importer maps them. A4 is answered by `LightPOS.Core` having no UI, database or HTTP reference.
+- Step 1 (2026-12-16): `src/LightPOS.Core` (`net10.0`): `Permissions` (legacy values), `User` (deactivated, never deleted), `Category` (tax as a fraction), `Product` (no category means no tax), `AuditEntry`. `tests/LightPOS.UnitTests` (`net10.0`) with 18 tests, including an architecture test that Core references only `System.*`. CI gains a `test-linux` job on `ubuntu-latest` for these tests.
+- Step 2 (2026-12-16): `PriceParser` (dot or comma, at most two decimals, no thousands separators, positive, at most 9 integer digits, a reason instead of an exception) and `PriceCalculator` (line rounded to cents, midpoint away from zero; total is the sum of rounded lines). Tests written first; 61 unit tests pass. The legacy defects F3 and F4 stay pinned by the legacy tests until the forms use these classes (phase 6).
+- Step 3 (2026-12-16): `Cart` (immutable line snapshots, merge on re-add, quantity at least 1), `Payment` (cash: received at least the total, change; card: reference), `Sale` (lines with name, barcode, unit price, tax rate and quantity snapshot, UTC time, cashier, payment, status; payment must equal the cart total). 82 unit tests pass.
+- Step 5 before step 4 (2026-12-16): the services of step 4 need the interfaces, so they come first. `Abstractions`: `IClock`, `ICurrentUser`, `IPasswordHasher` (with a rehash result for phase 7), `IPaymentGateway` (amount, currency, idempotency key; no card data), `IReceiptPrinter`, `IUnitOfWork` and one repository per aggregate plus `IAuditLog`. `Result`/`ServiceError` carry expected failures. The tests get an in-memory store that stages writes until `SaveChangesAsync`, like a transaction.
+- Step 4, split in three commits (2026-12-16). Part 1: `Authorizer` (re-reads the signed-in user on every call), `AuditWriter`, `AuthenticationService` (same error for unknown user and wrong password, failed attempts audited, rehash of old hashes), `UserService` (create, update, deactivate; first administrator only on first run; last active administrator protected; no self-deactivation; every change audited, S6). `User` became immutable so that a failed save leaves nothing behind. 114 unit tests pass.
+  Part 2: `CatalogService` (products and categories; each change checks its permission and is audited with the saved values, F6; duplicate barcode refused before writing, F8; a category in use cannot be removed). 135 unit tests pass.
+  Part 3: `SaleService` (cash and card; DoSale and PrintReceipt checked, S3; a declined or failed payment stores nothing and never touches the cart; every sale audited, S6). 144 unit tests pass. The card path is a first version; phase 5 adds timeouts and status queries.
+- Step 6 (2026-12-16): `Program.Main` builds a generic host; `ServiceRegistration.AddLightPos` is the composition root. Registered: `SystemClock` (new project `LightPOS.Infrastructure`), `LegacyCurrentUser` (an `ICurrentUser` adapter over `GlobalStorage.CurrentUser`, so presenters and legacy forms see the same user) and the payment methods; the legacy forms take the `CurrencyManager` from the container. Not registered yet: the Core services, because their repositories come with EF Core in phase 4; the container validates on build, so registering them now would fail. Tests: composition resolves with `ValidateOnBuild`, the adapter keeps both sides in step, Infrastructure has no UI reference. 205 tests pass (145 unit, 60 legacy); the start check passes.
 
 ## Phase 4: Data layer and migration
 

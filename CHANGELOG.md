@@ -47,6 +47,23 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `scripts/smoke-start.ps1`: starts the built application in an empty folder and checks that its
   window appears.
 - `docs/adr/`: architecture decision records 001 to 008.
+- `src/LightPOS.Core`: the domain model without UI, database or HTTP dependencies, and
+  `tests/LightPOS.UnitTests`, which also run on Linux in CI.
+- `PriceParser` and `PriceCalculator` in Core: prices accept a dot or a comma and at most two
+  decimals; lines are rounded to cents and a product without a category is not taxed (F3, F4).
+- `Cart`, `Sale`, `SaleLine` and `Payment` in Core: a sale keeps a snapshot of every line, the
+  quantity, the UTC time, the cashier and the payment (D1 to D3).
+- Interfaces in Core for repositories, unit of work, clock, current user, password hashing, card
+  payments and receipts, and a `Result` type for expected failures.
+- `AuthenticationService` and `UserService` in Core: permission checks in the service, audit of
+  sign-in, failed sign-in, sign-out and every user change (S3, S6); users are deactivated instead of
+  deleted, and the last administrator is protected.
+- `CatalogService` in Core: product and category changes check their permission and are audited
+  with the saved values (F6); a duplicate barcode is refused before anything is written (F8).
+- `SaleService` in Core: cash and card sales need the DoSale permission, receipts the PrintReceipt
+  permission (S3); a declined or failed payment stores nothing; every sale is audited (S6).
+- `src/LightPOS.Infrastructure` and a generic host in `Program.Main`; objects are composed in
+  `ServiceRegistration` instead of static state.
 
 ### Changed
 

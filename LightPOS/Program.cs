@@ -7,10 +7,11 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Currency;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using NickAc.LightPOS.Backend.Data;
 using NickAc.LightPOS.Backend.Utils;
-using NickAc.LightPOS.Frontend.CurrencyImpl;
+using NickAc.LightPOS.Frontend.Composition;
 using NickAc.LightPOS.Frontend.Forms.Users;
 using CurrencyManager = NickAc.LightPOS.Backend.Currency.CurrencyManager;
 
@@ -31,8 +32,13 @@ namespace NickAc.LightPOS.Frontend
             Application.SetHighDpiMode(HighDpiMode.DpiUnaware);
             Application.SetDefaultFont(new Font(new FontFamily("Microsoft Sans Serif"), 8.25f));
 
-            // Payment methods are listed here; nothing is discovered from the working directory (S2).
-            GlobalStorage.CurrencyManager = new CurrencyManager(new AbstractCurrency[] { new MoneyCurrencyImpl() });
+            var builder = Host.CreateApplicationBuilder();
+            builder.Services.AddLightPos();
+            using var host = builder.Build();
+
+            // The legacy forms still read the payment methods from GlobalStorage; they get the
+            // ones composed in ServiceRegistration until they move to presenters (phase 6).
+            GlobalStorage.CurrencyManager = host.Services.GetRequiredService<CurrencyManager>();
             GlobalStorage.CurrencyManager.LoadCurrencies();
 
             //Do winforms stuff
@@ -40,8 +46,7 @@ namespace NickAc.LightPOS.Frontend
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new UserLoginForm());
 
-            //Dispose every currency
-            GlobalStorage.CurrencyManager?.Currencies?.ForEach(c => c.Dispose());
+            // Disposing the host disposes the payment methods it created.
         }
 
         public static void CreateGenericProducts()
