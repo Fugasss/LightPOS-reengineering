@@ -16,7 +16,7 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   `git config core.hooksPath .githooks`.
 - `.claude/settings.json`: switches off commit and pull request attribution
   for Claude Code, which is used as a development assistant in this project.
-- `README.md`: a section about the re-engineering, above the original text.
+- `README.md`: a description of the re-engineering, its key changes and the build command.
 - This changelog.
 - `docs/REENGINEERING_PLAN.md`: the phases of the re-engineering and their acceptance checks.
 - `docs/PROGRESS.md`: the checklist of all phases and steps, with notes on deviations.
@@ -57,3 +57,5 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 ### Removed
 
 - The LibZ post-build step, which needed a separately downloaded tool and failed without it.
+- The text of the original 2018 README: it described a build process that no longer applies.
+  It remains available at the tag `v0-legacy-baseline`.
