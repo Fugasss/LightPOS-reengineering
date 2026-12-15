@@ -47,6 +47,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `scripts/smoke-start.ps1`: starts the built application in an empty folder and checks that its
   window appears.
 - `docs/adr/`: architecture decision records 001 to 008.
+- `src/LightPOS.Core`: the domain model without UI, database or HTTP dependencies, and
+  `tests/LightPOS.UnitTests`, which also run on Linux in CI.
 
 ### Changed
 

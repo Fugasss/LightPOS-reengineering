@@ -73,7 +73,7 @@ Notes:
 - [x] 6. `net10.0` and `net10.0-windows`, replace `dot-net-transitions`
 - [x] 7. Default font and DPI mode, compare windows with the baseline
 - [x] 8. Nullable reference types, analyzers, NuGet audit
-- [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
+- [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed (tests and packages: done, PR #3; the owner's manual window checklist is pending and listed in the PR)
 
 Notes:
 
@@ -96,15 +96,20 @@ Notes:
 
 - Step 8 (2026-12-16): `Directory.Build.props` makes nullable reference types, the recommended analyzers and warnings-as-errors the default for every project; NuGet audit turns NU1903 and NU1904 (high, critical) into errors everywhere (`docs/evidence/phase2/nuget-audit-check.txt`: a throwaway project with Newtonsoft.Json 11.0.2 fails). The tests follow the new rules. Deviation: `Backend`, `LightPOS` and the fixture generator opt out (over 400 nullable and analyzer warnings in code that phases 3 to 6 replace), and so does the vendored library (third-party code). `dotnet format` skips `external/` (`generated_code`), and the `charset` rule is gone because the legacy files carry a BOM; the remaining whitespace findings are fixed in a dedicated formatting commit.
 
-## Phase 3: Core
+## Phase 3: Core (branch `phase/03-core`)
 
-- [ ] 1. `LightPOS.Core` with the domain types (A4)
+- [x] 1. `LightPOS.Core` with the domain types (A4)
 - [ ] 2. Price parser and price calculator (F3, F4)
 - [ ] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
 - [ ] 4. Application services with permissions and audit (S3, S6)
 - [ ] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
 - [ ] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
 - [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts
+
+Notes:
+
+- Deviation (2026-12-16): step 1 says "move the domain types". The legacy NHibernate entities carry the defects F4 (price), D2 and D3 (sale lines) and a shape made for lazy loading. The Core types are written from the domain rules of the plan instead; the legacy entities stay in `Backend` until phase 4.6, and the legacy importer maps them. A4 is answered by `LightPOS.Core` having no UI, database or HTTP reference.
+- Step 1 (2026-12-16): `src/LightPOS.Core` (`net10.0`): `Permissions` (legacy values), `User` (deactivated, never deleted), `Category` (tax as a fraction), `Product` (no category means no tax), `AuditEntry`. `tests/LightPOS.UnitTests` (`net10.0`) with 18 tests, including an architecture test that Core references only `System.*`. CI gains a `test-linux` job on `ubuntu-latest` for these tests.
 
 ## Phase 4: Data layer and migration
 
