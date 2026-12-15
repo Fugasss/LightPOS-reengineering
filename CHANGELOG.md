@@ -41,6 +41,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   prices, catalogue, audit, sales, user removal and the session wrapper). Each test uses its own
   database in a temporary folder.
 - `global.json`: pins the .NET SDK and selects Microsoft.Testing.Platform for `dotnet test`.
+- `docs/FINDINGS.md`: every finding with its status, evidence, planned fix and test.
+- Form and security characterisation tests: cash payment, price with a comma, the delete-user
+  menu item, audit names, control disposal, `nh.config` and payment plug-in loading.
 
 ### Changed
 

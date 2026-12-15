@@ -40,6 +40,19 @@
       <HintPath>..\..\packages\Iesi.Collections.4.0.2\lib\net40\Iesi.Collections.dll</HintPath>
     </Reference>
     <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The forms are tested against the application as built by the legacy MSBuild step (see the
+         README), so that the tests exercise the same binary the user starts. -->
+    <Reference Include="LightPOS">
+      <HintPath>..\..\LightPOS\bin\$(Configuration)\LightPOS.exe</HintPath>
+    </Reference>
+    <Reference Include="ModernUIDoneRight">
+      <HintPath>..\..\LightPOS\bin\$(Configuration)\ModernUIDoneRight.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

@@ -59,10 +59,10 @@ namespace LightPOS.Legacy.Tests
             {
                 Directory.Delete(Folder, true);
             }
-            catch (IOException)
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                // A file still held by the SQLite driver must not fail the test; the folder is
-                // under the temporary directory and unique to this test.
+                // A file still held by the SQLite driver, or an assembly loaded by a test, must not
+                // fail the test; the folder is under the temporary directory and unique to it.
             }
         }
     }

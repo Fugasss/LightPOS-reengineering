@@ -1,0 +1,143 @@
+# Code searches behind docs/FINDINGS.md, run on 9cfe6eb; source code unchanged since v0-legacy-baseline
+
+## S3: permission checks outside User.cs
+$ git grep -n -E 'CanDoSale|CanApplyDiscounts|CanPrintReceipts|HasPermission\(UserPermission\.(DoSale|ApplyDiscount|PrintReceipt)' -- '*.cs' ':!tests' ':!Backend/Objects/User.cs'
+# exit code: 1
+
+## S5: attempt counters or delays in the password prompt
+$ git grep -n -i -E 'attempt|lockout|delay|Thread.Sleep|failed' -- LightPOS/Forms/Users/SecureUserLoginForm.cs
+# exit code: 1
+
+$ git grep -n -E 'CheckPassword' -- '*.cs' ':!tests'
+Backend/Objects/User.cs:49:        public virtual bool CheckPassword(string password)
+LightPOS/Forms/Users/SecureUserLoginForm.cs:148:                    if (usr.CheckPassword(textBox.Text))
+# exit code: 0
+
+## S6: every audit call (LogAction) and its event
+$ git grep -n -E 'LogAction\(' -- '*.cs' ':!tests' ':!Backend/Data/DataManager.cs'
+LightPOS/Forms/Products/ModifyCategoryForm.cs:69:                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.EditCategory, oldName);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:86:                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.CreateCategory, textBox1.Text);
+LightPOS/Forms/Products/ModifyProductForm.cs:112:                    DataManager.LogAction(CurrentUser, UserAction.Action.EditProduct, oldName);
+LightPOS/Forms/Products/ModifyProductForm.cs:130:                    DataManager.LogAction(CurrentUser, UserAction.Action.CreateProduct, textBox1.Text);
+LightPOS/Forms/Users/UserLoginForm.cs:114:                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.Login, ""));
+LightPOS/Forms/Users/UserLoginForm.cs:120:                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.LogOut, ""));
+# exit code: 0
+
+## S6: user and sale writes
+$ git grep -n -E 'DataManager\.(AddUser|RemoveUser|AddSale)\(' -- '*.cs' ':!tests'
+LightPOS/Forms/POS/CurrencyPickerForm.cs:57:            DataManager.AddSale(DataManager.CreateSale(GlobalStorage.DefaultCustomer, GlobalStorage.CurrentUser, state.PaidPrice, Products.ToArray()));
+LightPOS/Forms/Users/ModifyUserForm.cs:43:                                    DataManager.RemoveUser(BaseUser.UserId);
+LightPOS/Forms/Users/ModifyUserForm.cs:162:                        DataManager.AddUser(user);
+# exit code: 0
+
+## S4: password comparison
+$ git grep -n -E 'string.Equals\(HashWithSalt|SHA256Managed' -- Backend/Objects/User.cs
+Backend/Objects/User.cs:51:            return string.Equals(HashWithSalt(password, Salt), HashedPassword);
+Backend/Objects/User.cs:66:            var crypt = new SHA256Managed();
+# exit code: 0
+
+## A4: UI references of the backend
+$ git grep -n -E 'Include="(System.Windows.Forms|System.Drawing|ModernUIDoneRight|Transitions)' -- Backend/Backend.csproj
+Backend/Backend.csproj:108:    <Reference Include="System.Drawing" />
+Backend/Backend.csproj:109:    <Reference Include="System.Windows.Forms" />
+Backend/Backend.csproj:114:    <Reference Include="Transitions, Version=1.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+# exit code: 0
+
+## A5: hand-made threads and message loops
+$ git grep -n -E 'new Thread\(|Application.Run\(' -- '*.cs' ':!tests' ':!external'
+Backend/Utils/Extensions.cs:50:            RunInAnotherThread(() => Application.Run(form));
+Backend/Utils/Extensions.cs:54:            RunInAnotherThread(() => Application.Run(form), true);
+Backend/Utils/Extensions.cs:60:            RunInAnotherThread(() => Application.Run((Form) Activator.CreateInstance(typeof(T), constructorArgs)),
+Backend/Utils/Extensions.cs:70:                Application.Run((Form) Activator.CreateInstance(typeof(T), constructorArgs));
+Backend/Utils/Extensions.cs:77:            var th = new Thread(() => inv?.Invoke());
+LightPOS/Forms/Users/SelectUserForm.cs:86:            var th = new Thread(() =>
+LightPOS/Forms/Users/SelectUserForm.cs:115:                Application.Run(new ModifyUserForm().WithName(adminUserName).WithPermissions(UserPermission.All));
+LightPOS/Forms/Users/UserLoginForm.cs:67:            var th = new Thread(() =>
+LightPOS/Forms/Users/UserLoginForm.cs:109:            var th = new Thread(() =>
+LightPOS/Forms/Users/UserLoginForm.cs:118:                Application.Run(mainForm);
+LightPOS/Forms/Users/UserLoginForm.cs:148:                Application.Run(new ModifyUserForm().WithName(adminUserName).WithPermissions(UserPermission.All)
+LightPOS/Program.cs:32:            Application.Run(new UserLoginForm());
+# exit code: 0
+
+## A6: uses of dead code candidates outside their own files
+$ git grep -n -E 'MioReaderWrapper' -- '*.cs' ':!Backend/Data/MioReaderWrapper.cs'
+# exit code: 1
+
+$ git grep -n -E '\bMoney\b' -- '*.cs' ':!tests'
+Backend/Translation/Translation.Designer.cs:118:        ///   Looks up a localized string similar to Money.
+LightPOS/CurrencyImpl/MoneyCurrencyImpl.cs:20:            Console.WriteLine(@"Loaded Money Currency!");
+LightPOS/Utils/Money.cs:12:    public class Money : INotifyPropertyChanged
+LightPOS/Utils/Money.cs:17:        public Money(string stringValue)
+LightPOS/Utils/Money.cs:22:        public Money(decimal value)
+LightPOS/Utils/Money.cs:63:        public static Money operator +(Money m, Money m2)
+LightPOS/Utils/Money.cs:65:            return new Money(m.Value + m2.Value);
+LightPOS/Utils/Money.cs:68:        public static Money operator -(Money m, Money m2)
+LightPOS/Utils/Money.cs:70:            return new Money(m.Value - m2.Value);
+LightPOS/Utils/Money.cs:73:        public static Money operator /(Money m, Money m2)
+LightPOS/Utils/Money.cs:75:            return new Money(m.Value / m2.Value);
+LightPOS/Utils/Money.cs:78:        public static Money operator *(Money m, Money m2)
+LightPOS/Utils/Money.cs:80:            return new Money(m.Value * m2.Value);
+# exit code: 0
+
+$ git grep -n -E 'GeneralSettings|ISettingHolder' -- '*.cs'
+LightPOS/Settings/Holders/GeneralSettings.cs:7:    public class GeneralSettings
+LightPOS/Settings/ISettingHolder.cs:9:    [InheritedExport(typeof(ISettingHolder))]
+LightPOS/Settings/ISettingHolder.cs:10:    public interface ISettingHolder
+LightPOS/Settings/SettingsManager.cs:26:        [ImportMany(typeof(ISettingHolder))]
+LightPOS/Settings/SettingsManager.cs:27:        public List<ISettingHolder> Settings { get; set; }
+# exit code: 0
+
+$ git grep -n -E 'LightBankBackend' -- '*.csproj'
+LightBankBackend/LightBankBackend.csproj:11:    <AssemblyName>LightBankBackend</AssemblyName>
+# exit code: 0
+
+## A7: empty catch blocks
+$ git grep -n -E -A2 'catch( \([A-Za-z.]+( [a-z]+)?\))?\s*$' -- '*.cs' ':!tests' ':!external' | grep -E -B1 '^\S+-[0-9]+-\s*\{\s*$' | grep -E -A1 'catch' ; git grep -n -E 'catch[^{]*\{\s*\}' -- '*.cs' ':!tests' ':!external'
+Backend/Data/DataFactory.cs:57:            catch (SerializationException)
+Backend/Data/DataFactory.cs-58-            {
+--
+Backend/Data/DataManager.cs:70:                catch (HibernateException)
+Backend/Data/DataManager.cs-71-                {
+--
+Backend/Data/MioReaderWrapper.cs:27:            catch (Exception)
+Backend/Data/MioReaderWrapper.cs-28-            {
+--
+Backend/Data/MioReaderWrapper.cs:82:                        catch (IOException)
+Backend/Data/MioReaderWrapper.cs-83-                        {
+--
+Backend/Data/MioReaderWrapper.cs:89:                catch (Exception)
+Backend/Data/MioReaderWrapper.cs-90-                {
+--
+Backend/Data/SessionExtensions.cs:18:            catch (HibernateException)
+Backend/Data/SessionExtensions.cs-19-            {
+--
+Backend/Utils/Extensions.cs:113:            catch (Exception ex)  
+Backend/Utils/Extensions.cs-114-            {
+--
+LightPOS/Controls/NickCustomTabControl.cs:191:                catch (Exception)
+LightPOS/Controls/NickCustomTabControl.cs-192-                {
+--
+LightPOS/Controls/OuterShadowPanel.cs:76:            catch (Exception ex)
+LightPOS/Controls/OuterShadowPanel.cs-77-            {
+--
+LightPOS/Utils/GraphicsExtensions.cs:124:            catch
+LightPOS/Utils/GraphicsExtensions.cs-125-            {
+# exit code: 1
+
+## F8: duplicate check before saving a product
+$ git grep -n -E 'existingProducts|pictureBox1' -- LightPOS/Forms/Products/ModifyProductForm.cs
+LightPOS/Forms/Products/ModifyProductForm.cs:29:            AdaptToErrorImage(textBoxEx1, pictureBox1);
+LightPOS/Forms/Products/ModifyProductForm.cs:36:            var existingProducts = DataManager.GetProducts().Select(p => p.Barcode);
+LightPOS/Forms/Products/ModifyProductForm.cs:39:                pictureBox1.Visible = existingProducts.Any(c => c == textBoxEx1.Text);
+LightPOS/Forms/Products/ModifyProductForm.cs:40:                AdaptToErrorImage((Control) sender, pictureBox1);
+LightPOS/Forms/Products/ModifyProductForm.cs:44:                pictureBox1.Hide();
+LightPOS/Forms/Products/ModifyProductForm.cs:45:                existingProducts = DataManager.GetProducts().Select(p => p.Barcode);
+LightPOS/Forms/Products/ModifyProductForm.cs:47:            modernButton2.Click += (s, e) => { existingProducts = DataManager.GetProducts().Select(p => p.Barcode); };
+# exit code: 0
+
+## F11: grouping products by category in the point of sale
+$ git grep -n -E 'GroupBy\(c => c.Category\)|prods.Key.Name' -- LightPOS/Utils/FrontendExtensions.cs
+LightPOS/Utils/FrontendExtensions.cs:33:                var splitProducts = allProds.GroupBy(c => c.Category);
+LightPOS/Utils/FrontendExtensions.cs:36:                    var page = new TabPage(prods.Key.Name) {BackColor = Color.Transparent};
+# exit code: 0
+
