@@ -55,6 +55,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   quantity, the UTC time, the cashier and the payment (D1 to D3).
 - Interfaces in Core for repositories, unit of work, clock, current user, password hashing, card
   payments and receipts, and a `Result` type for expected failures.
+- `AuthenticationService` and `UserService` in Core: permission checks in the service, audit of
+  sign-in, failed sign-in, sign-out and every user change (S3, S6); users are deactivated instead of
+  deleted, and the last administrator is protected.
 
 ### Changed
 

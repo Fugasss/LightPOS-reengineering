@@ -19,14 +19,14 @@ public sealed class User
 
     public int Id { get; }
 
-    public string UserName { get; private set; }
+    public string UserName { get; }
 
     /// <summary>Encoded hash produced by <c>IPasswordHasher</c>; never the password itself.</summary>
-    public string PasswordHash { get; private set; }
+    public string PasswordHash { get; }
 
-    public Permissions Permissions { get; private set; }
+    public Permissions Permissions { get; }
 
-    public bool IsActive { get; private set; }
+    public bool IsActive { get; }
 
     /// <summary>An active user with every user-management permission.</summary>
     public bool IsAdministrator => IsActive && Has(Permissions.ManageUsers);
@@ -36,19 +36,11 @@ public sealed class User
 
     public User WithId(int id) => new(id, UserName, PasswordHash, Permissions, IsActive);
 
-    internal void Rename(string userName)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(userName);
-        UserName = userName.Trim();
-    }
+    public User WithUserName(string userName) => new(Id, userName, PasswordHash, Permissions, IsActive);
 
-    internal void SetPermissions(Permissions permissions) => Permissions = permissions;
+    public User WithPermissions(Permissions permissions) => new(Id, UserName, PasswordHash, permissions, IsActive);
 
-    internal void SetPasswordHash(string passwordHash)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
-        PasswordHash = passwordHash;
-    }
+    public User WithPasswordHash(string passwordHash) => new(Id, UserName, passwordHash, Permissions, IsActive);
 
-    internal void Deactivate() => IsActive = false;
+    public User Deactivated() => new(Id, UserName, PasswordHash, Permissions, isActive: false);
 }
