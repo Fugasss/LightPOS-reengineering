@@ -11,7 +11,7 @@ Notes record splits, deviations from the plan and anything that was not run.
 - [x] 3. Tag `v0-legacy-baseline`
 - [x] 4. Attribution settings and `commit-msg` hook
 - [x] 5. `CLAUDE.md`, plan, `PROGRESS.md`
-- [ ] 6. `docs/governance.md`, estimates confirmed by the owner (draft committed; waiting for the deadline and the confirmation of the estimates)
+- [x] 6. `docs/governance.md`, estimates confirmed by the owner
 - [ ] 7. Vendor `ModernUIDoneRight` into `external/`
 - [ ] 8. Legacy solution builds on .NET Framework 4.8
 - [ ] 9. Synthetic legacy database fixture and its script
@@ -23,6 +23,7 @@ Notes:
 
 - Step 1 (2026-12-15): `gh` and Visual Studio Build Tools with the .NET Framework 4.8 targeting pack were missing; the owner installed them. Found afterwards: .NET SDK 10.0.301, git 2.51.2, gh 2.106.1, Docker 29.1.2 (Linux engine), Build Tools 2022 17.14.38010.16 with reference assemblies v4.8.
 - Step 2 (2026-12-16): `origin` is `Fugasss/LightPOS-reengineering`, a fork of `NickAcPT/LightPOS`. Actions were already enabled; the owner enabled issues. `gh repo set-default` points to the fork.
+- Step 6 (2026-12-16): the owner set the deadline to 2026-12-18 and decided that the estimates (for manual work) do not drive the schedule; the assistant implements the plan in a supervised automatic mode. Deviation from the plan, proposed in `governance.md` section 9: the next phase branch starts from the previous phase branch while its pull request is open, so that waiting for a merge does not stop the work.
 - Step 3: the tag is local until the phase branch is pushed.
 - Step 5, deviation (2026-12-16): by the owner's decision `CLAUDE.md` and `docs/` stay out of the repository (`.git/info/exclude`). Key changes go into `README.md` (section "Key changes"), the detailed list into `CHANGELOG.md`. Consequences: everything the plan puts under `docs/` (governance, ADRs, findings, evidence, report) exists only locally unless the owner decides otherwise; the plan's "Update `PROGRESS.md` in the same commit" becomes "update `PROGRESS.md` locally and `CHANGELOG.md` in the commit". Commit `3710484`.
 - Step 5, revised (2026-12-16): the owner decided to make `docs/` public after all, so that the evidence, findings and report are in the repository. `CLAUDE.md` stays local. `README.md` and `CHANGELOG.md` keep their role. The plan's rule "update `PROGRESS.md` in the same commit" applies again.

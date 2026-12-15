@@ -20,8 +20,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - This changelog.
 - `docs/REENGINEERING_PLAN.md`: the phases of the re-engineering and their acceptance checks.
 - `docs/PROGRESS.md`: the checklist of all phases and steps, with notes on deviations.
-- `docs/governance.md` (draft): stakeholders, SDLC choice, backlog, effort estimates,
-  responsibilities, change control and risk register.
+- `docs/governance.md`: stakeholders, SDLC choice, backlog, effort estimates,
+  the schedule up to the deadline of 2026-12-18, responsibilities, change control
+  and risk register.
 - `docs/evidence/governance/code-size.txt`: raw output behind the code size figures.
 
 ### Changed

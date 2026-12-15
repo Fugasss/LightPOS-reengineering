@@ -1,6 +1,6 @@
 # Project governance
 
-Status: **draft, estimates and deadline not yet confirmed by the owner.**
+Status: agreed with the owner on 2026-12-16. Deadline: **2026-12-18**.
 Written in phase 0, before any change to the application code.
 
 ## 1. Problem
@@ -26,7 +26,7 @@ The application project has 11 forms and 32 occurrences of `DataManager.`.
 |---|---|---|---|
 | Course instructor and assessors (SFT7303) | Sound process, evidence, report, defence | High | Final assessment |
 | Owner and developer | A working, defensible result in time | High | Decides, reviews and merges every pull request, does the manual Windows checks |
-| Claude Code (AI assistant) | n/a | None on decisions | Proposes and implements changes under `CLAUDE.md`, never merges |
+| Claude Code (AI assistant) | n/a | None on decisions | Proposes and implements changes under the working rules, never merges |
 | Cashier (simulated end user) | Fast, correct sales | Low (represented by the success criteria) | Personas in the manual checklists |
 | Shop administrator (simulated) | User and catalogue management, audit trail | Low | As above |
 | NickAc, upstream author | Licence terms (MIT) are respected | Low | Credited; upstream is read-only |
@@ -38,12 +38,11 @@ build with one command, complete and store a cash and a mock card sale, fix ever
 
 ## 4. Constraints
 
-- One developer, part-time, alongside other courses.
+- One developer with an AI assistant; the deadline is 2026-12-18, two days after the start of phase 0.
 - The desktop UI runs only on Windows; manual UI checks need the owner.
 - Only free and permissively licensed dependencies without asking (MIT, Apache 2.0, BSD).
 - Free tier of GitHub Actions; no paid services, no code-signing certificate.
 - Upstream history and licence must be preserved; nothing is pushed upstream.
-- `CLAUDE.md` is kept out of the repository by the owner's decision. Key changes are summarised in `README.md`, the detailed list is in `CHANGELOG.md`.
 
 ## 5. SDLC comparison and choice
 
@@ -95,8 +94,8 @@ MoSCoW priority. "Must" items are never cut.
 
 ## 8. Effort estimates
 
-Proposal, to be confirmed by the owner. Three-point estimates in hours of focused work, including review and manual checks by the owner.
-Expected value with the PERT formula `(O + 4M + P) / 6`. The "Actual" column is filled from `PROGRESS.md` when a phase is merged.
+Three-point estimates in hours of focused work for a developer working **without** an AI assistant, including review and manual checks. They size the work and show where the uncertainty is. The owner did not adopt them as a schedule: the implementation is done by the AI assistant in a supervised automatic mode, and the deadline is fixed (section 9).
+Expected value with the PERT formula `(O + 4M + P) / 6`. The "Actual" column records elapsed time from the first to the last commit of each phase, taken from `git log`, when the phase is merged. It is not comparable one to one with the estimates, because the work is mostly done by the assistant.
 
 | Phase | Optimistic | Most likely | Pessimistic | Expected | Actual |
 |---|---|---|---|---|---|
@@ -117,7 +116,15 @@ Phases 2 and 6 carry the widest ranges: the UI library on .NET 10 and the design
 
 ## 9. Schedule
 
-Deadline: **to be set by the owner.** Once it is known, the phases are laid out backwards from it, with phase 10 taking the last 15 % of the time and a buffer of at least one week before the deadline.
+Deadline: **2026-12-18**, set by the owner. The expected effort of section 8 does not fit into two days of manual work; the owner decided that the assistant implements the plan in a supervised automatic mode. This is a target, not a promise: if the time runs out, the cut order of risk R5 applies, and the gap is reported in `docs/evaluation.md`.
+
+| Day | Date | Target |
+|---|---|---|
+| 1 | 2026-12-16 | Phases 0 to 3 |
+| 2 | 2026-12-17 | Phases 4 to 7 |
+| 3 | 2026-12-18 | Phases 8 to 10, final release |
+
+Owner actions on the critical path: merging each phase pull request, the login screen screenshot (phase 0), the manual window checklists (phases 2 and 6), and starting the released files (phase 9). Waiting for one of them must not stop the work, so the next phase branch starts from the previous phase branch while its pull request is open, and is rebased onto `master` after the merge.
 
 Milestones (independent of the dates):
 
@@ -170,7 +177,7 @@ Probability and impact: L(ow), M(edium), H(igh).
 | R2 | Vendored UI library does not work on .NET 10 | M | H | Fix in `external/` in separate commits; replace single controls only as a last resort | Phase 2 step 6 |
 | R3 | Designer breaks forms | M | M | Keep `InitializeComponent` untouched; check designer after each form | Phase 6 |
 | R4 | Scope grows | M | M | Backlog, change control | Any new idea |
-| R5 | Not enough time | M | H | Cut order: custom controls, HTTP gateway in the app, menu and management MVP. Never cut tests, migration safety, CI, evaluation | Actual effort exceeds the expected value by 25 % |
+| R5 | Not enough time | H | H | Cut order: custom controls, HTTP gateway in the app, menu and management MVP. Never cut tests, migration safety, CI, evaluation | Actual effort exceeds the expected value by 25 % |
 | R6 | Legacy data lost during migration | L | H | Verified backup, import into a new file, switch only on success, rollback drill | Phase 4 |
 | R7 | Owner unavailable for manual checks | M | M | Batch manual checklists at the end of a phase | Checklist pending more than three days |
 | R8 | AI assistant produces plausible but wrong code or evidence | M | H | Tests first, every number from a saved command output, owner review of every pull request | Any unverified claim |
