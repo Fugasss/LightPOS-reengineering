@@ -1,0 +1,8 @@
+# GitHub Actions, workflow CI, job test-linux (ubuntu-latest), commit d1810235b8201b8c783cab7be5cbf0641669b70a
+# Step "Test": dotnet test --project tests/LightPOS.UnitTests -c Release
+# Lines copied from the job log (gh run view --job <id> --log), colour codes removed.
+2026-12-15T21:17:33.8018680Z Running tests from /home/runner/work/LightPOS-reengineering/LightPOS-reengineering/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll (net10.0|x64)
+2026-12-15T21:17:34.7194101Z /home/runner/work/LightPOS-reengineering/LightPOS-reengineering/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll (net10.0|x64) passed (919ms)
+2026-12-15T21:17:34.7233173Z   total: 145
+2026-12-15T21:17:34.7244410Z   succeeded: 145
+# Job conclusions of the run: test-linux success, test-windows success.

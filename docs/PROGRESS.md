@@ -104,7 +104,7 @@ Notes:
 - [x] 4. Application services with permissions and audit (S3, S6)
 - [x] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
 - [x] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
-- [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts (checked by the `test-linux` CI job of this branch)
+- [x] Acceptance: `Core` builds and tests pass on Linux, the application starts (`docs/evidence/phase3/linux-tests.txt`: 145 of 145 on ubuntu-latest; start check green on windows-latest)
 
 Notes:
 
