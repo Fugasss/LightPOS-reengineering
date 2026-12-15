@@ -1,0 +1,22 @@
+# dotnet test --project tests/LightPOS.Legacy.Tests -c Release, with the new S1 tests and the old DataFactory
+
+Running tests from tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64)
+failed LightPOS.Legacy.Tests.SecurityTests.Configuration_IsNotCachedInTheWorkingDirectory (181ms)
+  from tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64)
+  Assert.False() Failure
+  Expected: False
+  Actual:   True
+failed LightPOS.Legacy.Tests.SecurityTests.PlantedNhConfig_IsIgnored_AndTheRequestedDatabaseIsOpened (210ms)
+  from tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64)
+  Assert.Empty() Failure: Collection was not empty
+  Collection: [Category[ID=1, Name=From the first database, Tax=0]]
+tests\LightPOS.Legacy.Tests\bin\Release\net48\LightPOS.Legacy.Tests.exe (net481|x64) failed with 2 error(s) (8s 002ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 54
+  failed: 2
+  succeeded: 52
+  skipped: 0
+  duration: 8s 431ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

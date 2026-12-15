@@ -2,9 +2,13 @@ using System;
 using System.CodeDom.Compiler;
 using System.IO;
 using System.Linq;
+using System.Runtime.Serialization.Formatters.Binary;
+using FluentNHibernate.Cfg;
+using FluentNHibernate.Cfg.Db;
 using Microsoft.CSharp;
 using NickAc.LightPOS.Backend.Currency;
 using NickAc.LightPOS.Backend.Data;
+using NickAc.LightPOS.Backend.Mapping.Other;
 using NickAc.LightPOS.Backend.Objects;
 using Xunit;
 
@@ -17,28 +21,42 @@ namespace LightPOS.Legacy.Tests
         public void Dispose() => _db.Dispose();
 
         [Fact]
-        public void Legacy_NhConfig_IsABinaryFormatterStreamInTheWorkingDirectory()
+        public void Configuration_IsNotCachedInTheWorkingDirectory()
         {
-            var file = Path.Combine(_db.Folder, "nh.config");
+            DataManager.AddCategory(new Category { Name = "Drinks" });
 
-            Assert.True(File.Exists(file));
-            // Header of a BinaryFormatter stream: SerializedStreamHeader record (finding S1).
-            var header = File.ReadAllBytes(file).Take(9).ToArray();
-            Assert.Equal(new byte[] { 0x00, 0x01, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF }, header);
+            // S1: the configuration used to be cached in nh.config with BinaryFormatter.
+            Assert.False(File.Exists(Path.Combine(_db.Folder, "nh.config")));
         }
 
         [Fact]
-        public void Legacy_NhConfig_DecidesWhichDatabaseIsOpened()
+        public void PlantedNhConfig_IsIgnored_AndTheRequestedDatabaseIsOpened()
         {
             DataManager.AddCategory(new Category { Name = "From the first database" });
+            PlantConfigurationFor(_db.DatabasePath, Path.Combine(_db.Folder, "nh.config"));
 
-            // Ask for another file in the same working directory: the cached nh.config is
-            // deserialised and trusted, so the first database is opened instead.
             DataManager.DataFactory = null;
             DataManager.SessionFactory = null;
             DataManager.Initialize(new FileInfo(Path.Combine(_db.Folder, "Other.db")));
 
-            Assert.Equal("From the first database", DataManager.GetCategories().Single().Name);
+            // S1: a valid BinaryFormatter stream in nh.config used to decide which database opened.
+            Assert.Empty(DataManager.GetCategories());
+        }
+
+        /// <summary>Writes nh.config as the legacy backend did, pointing at another database.</summary>
+        private static void PlantConfigurationFor(string database, string file)
+        {
+            var configuration = Fluently.Configure()
+                .Database(SQLiteConfiguration.Standard.UsingFile(database))
+                .Mappings(m => m.FluentMappings.AddFromAssemblyOf<DataFactory>()
+                    .Conventions.Add(new ReferenceConvention()))
+                .BuildConfiguration();
+            using (var stream = File.Create(file))
+            {
+#pragma warning disable SYSLIB0011 // Reproduces the legacy cache format on purpose.
+                new BinaryFormatter().Serialize(stream, configuration);
+#pragma warning restore SYSLIB0011
+            }
         }
 
         [Fact]

@@ -44,6 +44,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `docs/FINDINGS.md`: every finding with its status, evidence, planned fix and test.
 - Form and security characterisation tests: cash payment, price with a comma, the delete-user
   menu item, audit names, control disposal, `nh.config` and payment plug-in loading.
+- `scripts/smoke-start.ps1`: starts the built application in an empty folder and checks that its
+  window appears.
 
 ### Changed
 
@@ -60,6 +62,12 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `.gitattributes`: files in `.githooks/` keep LF line endings, so that the
   hook runs under the POSIX shell that Git for Windows uses.
 - `.gitignore`: ignores the personal `.claude/settings.local.json`.
+
+### Security
+
+- The NHibernate configuration is no longer cached in `nh.config` with `BinaryFormatter`.
+  A file planted in the working directory could decide which database was opened, and
+  `BinaryFormatter` can run code while reading (S1).
 
 ### Removed
 

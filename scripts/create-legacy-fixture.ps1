@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     Builds the legacy solution, compiles tests/fixtures/legacy/CreateLegacyFixture.cs against
-    its output, and runs it in a temporary folder, because the legacy backend writes nh.config
-    into the working directory. The console output is saved next to the database.
+    its output, and runs it in a temporary folder, because the legacy backend works relative to
+    the working directory (up to phase 2 it also wrote nh.config there). The console output is saved next to the database.
     Salts and audit timestamps differ on every run, so the bytes of the file differ as well.
 
 .EXAMPLE

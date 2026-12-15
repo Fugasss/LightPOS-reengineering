@@ -63,9 +63,9 @@ Notes:
 - Step 4 (2026-12-16): `docs/FINDINGS.md` lists F1 to F12, D1 to D4, S1 to S7 and A1 to A7. 54 tests pass. The UI findings are reproduced by calling the form code from the tests on an STA thread (F1, F3, F5, F6, F7), against `LightPOS.exe` as built by the legacy MSBuild step. Not executed: F11 and the background-thread part of F8, because the exception ends the process and would end the test process too; S3, S5 and S6 are confirmed by code searches (`docs/evidence/phase1/code-searches.txt`). No finding was rejected; D3 and D4 are "changed".
 - Acceptance (2026-12-16): every finding of section 3 has a status and evidence.
 
-## Phase 2: Platform and library upgrade
+## Phase 2: Platform and library upgrade (branch `phase/02-platform`)
 
-- [ ] 1. Remove the `BinaryFormatter` cache (S1)
+- [x] 1. Remove the `BinaryFormatter` cache (S1)
 - [ ] 2. Explicit list of payment methods instead of MEF (S2)
 - [ ] 3. Remove unused projects and classes (A6, ADR 008)
 - [ ] 4. SDK-style projects, central package management, lock files
@@ -74,6 +74,10 @@ Notes:
 - [ ] 7. Default font and DPI mode, compare windows with the baseline
 - [ ] 8. Nullable reference types, analyzers, NuGet audit
 - [ ] Acceptance: characterisation tests pass on .NET 10, no vulnerable packages, manual checklist confirmed
+
+Notes:
+
+- Step 1 (2026-12-16): `DataFactory` builds the configuration on every start. The two S1 tests were replaced by tests of the fixed behaviour; both failed against the old code for the right reason (`docs/evidence/phase2/s1-failing-tests.txt`) and pass now (54 tests). `scripts/smoke-start.ps1` added: it starts the build in an empty folder and waits for the LightPOS window; used as the start check of every step from now on.
 
 ## Phase 3: Core
 

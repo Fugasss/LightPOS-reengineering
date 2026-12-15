@@ -299,7 +299,6 @@
   <PropertyGroup>
     <PostBuildEvent>IF "$(ConfigurationName)" EQU "Debug" goto :eof
 IF "$(ConfigurationName)" EQU "Debug-NoDB" del POS.db
-IF "$(ConfigurationName)" EQU "Debug-NoDB" del nh.config
 IF "$(ConfigurationName)" EQU "Debug-NoDB" goto :eof</PostBuildEvent>
   </PropertyGroup>
 </Project>
