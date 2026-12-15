@@ -74,6 +74,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `LegacyImporter`: imports a legacy database into a new file after a verified backup, compares
   counts and sums, switches only on success and never writes to the legacy file; a second run does
   nothing.
+- `lightpos-migrate`, `docs/rollback.md` and `scripts/rollback-drill.ps1`: the migration of a legacy
+  database, the way back, and a drill that rehearses both.
 
 ### Changed
 
