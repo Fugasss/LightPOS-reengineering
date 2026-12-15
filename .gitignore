@@ -265,3 +265,6 @@ __pycache__/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Raw command output kept as evidence
+!docs/evidence/**

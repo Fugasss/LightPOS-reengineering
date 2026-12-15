@@ -13,7 +13,7 @@ Notes record splits, deviations from the plan and anything that was not run.
 - [x] 5. `CLAUDE.md`, plan, `PROGRESS.md`
 - [x] 6. `docs/governance.md`, estimates confirmed by the owner
 - [x] 7. Vendor `ModernUIDoneRight` into `external/`
-- [ ] 8. Legacy solution builds on .NET Framework 4.8
+- [x] 8. Legacy solution builds on .NET Framework 4.8
 - [ ] 9. Synthetic legacy database fixture and its script
 - [ ] 10. `scripts/metrics.ps1` and baseline evidence
 - [ ] 11. `docs/architecture-baseline.md`
@@ -25,6 +25,7 @@ Notes:
 - Step 2 (2026-12-16): `origin` is `Fugasss/LightPOS-reengineering`, a fork of `NickAcPT/LightPOS`. Actions were already enabled; the owner enabled issues. `gh repo set-default` points to the fork.
 - Step 6 (2026-12-16): the owner set the deadline to 2026-12-18 and decided that the estimates (for manual work) do not drive the schedule; the assistant implements the plan in a supervised automatic mode. Deviation from the plan, proposed in `governance.md` section 9: the next phase branch starts from the previous phase branch while its pull request is open, so that waiting for a merge does not stop the work.
 - Step 7 (2026-12-16): vendored commit `29ee8f1` unchanged, see `external/ModernUIDoneRight/SOURCE.md`. Alone it does not build on this machine: it targets .NET Framework 4.0, whose reference assemblies are not installed (MSB3644). Retargeting is part of step 8. Whether LightPOS compiles against this commit is checked in step 8.
+- Step 8 (2026-12-16): builds from a fresh worktree with the command in `README.md`, exit code 0, 0 errors, 4 warnings (`docs/evidence/phase0/legacy-build.log`). The library at `29ee8f1` was enough, `master` was not needed. Two additions beyond the plan: `LightBankBackend` is excluded from the solution build (it fails at the baseline, CS1705 NHibernate 4.0 vs 4.1; removal stays in phase 2 step 3), and `LightPOS.csproj` imports the SQLite targets so that the native library lands next to the executable. Started the build output in an empty folder: it shows the first-run window "LightPOS - User Management" (`docs/evidence/phase0/first-run-window.png`, captured by the assistant with `PrintWindow`). The login screen itself needs the owner's check.
 - Step 3: the tag is local until the phase branch is pushed.
 - Step 5, deviation (2026-12-16): by the owner's decision `CLAUDE.md` and `docs/` stay out of the repository (`.git/info/exclude`). Key changes go into `README.md` (section "Key changes"), the detailed list into `CHANGELOG.md`. Consequences: everything the plan puts under `docs/` (governance, ADRs, findings, evidence, report) exists only locally unless the owner decides otherwise; the plan's "Update `PROGRESS.md` in the same commit" becomes "update `PROGRESS.md` locally and `CHANGELOG.md` in the commit". Commit `3710484`.
 - Step 5, revised (2026-12-16): the owner decided to make `docs/` public after all, so that the evidence, findings and report are in the repository. `CLAUDE.md` stays local. `README.md` and `CHANGELOG.md` keep their role. The plan's rule "update `PROGRESS.md` in the same commit" applies again.
