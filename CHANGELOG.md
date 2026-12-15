@@ -35,6 +35,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `scripts/metrics.ps1`: measures lines, complexity, duplication, build warnings, vulnerable
   packages, InspectCode inspections, `DataManager` calls from the UI and churn, with pinned
   tools; the baseline is in `docs/evidence/baseline/`.
+- `.github/workflows/ci.yml`: builds the solution on `windows-latest` for every push and pull
+  request; actions are pinned to commit SHAs.
 
 ### Changed
 

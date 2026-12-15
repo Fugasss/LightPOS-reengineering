@@ -44,9 +44,9 @@ Notes:
 - Step 5, revised (2026-12-16): the owner decided to make `docs/` public after all, so that the evidence, findings and report are in the repository. `CLAUDE.md` stays local. `README.md` and `CHANGELOG.md` keep their role. The plan's rule "update `PROGRESS.md` in the same commit" applies again.
 - Step 4: the hook also rejected the first draft of its own commit message, because the body quoted the forbidden strings verbatim.
 
-## Phase 1: Safety net
+## Phase 1: Safety net (branch `phase/01-safety-net`)
 
-- [ ] 1. CI workflow on `windows-latest`
+- [x] 1. CI workflow on `windows-latest`
 - [ ] 2. Legacy backend test project and characterisation tests
 - [ ] 3. Tests documenting F2, F4, D2, D4, A3
 - [ ] 4. UI findings reproduced, `docs/FINDINGS.md`
