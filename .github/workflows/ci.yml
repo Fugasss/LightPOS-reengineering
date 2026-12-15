@@ -24,10 +24,14 @@ jobs:
 
       # The platform-neutral projects only; the WinForms projects need Windows.
       - name: Restore
-        run: dotnet restore tests/LightPOS.UnitTests --locked-mode
+        run: |
+          dotnet restore tests/LightPOS.UnitTests --locked-mode
+          dotnet restore tests/LightPOS.IntegrationTests --locked-mode
 
       - name: Test
-        run: dotnet test --project tests/LightPOS.UnitTests -c Release
+        run: |
+          dotnet test --project tests/LightPOS.UnitTests -c Release
+          dotnet test --project tests/LightPOS.IntegrationTests -c Release
 
   test-windows:
     runs-on: windows-latest

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests against real SQLite files: schema, repositories, migrations, legacy import. Each test
+       creates its own database in a temporary folder. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>LightPOS.IntegrationTests</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LightPOS.Core\LightPOS.Core.csproj" />
+    <ProjectReference Include="..\..\src\LightPOS.Data\LightPOS.Data.csproj" />
+  </ItemGroup>
+
+</Project>

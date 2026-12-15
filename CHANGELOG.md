@@ -64,6 +64,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   permission (S3); a declined or failed payment stores nothing; every sale is audited (S6).
 - `src/LightPOS.Infrastructure` and a generic host in `Program.Main`; objects are composed in
   `ServiceRegistration` instead of static state.
+- `src/LightPOS.Data`: EF Core on SQLite with a versioned migration; money in integer cents, tax
+  in basis points, time in UTC milliseconds; uniqueness, check constraints and restricted deletes in
+  the schema. `tests/LightPOS.IntegrationTests` tests it on real database files.
 
 ### Changed
 
