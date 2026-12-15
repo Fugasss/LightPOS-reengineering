@@ -1,0 +1,41 @@
+# command: MSBuild.exe LightPOS.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Release -flp:verbosity=minimal
+# where: fresh git worktree without packages/, MSBuild 17.14.38010.16 (Build Tools 2022, Russian language pack), 2026-12-16
+# exit code: 0
+# the absolute path of the worktree is replaced by <repo>
+
+
+  Determining projects to restore...
+  Restoring NuGet package System.Data.SQLite.Linq.1.0.108.
+  Restoring NuGet package NHibernate.4.1.1.4000.
+  Restoring NuGet package JetBrains.Annotations.11.1.0.
+  Restoring NuGet package System.Data.SQLite.Core.1.0.108.
+  Restoring NuGet package Newtonsoft.Json.11.0.2.
+  Restoring NuGet package dot-net-transitions.1.2.1.
+  Restoring NuGet package FluentNHibernate.2.0.3.
+  Restoring NuGet package NHibernate.Mapping.Attributes.5.0.0.
+  Restoring NuGet package Iesi.Collections.4.0.2.
+  Adding package 'System.Data.SQLite.Core.1.0.108' to folder '<repo>\packages'
+  Adding package 'System.Data.SQLite.Linq.1.0.108' to folder '<repo>\packages'
+  Adding package 'NHibernate.Mapping.Attributes.5.0.0' to folder '<repo>\packages'
+  Adding package 'Newtonsoft.Json.11.0.2' to folder '<repo>\packages'
+  Adding package 'NHibernate.4.1.1.4000' to folder '<repo>\packages'
+  Adding package 'FluentNHibernate.2.0.3' to folder '<repo>\packages'
+  Adding package 'dot-net-transitions.1.2.1' to folder '<repo>\packages'
+  Adding package 'Iesi.Collections.4.0.2' to folder '<repo>\packages'
+  Adding package 'JetBrains.Annotations.11.1.0' to folder '<repo>\packages'
+  Added package 'NHibernate.Mapping.Attributes.5.0.0' to folder '<repo>\packages'
+  Added package 'FluentNHibernate.2.0.3' to folder '<repo>\packages'
+  Added package 'dot-net-transitions.1.2.1' to folder '<repo>\packages'
+  Added package 'Iesi.Collections.4.0.2' to folder '<repo>\packages'
+  Added package 'JetBrains.Annotations.11.1.0' to folder '<repo>\packages'
+  Added package 'System.Data.SQLite.Linq.1.0.108' to folder '<repo>\packages'
+  Added package 'NHibernate.4.1.1.4000' to folder '<repo>\packages'
+  Added package 'Newtonsoft.Json.11.0.2' to folder '<repo>\packages'
+  Added package 'System.Data.SQLite.Core.1.0.108' to folder '<repo>\packages'
+<repo>\Backend\Backend.csproj : warning NU1903: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr [<repo>\LightPOS.sln]
+<repo>\LightPOS\LightPOS.csproj : warning NU1903: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr [<repo>\LightPOS.sln]
+<repo>\Backend\Backend.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q [<repo>\LightPOS.sln]
+  ModernUIDoneRight -> <repo>\external\ModernUIDoneRight\bin\Release\ModernUIDoneRight.dll
+<repo>\Backend\Utils\Extensions.cs(113,30): warning CS0168: Переменная "ex" объявлена, но ни разу не использована. [<repo>\Backend\Backend.csproj]
+  Backend -> <repo>\Backend\bin\Release\Backend.dll
+  LightPOS -> <repo>\LightPOS\bin\Release\LightPOS.exe

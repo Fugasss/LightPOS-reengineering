@@ -1,0 +1,9 @@
+commit: c88ced52dc8fd85652e3378824451e65096c3fb5
+describe: v0-legacy-baseline-11-gc88ced5
+date (UTC): 2026-12-15T20:05:19Z
+lizard: 1.26.1
+inspectcode (JetBrains.ReSharper.GlobalTools): 2026.3.1
+python: Python 3.12.10
+msbuild: 17.14.60.43110
+dotnet sdk: 10.0.301
+git: git version 2.51.2.windows.1

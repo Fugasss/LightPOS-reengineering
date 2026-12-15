@@ -1,0 +1,6 @@
+# command: line counts of *.cs files per project, run 2026-12-15T19:05:09Z at 3710484
+Backend files=36 lines_non_designer=2019 lines_designer=648
+LightBankBackend files=9 lines_non_designer=209 lines_designer=0
+LightPOS files=52 lines_non_designer=4163 lines_designer=1899
+forms (*Form.cs under LightPOS/Forms): 11
+'DataManager.' occurrences under LightPOS: 32

@@ -1,0 +1,10 @@
+# NuGet audit warnings from build.log (NU1901-NU1904)
+Backend\Backend.csproj : warning NU1903: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr [LightPOS.sln]
+Backend\Backend.csproj : warning NU1903: Package 'NHibernate' 4.1.1.4000 has a known high severity vulnerability, https://github.com/advisories/GHSA-fg4q-ccq8-3r5q [LightPOS.sln]
+LightPOS\LightPOS.csproj : warning NU1903: Package 'Newtonsoft.Json' 11.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr [LightPOS.sln]
+
+# dotnet list LightPOS.sln package --vulnerable --include-transitive
+# exit code: 1
+  Determining projects to restore...
+  Nothing to do. None of the projects specified contain packages to restore.
+error: The imported file "$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\CodeSharing\Microsoft.CodeSharing.Common.Default.props" does not exist and appears to be part of a Visual Studio component. This file may require MSBuild.exe in order to be imported successfully, and so may fail to build in the dotnet CLI.   SharedResources\SharedResources.shproj

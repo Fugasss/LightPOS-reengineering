@@ -262,3 +262,10 @@ paket-files/
 # Python Tools for Visual Studio (PTVS)
 __pycache__/
 *.pyc
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Raw command output kept as evidence
+!docs/evidence/**
+!tests/fixtures/**

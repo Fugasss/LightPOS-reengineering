@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to this fork are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Releases will follow the version scheme `<major.minor>.<build>` once automated releases exist.
+
+The legacy state of the application is tagged `v0-legacy-baseline`
+(upstream `NickAcPT/LightPOS` commit `8ed918fe06579fa564d6734da6a2cc1c0992d2cb`, 2018-09-18).
+
+## [Unreleased]
+
+### Added
+
+- `.githooks/commit-msg`: rejects commit messages that contain co-author trailers,
+  tool signatures or session links. Enable it once per clone with
+  `git config core.hooksPath .githooks`.
+- `.claude/settings.json`: switches off commit and pull request attribution
+  for Claude Code, which is used as a development assistant in this project.
+- `README.md`: a section about the re-engineering, above the original text.
+- This changelog.
+- `docs/REENGINEERING_PLAN.md`: the phases of the re-engineering and their acceptance checks.
+- `docs/PROGRESS.md`: the checklist of all phases and steps, with notes on deviations.
+- `docs/governance.md`: stakeholders, SDLC choice, backlog, effort estimates,
+  the schedule up to the deadline of 2026-12-18, responsibilities, change control
+  and risk register.
+- `docs/evidence/governance/code-size.txt`: raw output behind the code size figures.
+- `external/ModernUIDoneRight/`: the UI library by NickAc (MIT), vendored as source
+  from commit `29ee8f1`. Upstream LightPOS referenced a DLL outside its repository,
+  so a clean clone could not build.
+
+- `scripts/create-legacy-fixture.ps1` and `tests/fixtures/legacy/`: a synthetic legacy
+  database created with the legacy backend, for the legacy importer and its tests.
+- `docs/architecture-baseline.md`: projects, classes, windows, database and the sale path of
+  the legacy application as Mermaid diagrams.
+- `scripts/metrics.ps1`: measures lines, complexity, duplication, build warnings, vulnerable
+  packages, InspectCode inspections, `DataManager` calls from the UI and churn, with pinned
+  tools; the baseline is in `docs/evidence/baseline/`.
+
+### Changed
+
+- All projects, including the vendored UI library, target .NET Framework 4.8 instead of 4.0 and 4.5.
+  The 4.0 and 4.5 targeting packs are no longer part of current Visual Studio Build Tools.
+- `LightPOS` and `Backend` reference the vendored `ModernUIDoneRight` project instead of a DLL
+  outside the repository.
+- `LightPOS` copies the native SQLite library (`x86/`, `x64/`) into its output, which
+  previously had to be done by hand.
+- `LightBankBackend` is no longer built with the solution: it does not compile at the baseline
+  because it references NHibernate 4.0 while `Backend` uses 4.1. It is not used by the
+  application and will be removed.
+
+- `.gitattributes`: files in `.githooks/` keep LF line endings, so that the
+  hook runs under the POSIX shell that Git for Windows uses.
+- `.gitignore`: ignores the personal `.claude/settings.local.json`.
+
+### Removed
+
+- The LibZ post-build step, which needed a separately downloaded tool and failed without it.

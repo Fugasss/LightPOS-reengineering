@@ -1,0 +1,63 @@
+# git grep -n -E "DataManager\." in Forms/*.cs, without designer files
+# occurrences: 28
+LightPOS/Forms/POS/CurrencyPickerForm.cs:52:                TotalPrice = DataManager.CalculateTotal(Products)
+LightPOS/Forms/POS/CurrencyPickerForm.cs:57:            DataManager.AddSale(DataManager.CreateSale(GlobalStorage.DefaultCustomer, GlobalStorage.CurrentUser, state.PaidPrice, Products.ToArray()));
+LightPOS/Forms/POS/PointOfSaleForm.cs:74:                    DataManager.CalculateTotal(listBox1.Items.OfType<ProductListBoxItem>()
+LightPOS/Forms/Products/ModifyCategoryForm.cs:22:            _categories = DataManager.GetCategories().Select(c => c.Name);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:25:                _categories = DataManager.GetCategories().Select(c => c.Name);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:68:                    DataManager.AddCategory(_toEdit);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:69:                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.EditCategory, oldName);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:85:                    DataManager.AddCategory(finalCategory);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:86:                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.CreateCategory, textBox1.Text);
+LightPOS/Forms/Products/ModifyProductForm.cs:36:            var existingProducts = DataManager.GetProducts().Select(p => p.Barcode);
+LightPOS/Forms/Products/ModifyProductForm.cs:45:                existingProducts = DataManager.GetProducts().Select(p => p.Barcode);
+LightPOS/Forms/Products/ModifyProductForm.cs:47:            modernButton2.Click += (s, e) => { existingProducts = DataManager.GetProducts().Select(p => p.Barcode); };
+LightPOS/Forms/Products/ModifyProductForm.cs:80:            comboBox2.Items.AddRange(DataManager.GetCategories().ToArray<object>());
+LightPOS/Forms/Products/ModifyProductForm.cs:111:                    DataManager.AddProduct(_toEdit);
+LightPOS/Forms/Products/ModifyProductForm.cs:112:                    DataManager.LogAction(CurrentUser, UserAction.Action.EditProduct, oldName);
+LightPOS/Forms/Products/ModifyProductForm.cs:129:                    DataManager.AddProduct(product);
+LightPOS/Forms/Products/ModifyProductForm.cs:130:                    DataManager.LogAction(CurrentUser, UserAction.Action.CreateProduct, textBox1.Text);
+LightPOS/Forms/Users/ModifyUserForm.cs:43:                                    DataManager.RemoveUser(BaseUser.UserId);
+LightPOS/Forms/Users/ModifyUserForm.cs:162:                        DataManager.AddUser(user);
+LightPOS/Forms/Users/SelectUserForm.cs:90:                users = DataManager.GetUsers();
+LightPOS/Forms/Users/SelectUserForm.cs:110:            numberOfUsers = DataManager.GetNumberOfUsers();
+LightPOS/Forms/Users/SelectUserForm.cs:121:            if (DataManager.GetNumberOfUsers() < 1)
+LightPOS/Forms/Users/UserLoginForm.cs:71:                _users = DataManager.GetUsers();
+LightPOS/Forms/Users/UserLoginForm.cs:114:                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.Login, ""));
+LightPOS/Forms/Users/UserLoginForm.cs:120:                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.LogOut, ""));
+LightPOS/Forms/Users/UserLoginForm.cs:146:            numberOfUsers = DataManager.GetNumberOfUsers();
+LightPOS/Forms/Users/UserLoginForm.cs:152:            if (DataManager.GetNumberOfUsers() < 1) this.InvokeIfRequired(Close);
+
+# the same in all files of the UI project (LightPOS)
+# occurrences: 32
+LightPOS/Forms/POS/CurrencyPickerForm.cs:52:                TotalPrice = DataManager.CalculateTotal(Products)
+LightPOS/Forms/POS/CurrencyPickerForm.cs:57:            DataManager.AddSale(DataManager.CreateSale(GlobalStorage.DefaultCustomer, GlobalStorage.CurrentUser, state.PaidPrice, Products.ToArray()));
+LightPOS/Forms/POS/PointOfSaleForm.cs:74:                    DataManager.CalculateTotal(listBox1.Items.OfType<ProductListBoxItem>()
+LightPOS/Forms/Products/ModifyCategoryForm.cs:22:            _categories = DataManager.GetCategories().Select(c => c.Name);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:25:                _categories = DataManager.GetCategories().Select(c => c.Name);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:68:                    DataManager.AddCategory(_toEdit);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:69:                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.EditCategory, oldName);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:85:                    DataManager.AddCategory(finalCategory);
+LightPOS/Forms/Products/ModifyCategoryForm.cs:86:                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.CreateCategory, textBox1.Text);
+LightPOS/Forms/Products/ModifyProductForm.cs:36:            var existingProducts = DataManager.GetProducts().Select(p => p.Barcode);
+LightPOS/Forms/Products/ModifyProductForm.cs:45:                existingProducts = DataManager.GetProducts().Select(p => p.Barcode);
+LightPOS/Forms/Products/ModifyProductForm.cs:47:            modernButton2.Click += (s, e) => { existingProducts = DataManager.GetProducts().Select(p => p.Barcode); };
+LightPOS/Forms/Products/ModifyProductForm.cs:80:            comboBox2.Items.AddRange(DataManager.GetCategories().ToArray<object>());
+LightPOS/Forms/Products/ModifyProductForm.cs:111:                    DataManager.AddProduct(_toEdit);
+LightPOS/Forms/Products/ModifyProductForm.cs:112:                    DataManager.LogAction(CurrentUser, UserAction.Action.EditProduct, oldName);
+LightPOS/Forms/Products/ModifyProductForm.cs:129:                    DataManager.AddProduct(product);
+LightPOS/Forms/Products/ModifyProductForm.cs:130:                    DataManager.LogAction(CurrentUser, UserAction.Action.CreateProduct, textBox1.Text);
+LightPOS/Forms/Users/ModifyUserForm.cs:43:                                    DataManager.RemoveUser(BaseUser.UserId);
+LightPOS/Forms/Users/ModifyUserForm.cs:162:                        DataManager.AddUser(user);
+LightPOS/Forms/Users/SelectUserForm.cs:90:                users = DataManager.GetUsers();
+LightPOS/Forms/Users/SelectUserForm.cs:110:            numberOfUsers = DataManager.GetNumberOfUsers();
+LightPOS/Forms/Users/SelectUserForm.cs:121:            if (DataManager.GetNumberOfUsers() < 1)
+LightPOS/Forms/Users/UserLoginForm.cs:71:                _users = DataManager.GetUsers();
+LightPOS/Forms/Users/UserLoginForm.cs:114:                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.Login, ""));
+LightPOS/Forms/Users/UserLoginForm.cs:120:                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.LogOut, ""));
+LightPOS/Forms/Users/UserLoginForm.cs:146:            numberOfUsers = DataManager.GetNumberOfUsers();
+LightPOS/Forms/Users/UserLoginForm.cs:152:            if (DataManager.GetNumberOfUsers() < 1) this.InvokeIfRequired(Close);
+LightPOS/Program.cs:51:                DataManager.AddCategory(cat);
+LightPOS/Program.cs:56:                    DataManager.AddProduct(new Product
+LightPOS/Program.cs:74:            DataManager.Initialize(new FileInfo("POS.db"));
+LightPOS/Utils/FrontendExtensions.cs:32:                var allProds = DataManager.GetProducts();

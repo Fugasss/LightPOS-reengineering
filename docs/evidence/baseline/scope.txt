@@ -1,0 +1,6 @@
+application:
+  Backend
+  LightBankBackend
+  LightPOS
+vendored library:
+  external\ModernUIDoneRight

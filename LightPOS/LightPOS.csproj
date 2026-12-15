@@ -8,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>NickAc.LightPOS.Frontend</RootNamespace>
     <AssemblyName>LightPOS</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
@@ -53,10 +53,6 @@
   <ItemGroup>
     <Reference Include="JetBrains.Annotations, Version=11.1.0.0, Culture=neutral, PublicKeyToken=1010a0d8d6380325, processorArchitecture=MSIL">
       <HintPath>..\packages\JetBrains.Annotations.11.1.0\lib\net20\JetBrains.Annotations.dll</HintPath>
-    </Reference>
-    <Reference Include="ModernUIDoneRight, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\ModernUIDoneRight\ModernUIDoneRight\bin\Debug\ModernUIDoneRight.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -266,6 +262,10 @@
       <Project>{82bee664-3dbb-40a5-9d4c-c6db457428df}</Project>
       <Name>Backend</Name>
     </ProjectReference>
+    <ProjectReference Include="..\external\ModernUIDoneRight\ModernUIDoneRight.csproj">
+      <Project>{2b12bd1b-9601-4b60-9515-f9a756d10753}</Project>
+      <Name>ModernUIDoneRight</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
@@ -293,14 +293,13 @@
   </ItemGroup>
   <Import Project="..\SharedResources\SharedResources.projitems" Label="Shared" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- The native SQLite library is copied by this package's targets; without it the
+       application output has no SQLite.Interop.dll and cannot open its database. -->
+  <Import Project="..\packages\System.Data.SQLite.Core.1.0.108.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\packages\System.Data.SQLite.Core.1.0.108.0\build\net45\System.Data.SQLite.Core.targets')" />
   <PropertyGroup>
     <PostBuildEvent>IF "$(ConfigurationName)" EQU "Debug" goto :eof
 IF "$(ConfigurationName)" EQU "Debug-NoDB" del POS.db
 IF "$(ConfigurationName)" EQU "Debug-NoDB" del nh.config
-IF "$(ConfigurationName)" EQU "Debug-NoDB" goto :eof
-
-del dependencies.libz
-libz add -l dependencies.libz --move --safe-load -i *.dll
-libz instrument -a $(TargetFileName) --libz-file dependencies.libz</PostBuildEvent>
+IF "$(ConfigurationName)" EQU "Debug-NoDB" goto :eof</PostBuildEvent>
   </PropertyGroup>
 </Project>
