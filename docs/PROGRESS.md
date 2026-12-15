@@ -44,13 +44,24 @@ Notes:
 - Step 5, revised (2026-12-16): the owner decided to make `docs/` public after all, so that the evidence, findings and report are in the repository. `CLAUDE.md` stays local. `README.md` and `CHANGELOG.md` keep their role. The plan's rule "update `PROGRESS.md` in the same commit" applies again.
 - Step 4: the hook also rejected the first draft of its own commit message, because the body quoted the forbidden strings verbatim.
 
-## Phase 1: Safety net
+## Phase 1: Safety net (branch `phase/01-safety-net`)
 
-- [ ] 1. CI workflow on `windows-latest`
-- [ ] 2. Legacy backend test project and characterisation tests
-- [ ] 3. Tests documenting F2, F4, D2, D4, A3
-- [ ] 4. UI findings reproduced, `docs/FINDINGS.md`
-- [ ] Acceptance: every finding confirmed or rejected with evidence
+- [x] 1. CI workflow on `windows-latest`
+- [x] 2. Legacy backend test project and characterisation tests
+- [x] 3. Tests documenting F2, F4, D2, D4, A3
+- [x] 4. UI findings reproduced, `docs/FINDINGS.md`
+- [x] Acceptance: every finding confirmed or rejected with evidence
+
+Notes:
+
+- Step 2 (2026-12-16): `tests/LightPOS.Legacy.Tests` (net48, xunit.v3 4.0.4 on Microsoft.Testing.Platform). 35 tests pass (`docs/evidence/phase1/characterisation-tests.txt`): login, permissions, prices, products, categories, audit. Deviation: the project is not in `LightPOS.sln`, because Visual Studio 2022 MSBuild 17.14 cannot load the .NET 10 SDK ("requires at least version 18.0.0 of MSBuild"). It is built and run with `dotnet test`. `global.json` (planned for phase 2) was added now, because `dotnet test` on .NET 10 needs it to select Microsoft.Testing.Platform. The F4 test (`Legacy_ProductWithoutCategory_CostsOne`) is in this step's price tests.
+- Step 3 (2026-12-16): 12 more tests, 47 in total, all pass. Two hypotheses of the plan were wrong in detail and the tests document what really happens:
+  - D3: the quantity sold is not stored on the product; it is not stored at all (`Products.Quantity` stays 0, `Sales` has no quantity).
+  - D4: deleting a user with sales fails with `FOREIGN KEY constraint failed` and changes nothing; only a user without sales is deleted, together with their audit records.
+  - Also covered: F9 (sale after login fails on the lazy `Sales` collection), D1 (no date column), D2 (selling a product again moves it to the new sale), A3 (commit on failure, shared session factory closed and still used).
+
+- Step 4 (2026-12-16): `docs/FINDINGS.md` lists F1 to F12, D1 to D4, S1 to S7 and A1 to A7. 54 tests pass. The UI findings are reproduced by calling the form code from the tests on an STA thread (F1, F3, F5, F6, F7), against `LightPOS.exe` as built by the legacy MSBuild step. Not executed: F11 and the background-thread part of F8, because the exception ends the process and would end the test process too; S3, S5 and S6 are confirmed by code searches (`docs/evidence/phase1/code-searches.txt`). No finding was rejected; D3 and D4 are "changed".
+- Acceptance (2026-12-16): every finding of section 3 has a status and evidence.
 
 ## Phase 2: Platform and library upgrade
 

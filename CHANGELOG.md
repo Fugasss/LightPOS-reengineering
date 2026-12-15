@@ -16,7 +16,7 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   `git config core.hooksPath .githooks`.
 - `.claude/settings.json`: switches off commit and pull request attribution
   for Claude Code, which is used as a development assistant in this project.
-- `README.md`: a section about the re-engineering, above the original text.
+- `README.md`: a description of the re-engineering, its key changes and the build command.
 - This changelog.
 - `docs/REENGINEERING_PLAN.md`: the phases of the re-engineering and their acceptance checks.
 - `docs/PROGRESS.md`: the checklist of all phases and steps, with notes on deviations.
@@ -35,6 +35,15 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `scripts/metrics.ps1`: measures lines, complexity, duplication, build warnings, vulnerable
   packages, InspectCode inspections, `DataManager` calls from the UI and churn, with pinned
   tools; the baseline is in `docs/evidence/baseline/`.
+- `.github/workflows/ci.yml`: builds the solution on `windows-latest` for every push and pull
+  request; actions are pinned to commit SHAs.
+- `tests/LightPOS.Legacy.Tests`: characterisation tests of the legacy backend (login, permissions,
+  prices, catalogue, audit, sales, user removal and the session wrapper). Each test uses its own
+  database in a temporary folder.
+- `global.json`: pins the .NET SDK and selects Microsoft.Testing.Platform for `dotnet test`.
+- `docs/FINDINGS.md`: every finding with its status, evidence, planned fix and test.
+- Form and security characterisation tests: cash payment, price with a comma, the delete-user
+  menu item, audit names, control disposal, `nh.config` and payment plug-in loading.
 
 ### Changed
 
@@ -55,3 +64,5 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 ### Removed
 
 - The LibZ post-build step, which needed a separately downloaded tool and failed without it.
+- The text of the original 2018 README: it described a build process that no longer applies.
+  It remains available at the tag `v0-legacy-baseline`.

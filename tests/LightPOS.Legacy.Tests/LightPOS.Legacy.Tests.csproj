@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Characterisation tests of the legacy backend. They document the behaviour of the code as it
+    is, including its defects, so that later phases can change it on purpose. Removed together
+    with the legacy backend in phase 4.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The legacy packages have known advisories; they are upgraded in phase 2 and must not
+         stop the characterisation tests from building in the meantime. -->
+    <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <RootNamespace>LightPOS.Legacy.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <!-- Same version as the legacy backend; brings the native SQLite library into the output. -->
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.108" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Backend\Backend.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The legacy backend uses packages.config; its assemblies are referenced from the restored packages folder. -->
+    <Reference Include="NHibernate">
+      <HintPath>..\..\packages\NHibernate.4.1.1.4000\lib\net40\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Iesi.Collections">
+      <HintPath>..\..\packages\Iesi.Collections.4.0.2\lib\net40\Iesi.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The forms are tested against the application as built by the legacy MSBuild step (see the
+         README), so that the tests exercise the same binary the user starts. -->
+    <Reference Include="LightPOS">
+      <HintPath>..\..\LightPOS\bin\$(Configuration)\LightPOS.exe</HintPath>
+    </Reference>
+    <Reference Include="ModernUIDoneRight">
+      <HintPath>..\..\LightPOS\bin\$(Configuration)\ModernUIDoneRight.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
