@@ -25,8 +25,18 @@ jobs:
       - name: Restore
         run: dotnet restore LightPOS.sln --locked-mode
 
+      - name: Format
+        run: dotnet format LightPOS.sln --verify-no-changes --no-restore
+
       - name: Build
         run: dotnet build LightPOS.sln -c Release --no-restore
+
+      - name: Vulnerable packages
+        shell: pwsh
+        run: |
+          $out = dotnet list LightPOS.sln package --vulnerable --include-transitive 2>&1
+          $out
+          if ($LASTEXITCODE -ne 0 -or ($out -match 'has the following vulnerable packages')) { exit 1 }
 
       - name: Test
         run: dotnet test --solution LightPOS.sln -c Release --no-build
