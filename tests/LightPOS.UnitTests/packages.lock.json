@@ -131,6 +131,12 @@
       },
       "lightpos.core": {
         "type": "Project"
+      },
+      "lightpos.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "LightPOS.Core": "[1.0.0, )"
+        }
       }
     }
   }

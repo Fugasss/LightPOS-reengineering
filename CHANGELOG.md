@@ -62,6 +62,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   with the saved values (F6); a duplicate barcode is refused before anything is written (F8).
 - `SaleService` in Core: cash and card sales need the DoSale permission, receipts the PrintReceipt
   permission (S3); a declined or failed payment stores nothing; every sale is audited (S6).
+- `src/LightPOS.Infrastructure` and a generic host in `Program.Main`; objects are composed in
+  `ServiceRegistration` instead of static state.
 
 ### Changed
 

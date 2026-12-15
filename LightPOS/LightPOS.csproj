@@ -23,10 +23,13 @@
 
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Backend\Backend.csproj" />
+    <ProjectReference Include="..\src\LightPOS.Core\LightPOS.Core.csproj" />
+    <ProjectReference Include="..\src\LightPOS.Infrastructure\LightPOS.Infrastructure.csproj" />
     <ProjectReference Include="..\external\ModernUIDoneRight\ModernUIDoneRight.csproj" />
   </ItemGroup>
 

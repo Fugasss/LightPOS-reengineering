@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\LightPOS.Core\LightPOS.Core.csproj" />
+    <ProjectReference Include="..\..\src\LightPOS.Infrastructure\LightPOS.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

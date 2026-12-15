@@ -19,6 +19,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LightPOS.Core", "src\LightP
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LightPOS.UnitTests", "tests\LightPOS.UnitTests\LightPOS.UnitTests.csproj", "{C4D81A93-5E6F-4B2A-9C3D-1E7F8A2B6D31}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LightPOS.Infrastructure", "src\LightPOS.Infrastructure\LightPOS.Infrastructure.csproj", "{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -62,11 +64,18 @@ Global
 		{C4D81A93-5E6F-4B2A-9C3D-1E7F8A2B6D31}.Debug-NoDB|Any CPU.Build.0 = Debug|Any CPU
 		{C4D81A93-5E6F-4B2A-9C3D-1E7F8A2B6D31}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C4D81A93-5E6F-4B2A-9C3D-1E7F8A2B6D31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}.Debug-NoDB|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}.Debug-NoDB|Any CPU.Build.0 = Debug|Any CPU
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{5A6B7C8D-1E2F-4A3B-9C4D-6E7F8091A2B3} = {3E1F6A20-8B2C-4D71-9A3E-5C4B2D1F0A11}
 		{7B2E4C10-2A5D-4F3B-8E61-0D9C3A7B5E21} = {3E1F6A20-8B2C-4D71-9A3E-5C4B2D1F0A11}
 		{C4D81A93-5E6F-4B2A-9C3D-1E7F8A2B6D31} = {9A1C2E33-7B4D-4F5A-8C2E-3D6B1A0F4C21}
 		{6D3B5E2A-1C44-4E0B-9C6E-5A7F2B1D8E10} = {9A1C2E33-7B4D-4F5A-8C2E-3D6B1A0F4C21}

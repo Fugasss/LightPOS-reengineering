@@ -103,8 +103,8 @@ Notes:
 - [x] 3. `Sale`, `SaleLine`, `Cart`, `Payment` (D1 to D3)
 - [x] 4. Application services with permissions and audit (S3, S6)
 - [x] 5. Interfaces for repositories, unit of work, clock, current user, hasher, payments, receipts
-- [ ] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
-- [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts
+- [x] 6. Generic host and DI in `Program.cs`, adapters for the existing forms
+- [ ] Acceptance: `Core` builds and tests pass on Linux, the application starts (checked by the `test-linux` CI job of this branch)
 
 Notes:
 
@@ -116,6 +116,7 @@ Notes:
 - Step 4, split in three commits (2026-12-16). Part 1: `Authorizer` (re-reads the signed-in user on every call), `AuditWriter`, `AuthenticationService` (same error for unknown user and wrong password, failed attempts audited, rehash of old hashes), `UserService` (create, update, deactivate; first administrator only on first run; last active administrator protected; no self-deactivation; every change audited, S6). `User` became immutable so that a failed save leaves nothing behind. 114 unit tests pass.
   Part 2: `CatalogService` (products and categories; each change checks its permission and is audited with the saved values, F6; duplicate barcode refused before writing, F8; a category in use cannot be removed). 135 unit tests pass.
   Part 3: `SaleService` (cash and card; DoSale and PrintReceipt checked, S3; a declined or failed payment stores nothing and never touches the cart; every sale audited, S6). 144 unit tests pass. The card path is a first version; phase 5 adds timeouts and status queries.
+- Step 6 (2026-12-16): `Program.Main` builds a generic host; `ServiceRegistration.AddLightPos` is the composition root. Registered: `SystemClock` (new project `LightPOS.Infrastructure`), `LegacyCurrentUser` (an `ICurrentUser` adapter over `GlobalStorage.CurrentUser`, so presenters and legacy forms see the same user) and the payment methods; the legacy forms take the `CurrencyManager` from the container. Not registered yet: the Core services, because their repositories come with EF Core in phase 4; the container validates on build, so registering them now would fail. Tests: composition resolves with `ValidateOnBuild`, the adapter keeps both sides in step, Infrastructure has no UI reference. 205 tests pass (145 unit, 60 legacy); the start check passes.
 
 ## Phase 4: Data layer and migration
 
