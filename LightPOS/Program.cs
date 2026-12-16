@@ -1,8 +1,8 @@
-﻿//
-// Copyright (c) NickAc. All rights reserved.
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
-//
-
+﻿//
+// Copyright (c) NickAc. All rights reserved.
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+//
+
 using System;
 using System.Drawing;
 using System.IO;
@@ -23,7 +23,7 @@ namespace NickAc.LightPOS.Frontend
         ///     The main entry point for the application.
         /// </summary>
         [STAThread]
-        private static void Main()
+        private static void Main(string[] args)
         {
             // Keep the layout of .NET Framework 4.8, which the forms were designed for: no DPI
             // awareness (the application had no manifest) and Microsoft Sans Serif 8.25 as the
@@ -34,7 +34,14 @@ namespace NickAc.LightPOS.Frontend
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            var builder = Host.CreateApplicationBuilder();
+            // Settings come from appsettings.json next to the executable, then
+            // environment variables such as Payments__Terminal, then the command line, for example
+            // "LightPOS.exe --Payments:Terminal=http" to use the terminal of docker-compose.yml.
+            var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
+            {
+                Args = args,
+                ContentRootPath = AppContext.BaseDirectory,
+            });
             var databasePath = DatabaseLocation.Resolve(
                 builder.Configuration[DatabaseLocation.ConfigurationKey],
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));

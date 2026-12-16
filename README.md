@@ -38,6 +38,30 @@ dotnet test --solution LightPOS.sln -c Release --no-build
 
 Start `LightPOS\bin\Release\net10.0-windows\LightPOS.exe`. It keeps its data in `%LOCALAPPDATA%\LightPOS\LightPOS.db` (`Database__Path` overrides it). On the first start it asks for an administrator account.
 
+### Card payments through the terminal container
+
+By default card payments use a MOCK terminal inside the application. To use the MOCK terminal of
+`docker-compose.yml` instead:
+
+```powershell
+docker compose up --build -d
+LightPOS\bin\Release\net10.0-windows\LightPOS.exe --Payments:Terminal=http
+```
+
+The same settings can be given as environment variables (`Payments__Terminal=http`) or in an
+`appsettings.json` next to the executable. `Payments:BaseAddress` changes the address, which is
+`http://127.0.0.1:8080/` by default.
+
+### Containers
+
+```sh
+docker compose up --build -d                            # the MOCK payment terminal on 127.0.0.1:8080
+docker compose --profile test run --build --rm tests    # unit and integration tests against it; reports in artifacts/
+docker compose down -v
+```
+
+The desktop application is a WinForms program and does not run in a container.
+
 To bring over the data of the legacy application, close it and run
 `lightpos-migrate import --legacy C:\path\to\POS.db` (in `src\LightPOS.Migrator\bin\Release\net10.0\`); see `docs/rollback.md`.
 
