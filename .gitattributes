@@ -67,3 +67,8 @@
 
 # SQLite databases are binary
 *.db binary
+
+###############################################################################
+# Shell scripts run inside Linux containers and need LF line endings everywhere.
+###############################################################################
+*.sh text eol=lf

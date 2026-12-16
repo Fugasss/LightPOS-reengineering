@@ -1,0 +1,43 @@
+# Phase 8 acceptance on a clean clone of phase/08-containers at 1ead27b, 2026-12-16T08:27:59Z
+# Docker 29.1.2, Docker Compose version v2.40.3-desktop.1
+
+$ docker compose up --build -d
+ lightpos/payment-mock:local  Built
+ Network lightpos_default  Creating
+ Network lightpos_default  Created
+ Container lightpos-payment-mock-1  Creating
+ Container lightpos-payment-mock-1  Created
+ Container lightpos-payment-mock-1  Starting
+ Container lightpos-payment-mock-1  Started
+exit code: 0
+$ docker compose ps
+lightpos-payment-mock-1 Up 12 seconds (healthy) 127.0.0.1:8080->8080/tcp
+
+$ docker compose --profile test run --build --rm tests
+/src/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll (net10.0|x64) passed (1s 260ms)
+Test run summary: Passed!
+  total: 262
+  failed: 0
+  succeeded: 262
+  skipped: 0
+/src/tests/LightPOS.IntegrationTests/bin/Release/net10.0/LightPOS.IntegrationTests.dll (net10.0|x64) passed (3s 321ms)
+Test run summary: Passed!
+  total: 51
+  failed: 0
+  succeeded: 51
+  skipped: 0
+exit code: 0
+$ ls artifacts
+LightPOS.IntegrationTests.junit.xml
+LightPOS.IntegrationTests.trx
+LightPOS.UnitTests.junit.xml
+LightPOS.UnitTests.trx
+
+$ docker compose down -v
+ Container lightpos-payment-mock-1  Stopping
+ Container lightpos-payment-mock-1  Stopped
+ Container lightpos-payment-mock-1  Removing
+ Container lightpos-payment-mock-1  Removed
+ Network lightpos_default  Removing
+ Network lightpos_default  Removed
+exit code: 0

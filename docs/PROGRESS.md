@@ -208,12 +208,19 @@ Notes:
 
 ## Phase 8: Containers
 
-- [ ] 1. `Dockerfile` for `LightPOS.PaymentMock`
-- [ ] 2. Test target in the `Dockerfile`
-- [ ] 3. `docker-compose.yml`
-- [ ] 4. Setting to use the container from the desktop application
-- [ ] 5. `.dockerignore` and CI job
-- [ ] Acceptance: the three compose commands work on a clean clone
+- [x] 1. `Dockerfile` for `LightPOS.PaymentMock`
+- [x] 2. Test target in the `Dockerfile`
+- [x] 3. `docker-compose.yml`
+- [x] 4. Setting to use the container from the desktop application
+- [x] 5. `.dockerignore` and CI job
+- [x] Acceptance: the three compose commands work on a clean clone
+
+Notes:
+
+- Steps 1 to 3 (2026-12-16): one multi-stage `Dockerfile`. The base images are pinned by version and digest: SDK 10.0.301 (as `global.json`) and the ASP.NET 10.0.9 chiseled runtime, which has no shell and runs as the non-root user `app`. Restore uses only project and lock files, with `--locked-mode`. The chiseled image has no curl, so the health check runs the mock itself with the argument `healthcheck`, which asks `/health` and returns 0 or 1. The `tests` target builds the unit and integration tests and writes TRX and JUnit reports to `/artifacts`. `docker-compose.yml` publishes `payment-mock` on `127.0.0.1:8080` only, with a read-only root file system, no capabilities and `no-new-privileges`; `tests` is in the profile `test`, waits for the mock to be healthy and mounts `./artifacts`. With `LIGHTPOS_PAYMENT_MOCK_URL` set, the payment tests talk to the container instead of an in-process mock; stopping the container makes exactly those tests fail (`docs/evidence/phase8/tests-without-the-container.txt`).
+- Step 4 (2026-12-16): the setting `Payments:Terminal` (`simulated` or `http`) and `Payments:BaseAddress` (default `http://127.0.0.1:8080/`, the compose port) exist since phase 6. The desktop host now also reads the command line and `appsettings.json` next to the executable instead of the working directory, so `LightPOS.exe --Payments:Terminal=http` is enough. Checked by starting the application with `--Database:Path=<temp>\LightPOS.db`: the database appeared there and the login window opened.
+- Step 5 (2026-12-16): `.dockerignore` keeps the build context to the sources the images need (no `bin`, `obj`, `.git`, docs, WinForms projects or database files). The CI job `containers` runs the three acceptance commands on `ubuntu-latest`, prints the terminal's log and keeps the test reports as an artifact. Dependabot also watches the base images.
+- Acceptance (2026-12-16): the three commands on a fresh clone of the pushed branch: the terminal became healthy on `127.0.0.1:8080`, 262 unit and 51 integration tests passed in the container against it, and `down -v` removed everything (`docs/evidence/phase8/compose-acceptance.txt`). Docker's build cache on this computer was warm; the CI job builds on a fresh runner.
 
 ## Phase 9: CI and releases
 

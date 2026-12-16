@@ -11,6 +11,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Added
 
+- `Dockerfile`, `docker-compose.yml` and `.dockerignore`: the MOCK payment terminal as a
+  non-root, health-checked container on `127.0.0.1:8080`, and the platform-neutral tests as a
+  container that runs against it and writes TRX and JUnit reports to `artifacts/`.
 - `docs/threat-model.md`: what is protected, from whom, and where the protection ends.
 - A test that no part of the application uses MEF plug-in loading or `BinaryFormatter` (S1, S2).
 - `.github/dependabot.yml` (weekly NuGet and GitHub Actions updates) and
@@ -95,6 +98,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- The desktop application reads its settings also from the command line and from an
+  `appsettings.json` next to the executable, for example `--Payments:Terminal=http` to use the
+  terminal container.
 - New and changed passwords need 15 to 128 characters, checked in `UserService`, so the first-run
   window, the user editor and any other caller get the same rule.
 - After three failed sign-ins for a user name, every further attempt waits, doubling from 5 s up

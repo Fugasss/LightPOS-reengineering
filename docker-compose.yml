@@ -1,0 +1,42 @@
+# The MOCK payment terminal for the desktop application, and the platform-neutral tests.
+#
+#   docker compose up --build -d                              start the terminal
+#   docker compose --profile test run --build --rm tests      run the tests against it
+#   docker compose down -v                                    stop and remove everything
+#
+# The desktop application uses this terminal with Payments__Terminal=http (see README.md).
+name: lightpos
+
+services:
+  payment-mock:
+    build:
+      context: .
+      target: payment-mock
+    image: lightpos/payment-mock:local
+    # Only this computer can reach the terminal: it has no authentication and no TLS.
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      Mock__TimeoutDelaySeconds: "30"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: tests
+    image: lightpos/tests:local
+    depends_on:
+      payment-mock:
+        condition: service_healthy
+    environment:
+      LIGHTPOS_PAYMENT_MOCK_URL: http://payment-mock:8080/
+    volumes:
+      - ./artifacts:/artifacts

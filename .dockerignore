@@ -1,0 +1,21 @@
+# Only what the images need goes into the build context; the Dockerfile copies paths explicitly.
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/*.user
+**/*.DotSettings
+**/*.DotSettings.user
+.git/
+.github/
+.claude/
+artifacts/
+docs/
+external/
+LightPOS/
+Backend/
+tests/LightPOS.WinForms.Tests/
+tests/LightPOS.Legacy.Tests/
+tests/fixtures/legacy/*.log
+**/*.db-shm
+**/*.db-wal
