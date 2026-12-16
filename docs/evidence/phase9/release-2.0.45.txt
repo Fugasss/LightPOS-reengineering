@@ -1,0 +1,30 @@
+# Release v2.0.45, downloaded and started by the assistant on the development computer (Windows 11 Pro), 2026-12-16T09:04:42Z. The owner's own start is listed separately in docs/PROGRESS.md.
+# Created by CI run 49758965474 (push of the phase 9 merge to master); all five jobs succeeded.
+
+$ gh release download v2.0.45
+LICENSE  1084 bytes
+LightPOS-2.0.45-win-x64.exe  126672983 bytes
+LightPOS-2.0.45-win-x64.zip  55965208 bytes
+SHA256SUMS.txt  190 bytes
+THIRD-PARTY-NOTICES.txt  3915 bytes
+
+$ Get-Content SHA256SUMS.txt
+dcad3b44d4c60ceb549debb4ed5868951eeb33cbd2afe52b0c01f46fbee34e55  LightPOS-2.0.45-win-x64.exe
+90c959d0f05f3daefef4063bcb2d226bb5f0e8e404eef44346de232087ad6c84  LightPOS-2.0.45-win-x64.zip
+$ Get-FileHash (local)
+dcad3b44d4c60ceb549debb4ed5868951eeb33cbd2afe52b0c01f46fbee34e55  LightPOS-2.0.45-win-x64.exe
+90c959d0f05f3daefef4063bcb2d226bb5f0e8e404eef44346de232087ad6c84  LightPOS-2.0.45-win-x64.zip
+
+$ LightPOS-2.0.45-win-x64.exe --self-test   (the .exe alone in an empty folder)
+LightPOS 2.0.45 self-test passed: sale 1, total 3.00, receipt written.
+exit code: 0
+$ LightPOS.exe --self-test   (the unpacked ZIP)
+LightPOS 2.0.45 self-test passed: sale 1, total 3.00, receipt written.
+exit code: 0
+
+$ scripts/smoke-start.ps1 -Executable LightPOS-2.0.45-win-x64.exe   (temporary database)
+OK: window 'LightPOS - User Login (2.0.45)' after 1 s.
+exit code: 0
+$ scripts/smoke-start.ps1 -Executable LightPOS.exe   (temporary database)
+OK: window 'LightPOS - User Login (2.0.45)' after 1 s.
+exit code: 0
