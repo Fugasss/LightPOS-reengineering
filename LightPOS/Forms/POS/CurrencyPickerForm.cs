@@ -11,7 +11,7 @@ namespace NickAc.LightPOS.Frontend.Forms.POS
     public partial class CurrencyPickerForm : TemplateForm, IPaymentPickerView
     {
         private readonly Size _buttonSize = new Size(130, 130);
-        private readonly Label _notice = new Label { AutoSize = true, ForeColor = Color.Firebrick, Margin = new Padding(16) };
+        private readonly Label _notice = new Label { AutoSize = false, ForeColor = Color.Firebrick, TextAlign = ContentAlignment.MiddleCenter };
 
         public CurrencyPickerForm()
         {
@@ -19,7 +19,10 @@ namespace NickAc.LightPOS.Frontend.Forms.POS
             translationHelper1.Translate(this);
             AddMethod(PaymentChoice.Cash, translationHelper1.GetTranslation("curr_money") ?? "Cash", CurrencyResources.cash_usd);
             AddMethod(PaymentChoice.Card, "Card", CurrencyResources.credit_card);
-            flowLayoutPanel1.Controls.Add(_notice);
+            // Below the buttons, across the whole width, so that the notice is read with both methods.
+            _notice.SetBounds(tableLayoutPanel1.Left, tableLayoutPanel1.Bottom + 8, tableLayoutPanel1.Width, 24);
+            _notice.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            Controls.Add(_notice);
         }
 
         public event EventHandler<PaymentChoice>? MethodChosen;

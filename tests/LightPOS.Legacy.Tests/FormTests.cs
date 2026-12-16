@@ -50,6 +50,21 @@ namespace LightPOS.Legacy.Tests
         }
 
         [Fact]
+        public void PaymentButton_AwayFromTheLeftEdge_StaysInsideItself()
+        {
+            System.Drawing.Rectangle bounds = default, button = default;
+            Sta.Run(() =>
+            {
+                using var control = new NickAc.LightPOS.Frontend.Controls.CurrencyButton { Size = new System.Drawing.Size(130, 130), Location = new System.Drawing.Point(139, 3) };
+                bounds = control.ClientRectangle;
+                button = control.ButtonRectangle;
+            });
+
+            // The second payment button was cut off: its rectangle was built from its position in the panel.
+            Assert.True(bounds.Contains(button), $"{button} is not inside {bounds}");
+        }
+
+        [Fact]
         public void CashWindow_HasAnInputAndAConfirmButton()
         {
             var inputs = -1;

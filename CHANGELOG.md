@@ -139,6 +139,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Fixed
 
+- The second payment button was cut off and only partly clickable: `CurrencyButton` built its
+  rectangle from its position in the panel instead of its own size. It never showed in the legacy
+  application, which had only one payment method.
 - No sale could be completed: the cash payment always cancelled (F1). Prices typed with a comma
   were stored a hundred times too high (F3). The delete-user item never appeared (F5). The audit
   log stored empty product names (F6). Duplicate barcodes failed on a background thread (F8). A

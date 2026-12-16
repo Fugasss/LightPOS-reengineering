@@ -51,7 +51,7 @@ namespace NickAc.LightPOS.Frontend.Controls
         public int BorderPadding { get; set; } = 16;
 
         public Rectangle ButtonRectangle =>
-            Rectangle.FromLTRB(BorderPadding, BorderPadding, Right - BorderPadding, Bottom - BorderPadding);
+            Rectangle.FromLTRB(BorderPadding, BorderPadding, Width - BorderPadding, Height - BorderPadding);
 
         public Rectangle ImageRectangle =>
             Rectangle.FromLTRB(ButtonRectangle.Left, ButtonRectangle.Top + BorderPadding, ButtonRectangle.Right,
