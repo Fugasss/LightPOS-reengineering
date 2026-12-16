@@ -35,6 +35,37 @@ internal sealed class UserRepository(LightPosDbContext db, EfUnitOfWork unitOfWo
     }
 }
 
+internal sealed class SignInAttemptRepository(LightPosDbContext db) : ISignInAttemptRepository
+{
+    public async Task<SignInAttempts?> FindAsync(string userNameKey, CancellationToken cancellationToken = default)
+    {
+        var entity = await db.SignInAttempts.FindAsync([userNameKey], cancellationToken).ConfigureAwait(false);
+        return entity is null
+            ? null
+            : new SignInAttempts(entity.UserNameKey, entity.Failures, entity.BlockedUntilUtcMs is long ms ? Units.FromUnixMs(ms) : null);
+    }
+
+    public async Task SaveAsync(SignInAttempts attempts, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(attempts);
+        var entity = await db.SignInAttempts.FindAsync([attempts.UserNameKey], cancellationToken).ConfigureAwait(false);
+        if (entity is null)
+        {
+            entity = new SignInAttemptEntity { UserNameKey = attempts.UserNameKey };
+            db.SignInAttempts.Add(entity);
+        }
+
+        entity.Failures = attempts.Failures;
+        entity.BlockedUntilUtcMs = attempts.BlockedUntilUtc is { } until ? Units.ToUnixMs(until) : null;
+    }
+
+    public async Task RemoveAsync(string userNameKey, CancellationToken cancellationToken = default)
+    {
+        var entity = await db.SignInAttempts.FindAsync([userNameKey], cancellationToken).ConfigureAwait(false);
+        if (entity is not null) db.SignInAttempts.Remove(entity);
+    }
+}
+
 internal sealed class CategoryRepository(LightPosDbContext db, EfUnitOfWork unitOfWork) : ICategoryRepository
 {
     public async Task<IReadOnlyList<Category>> ListAsync(CancellationToken cancellationToken = default) =>

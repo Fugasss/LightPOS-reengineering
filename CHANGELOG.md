@@ -11,6 +11,10 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Added
 
+- `docs/threat-model.md`: what is protected, from whom, and where the protection ends.
+- A test that no part of the application uses MEF plug-in loading or `BinaryFormatter` (S1, S2).
+- `.github/dependabot.yml` (weekly NuGet and GitHub Actions updates) and
+  `.github/workflows/codeql.yml` (CodeQL code scanning of the C# sources).
 - `.githooks/commit-msg`: rejects commit messages that contain co-author trailers,
   tool signatures or session links. Enable it once per clone with
   `git config core.hooksPath .githooks`.
@@ -85,11 +89,16 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
 - `src/LightPOS.Presentation`: presenters and view interfaces for every window (MVP, passive
   view), tested on Linux.
+- `PermissionTests`: every service operation with and without its permission, called directly.
 - Architecture tests: Presentation depends on Core only, and no window or control uses the data
   layer, EF Core, HTTP or an application service, method bodies included.
 
 ### Changed
 
+- New and changed passwords need 15 to 128 characters, checked in `UserService`, so the first-run
+  window, the user editor and any other caller get the same rule.
+- After three failed sign-ins for a user name, every further attempt waits, doubling from 5 s up
+  to 15 minutes. The count is stored in the database, so a restart does not reset it (S5).
 - The legacy backend (`Backend`, NHibernate, FluentNHibernate, `DataManager`, `GlobalStorage`) is
   removed. The translation resources and the UI helpers it held moved into the WinForms project;
   the helpers that started windows on their own threads are gone, and the panel shadow is drawn on
@@ -150,6 +159,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Fixed
 
+- A user allowed only to create or modify users could give any user, themselves included, every
+  permission (S8). Users can now grant only permissions they hold and cannot change their own.
 - The second payment button was cut off and only partly clickable: `CurrencyButton` built its
   rectangle from its position in the panel instead of its own size. It never showed in the legacy
   application, which had only one payment method.

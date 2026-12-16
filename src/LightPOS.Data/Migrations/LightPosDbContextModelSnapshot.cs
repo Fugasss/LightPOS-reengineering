@@ -270,6 +270,26 @@ namespace LightPOS.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LightPOS.Data.Entities.SignInAttemptEntity", b =>
+                {
+                    b.Property<string>("UserNameKey")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("BlockedUntilUtcMs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Failures")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("UserNameKey");
+
+                    b.ToTable("SignInAttempts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SignInAttempts_Failures", "Failures > 0");
+                        });
+                });
+
             modelBuilder.Entity("LightPOS.Data.Entities.UserEntity", b =>
                 {
                     b.Property<int>("Id")

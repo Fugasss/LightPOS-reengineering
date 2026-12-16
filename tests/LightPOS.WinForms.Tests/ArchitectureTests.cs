@@ -39,6 +39,38 @@ namespace LightPOS.WinForms.Tests
             Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations));
         }
 
+        /// <summary>
+        /// S1 and S2: the legacy application deserialised a planted <c>nh.config</c> with
+        /// <c>BinaryFormatter</c> and loaded payment plug-ins from every DLL in its folder through MEF.
+        /// Both went with the legacy backend; this keeps them from coming back.
+        /// </summary>
+        [Fact]
+        public void Application_LoadsNoPluginsAndUsesNoBinaryFormatter()
+        {
+            var assemblies = new[]
+            {
+                typeof(NickAc.LightPOS.Frontend.Forms.MainMenuForm).Assembly,
+                typeof(LightPOS.Core.Domain.Permissions).Assembly,
+                typeof(LightPOS.Data.DataServiceCollectionExtensions).Assembly,
+                typeof(LightPOS.Infrastructure.SystemClock).Assembly,
+                typeof(LightPOS.Presentation.INavigator).Assembly,
+            };
+            string[] forbiddenTypes =
+            {
+                "System.Runtime.Serialization.Formatters.Binary.BinaryFormatter",
+                "System.Runtime.Serialization.NetDataContractSerializer",
+                "System.Runtime.Serialization.Formatters.Soap.SoapFormatter",
+            };
+
+            var references = assemblies.SelectMany(a => a.GetReferencedAssemblies().Select(r => $"{a.GetName().Name} references {r.Name}"))
+                .Where(r => r.EndsWith("System.ComponentModel.Composition", StringComparison.Ordinal) || r.Contains(" references System.Composition", StringComparison.Ordinal));
+            var uses = assemblies.SelectMany(a => a.GetTypes())
+                .SelectMany(t => UsedTypes(t).Where(u => forbiddenTypes.Contains(u.FullName)).Select(u => $"{t.FullName} uses {u.FullName}"));
+
+            var violations = references.Concat(uses).Distinct().ToList();
+            Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations));
+        }
+
         [Fact]
         public void TheCheck_FindsAForbiddenCallInAMethodBody()
         {

@@ -1,0 +1,31 @@
+# dotnet test --project tests/LightPOS.UnitTests -c Release --filter-class LightPOS.UnitTests.Application.PermissionTests
+# 2026-12-16T08:04:49Z, commit f749e2a, before the fix in UserService
+Running tests from tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+failed LightPOS.UnitTests.Application.PermissionTests.CreateUser_CannotGrantPermissionsTheActorLacks (5ms)
+  from tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: PermissionDenied
+  Actual:   null
+    --- End of stack trace from previous location ---
+failed LightPOS.UnitTests.Application.PermissionTests.UpdateUser_CannotGrantPermissionsTheActorLacks (1ms)
+  from tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: PermissionDenied
+  Actual:   null
+    --- End of stack trace from previous location ---
+failed LightPOS.UnitTests.Application.PermissionTests.UpdateUser_CannotChangeTheActorsOwnPermissions (0ms)
+  from tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: PermissionDenied
+  Actual:   null
+    --- End of stack trace from previous location ---
+tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64) failed with 3 error(s) (595ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 57
+  failed: 3
+  succeeded: 54
+  skipped: 0
+  duration: 911ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

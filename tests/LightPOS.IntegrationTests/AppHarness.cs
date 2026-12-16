@@ -58,6 +58,7 @@ internal static class AppHarness
         services.AddSingleton(new SalesOptions("EUR"));
         services.AddScoped<Authorizer>();
         services.AddScoped<AuditWriter>();
+        services.AddSingleton(new SignInThrottleOptions());
         services.AddScoped<AuthenticationService>();
         services.AddScoped<UserService>();
         services.AddScoped<CatalogService>();

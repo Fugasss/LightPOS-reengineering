@@ -17,6 +17,15 @@ public sealed class UserService(
 {
     public const int MaxUserNameLength = 50;
 
+    /// <summary>
+    /// The OWASP Authentication Cheat Sheet calls passwords shorter than 15 characters weak when there
+    /// is no second factor, which this application has not (docs/evidence/phase7/owasp-password-length.txt).
+    /// </summary>
+    public const int MinPasswordLength = 15;
+
+    /// <summary>Long enough for passphrases (the same source asks for at least 64); bounds the hashing work.</summary>
+    public const int MaxPasswordLength = 128;
+
     /// <summary>The users that can sign in; needed before anyone is signed in.</summary>
     public async Task<IReadOnlyList<User>> ListActiveUsersAsync(CancellationToken cancellationToken = default) =>
         (await users.ListAsync(cancellationToken).ConfigureAwait(false)).Where(u => u.IsActive).OrderBy(u => u.UserName, StringComparer.OrdinalIgnoreCase).ToList();
@@ -51,7 +60,8 @@ public sealed class UserService(
     {
         var actor = await authorizer.RequireAsync(Permissions.CreateUser, cancellationToken).ConfigureAwait(false);
         if (!actor.IsSuccess) return Result.Failure<User>(actor.Error!);
-        var invalid = Validate(userName, password, passwordRequired: true)
+        var invalid = CheckGrant(actor.Value, Permissions.None, permissions)
+            ?? Validate(userName, password, passwordRequired: true)
             ?? await CheckNameIsFreeAsync(userName, exceptId: null, cancellationToken).ConfigureAwait(false);
         if (invalid is not null) return Result.Failure<User>(invalid);
 
@@ -68,7 +78,10 @@ public sealed class UserService(
         if (!actor.IsSuccess) return Result.Failure<User>(actor.Error!);
         var user = await users.FindByIdAsync(userId, cancellationToken).ConfigureAwait(false);
         if (user is null) return Result.Failure<User>(new ServiceError(ErrorCode.NotFound, "The user does not exist."));
-        var invalid = Validate(userName, newPassword, passwordRequired: false)
+        if (user.Id == actor.Value.Id && permissions != user.Permissions)
+            return Result.Failure<User>(new ServiceError(ErrorCode.PermissionDenied, "You cannot change your own permissions."));
+        var invalid = CheckGrant(actor.Value, user.Permissions, permissions)
+            ?? Validate(userName, newPassword, passwordRequired: false)
             ?? await CheckNameIsFreeAsync(userName, userId, cancellationToken).ConfigureAwait(false);
         if (invalid is not null) return Result.Failure<User>(invalid);
 
@@ -102,6 +115,18 @@ public sealed class UserService(
         return Result.Success();
     }
 
+    // A user may only hand out permissions they hold themselves; otherwise CreateUser or ModifyUser
+    // alone would be enough to make an accomplice, or oneself, an administrator. Permissions the
+    // target already has may stay, so that renaming a user needs no more than ModifyUser.
+    private static ServiceError? CheckGrant(User actor, Permissions current, Permissions requested)
+    {
+        var added = requested & ~current;
+        var lacking = added & ~actor.Permissions;
+        return lacking == Permissions.None
+            ? null
+            : new ServiceError(ErrorCode.PermissionDenied, $"You cannot grant permissions you do not have: {lacking}.");
+    }
+
     private static ServiceError? Validate(string userName, string? password, bool passwordRequired)
     {
         if (string.IsNullOrWhiteSpace(userName))
@@ -110,6 +135,10 @@ public sealed class UserService(
             return new ServiceError(ErrorCode.Validation, $"A user name has at most {MaxUserNameLength} characters.");
         if (passwordRequired && string.IsNullOrEmpty(password))
             return new ServiceError(ErrorCode.Validation, "Enter a password.");
+        if (!string.IsNullOrEmpty(password) && password.Length < MinPasswordLength)
+            return new ServiceError(ErrorCode.PasswordTooShort, $"A password has at least {MinPasswordLength} characters.");
+        if (!string.IsNullOrEmpty(password) && password.Length > MaxPasswordLength)
+            return new ServiceError(ErrorCode.Validation, $"A password has at most {MaxPasswordLength} characters.");
         return null;
     }
 

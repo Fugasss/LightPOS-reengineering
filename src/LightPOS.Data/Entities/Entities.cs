@@ -16,6 +16,16 @@ internal sealed class UserEntity
     public bool IsActive { get; set; }
 }
 
+/// <summary>Failed sign-ins in a row for one user name key; the row goes away after a success.</summary>
+internal sealed class SignInAttemptEntity
+{
+    public required string UserNameKey { get; set; }
+
+    public int Failures { get; set; }
+
+    public long? BlockedUntilUtcMs { get; set; }
+}
+
 internal sealed class CategoryEntity
 {
     public int Id { get; set; }

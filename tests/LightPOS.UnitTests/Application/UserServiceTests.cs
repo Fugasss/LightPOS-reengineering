@@ -16,12 +16,12 @@ public sealed class UserServiceTests
     {
         Assert.True(await _f.Users.IsFirstRunAsync(Ct));
 
-        var first = await _f.Users.CreateFirstAdministratorAsync("Admin", "pw", Ct);
-        var second = await _f.Users.CreateFirstAdministratorAsync("Other", "pw", Ct);
+        var first = await _f.Users.CreateFirstAdministratorAsync("Admin", "correct-horse-1", Ct);
+        var second = await _f.Users.CreateFirstAdministratorAsync("Other", "correct-horse-1", Ct);
 
         Assert.True(first.IsSuccess);
         Assert.Equal(Permissions.All, first.Value.Permissions);
-        Assert.Equal("hash:pw", first.Value.PasswordHash);
+        Assert.Equal("hash:correct-horse-1", first.Value.PasswordHash);
         Assert.Equal(ErrorCode.PermissionDenied, second.Error!.Code);
         Assert.Single(_f.Store.Users);
         Assert.Equal(AuditAction.CreateUser, Assert.Single(_f.Store.Audit).Action);
@@ -32,7 +32,7 @@ public sealed class UserServiceTests
     {
         var admin = _f.SignInAs(Permissions.All);
 
-        var result = await _f.Users.CreateUserAsync("Cashier", "pw", Permissions.DoSale, Ct);
+        var result = await _f.Users.CreateUserAsync("Cashier", "correct-horse-1", Permissions.DoSale, Ct);
 
         Assert.True(result.IsSuccess);
         Assert.Contains(_f.Store.Users, u => u.UserName == "Cashier" && u.Permissions == Permissions.DoSale);
@@ -46,7 +46,7 @@ public sealed class UserServiceTests
     {
         _f.SignInAs(Permissions.All & ~Permissions.CreateUser);
 
-        var result = await _f.Users.CreateUserAsync("Cashier", "pw", Permissions.DoSale, Ct);
+        var result = await _f.Users.CreateUserAsync("Cashier", "correct-horse-1", Permissions.DoSale, Ct);
 
         Assert.Equal(ErrorCode.PermissionDenied, result.Error!.Code);
         Assert.Single(_f.Store.Users);
@@ -58,7 +58,7 @@ public sealed class UserServiceTests
     {
         _f.Seed(1, "Admin", Permissions.All);
 
-        Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.CreateUserAsync("x", "pw", Permissions.None, Ct)).Error!.Code);
+        Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.CreateUserAsync("x", "correct-horse-1", Permissions.None, Ct)).Error!.Code);
         Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.UpdateUserAsync(1, "x", Permissions.All, null, Ct)).Error!.Code);
         Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.DeactivateUserAsync(1, Ct)).Error!.Code);
         Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.ListUsersAsync(Ct)).Error!.Code);
@@ -70,12 +70,12 @@ public sealed class UserServiceTests
         var admin = _f.SignInAs(Permissions.All);
         _f.Store.Users[0] = admin.Deactivated();
 
-        Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.CreateUserAsync("x", "pw", Permissions.None, Ct)).Error!.Code);
+        Assert.Equal(ErrorCode.NotSignedIn, (await _f.Users.CreateUserAsync("x", "correct-horse-1", Permissions.None, Ct)).Error!.Code);
     }
 
     [Theory]
-    [InlineData("", "pw")]
-    [InlineData("  ", "pw")]
+    [InlineData("", "correct-horse-1")]
+    [InlineData("  ", "correct-horse-1")]
     [InlineData("Cashier", "")]
     public async Task CreateUser_RequiresNameAndPassword(string name, string password)
     {
@@ -89,7 +89,7 @@ public sealed class UserServiceTests
     {
         _f.SignInAs(Permissions.All);
 
-        var result = await _f.Users.CreateUserAsync(new string('a', UserService.MaxUserNameLength + 1), "pw", Permissions.None, Ct);
+        var result = await _f.Users.CreateUserAsync(new string('a', UserService.MaxUserNameLength + 1), "correct-horse-1", Permissions.None, Ct);
 
         Assert.Equal(ErrorCode.Validation, result.Error!.Code);
     }
@@ -99,7 +99,7 @@ public sealed class UserServiceTests
     {
         _f.SignInAs(Permissions.All, name: "Admin");
 
-        Assert.Equal(ErrorCode.DuplicateUserName, (await _f.Users.CreateUserAsync("ADMIN", "pw", Permissions.None, Ct)).Error!.Code);
+        Assert.Equal(ErrorCode.DuplicateUserName, (await _f.Users.CreateUserAsync("ADMIN", "correct-horse-1", Permissions.None, Ct)).Error!.Code);
     }
 
     [Fact]
@@ -108,14 +108,51 @@ public sealed class UserServiceTests
         _f.SignInAs(Permissions.All);
         _f.Seed(2, "Cashier", Permissions.DoSale);
 
-        var result = await _f.Users.UpdateUserAsync(2, "Senior cashier", Permissions.DoSale | Permissions.PrintReceipt, "new", Ct);
+        var result = await _f.Users.UpdateUserAsync(2, "Senior cashier", Permissions.DoSale | Permissions.PrintReceipt, "new-password-123", Ct);
 
         Assert.True(result.IsSuccess);
         var stored = _f.Store.Users.Single(u => u.Id == 2);
-        Assert.Equal(("Senior cashier", Permissions.DoSale | Permissions.PrintReceipt, "hash:new"), (stored.UserName, stored.Permissions, stored.PasswordHash));
+        Assert.Equal(("Senior cashier", Permissions.DoSale | Permissions.PrintReceipt, "hash:new-password-123"), (stored.UserName, stored.Permissions, stored.PasswordHash));
         var entry = Assert.Single(_f.Store.Audit);
         Assert.Equal(AuditAction.ModifyUser, entry.Action);
-        Assert.DoesNotContain("new", entry.Description.Split(' ', ',', '(', ')'));
+        Assert.DoesNotContain("new-password-123", entry.Description, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(UserService.MinPasswordLength - 1, ErrorCode.PasswordTooShort)]
+    [InlineData(UserService.MaxPasswordLength + 1, ErrorCode.Validation)]
+    public async Task Passwords_OutsideTheLengthLimits_AreRefusedByTheService(int length, ErrorCode expected)
+    {
+        _f.SignInAs(Permissions.All);
+        _f.Seed(2, "Cashier", Permissions.DoSale);
+        var password = new string('p', length);
+
+        var created = await _f.Users.CreateUserAsync("New", password, Permissions.DoSale, Ct);
+        var updated = await _f.Users.UpdateUserAsync(2, "Cashier", Permissions.DoSale, password, Ct);
+
+        Assert.Equal(expected, created.Error!.Code);
+        Assert.Equal(expected, updated.Error!.Code);
+        Assert.Equal("hash:secret", _f.Store.Users.Single(u => u.Id == 2).PasswordHash);
+        Assert.Empty(_f.Store.Audit);
+    }
+
+    [Fact]
+    public async Task FirstAdministrator_NeedsALongPasswordToo()
+    {
+        var result = await _f.Users.CreateFirstAdministratorAsync("Admin", "short", Ct);
+
+        Assert.Equal(ErrorCode.PasswordTooShort, result.Error!.Code);
+        Assert.Empty(_f.Store.Users);
+    }
+
+    [Theory]
+    [InlineData(UserService.MinPasswordLength)]
+    [InlineData(UserService.MaxPasswordLength)]
+    public async Task Passwords_AtTheLimits_AreAccepted(int length)
+    {
+        _f.SignInAs(Permissions.All);
+
+        Assert.True((await _f.Users.CreateUserAsync("New", new string('p', length), Permissions.DoSale, Ct)).IsSuccess);
     }
 
     [Fact]
@@ -144,12 +181,15 @@ public sealed class UserServiceTests
     [Fact]
     public async Task LastAdministrator_CannotLoseUserManagement()
     {
-        _f.SignInAs(Permissions.All);
+        // Nobody may change their own permissions, so the last administrator can only lose them
+        // through a user who may modify users without being an administrator.
+        _f.SignInAs(Permissions.ModifyUser);
+        _f.Seed(2, "Only admin", Permissions.All);
 
-        var result = await _f.Users.UpdateUserAsync(1, "Actor", Permissions.DoSale, null, Ct);
+        var result = await _f.Users.UpdateUserAsync(2, "Only admin", Permissions.DoSale, null, Ct);
 
         Assert.Equal(ErrorCode.LastAdministrator, result.Error!.Code);
-        Assert.Equal(Permissions.All, _f.Store.Users.Single().Permissions);
+        Assert.Equal(Permissions.All, _f.Store.Users.Single(u => u.Id == 2).Permissions);
     }
 
     [Fact]
@@ -211,7 +251,7 @@ public sealed class UserServiceTests
         _f.SignInAs(Permissions.All);
         _f.Store.FailNextSave = true;
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _f.Users.CreateUserAsync("Cashier", "pw", Permissions.DoSale, Ct));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _f.Users.CreateUserAsync("Cashier", "correct-horse-1", Permissions.DoSale, Ct));
 
         Assert.Single(_f.Store.Users);
         Assert.Empty(_f.Store.Audit);

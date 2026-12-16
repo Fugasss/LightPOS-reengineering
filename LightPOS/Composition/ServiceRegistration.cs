@@ -43,6 +43,7 @@ namespace NickAc.LightPOS.Frontend.Composition
 
             services.AddScoped<Authorizer>();
             services.AddScoped<AuditWriter>();
+            services.AddSingleton(new SignInThrottleOptions());
             services.AddScoped<AuthenticationService>();
             services.AddScoped<UserService>();
             services.AddScoped<CatalogService>();
