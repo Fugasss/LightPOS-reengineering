@@ -1,0 +1,9 @@
+commit: 62946a66400e789d09c5f12cf39573e6c0501bc7
+describe: v2.0.45-5-g62946a6
+date (UTC): 2026-12-16T09:13:51Z
+lizard: 1.26.1
+inspectcode (JetBrains.ReSharper.GlobalTools): 2026.3.1
+python: Python 3.12.10
+msbuild: 18.6.4.27133 (dotnet CLI)
+dotnet sdk: 10.0.301
+git: git version 2.51.2.windows.1

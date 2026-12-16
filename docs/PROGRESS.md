@@ -238,7 +238,7 @@ Notes:
 
 ## Phase 10: Evaluation and documentation
 
-- [ ] 1. Metrics after, `docs/evidence/after/`
+- [x] 1. Metrics after, `docs/evidence/after/`
 - [ ] 2. `docs/evaluation.md`
 - [ ] 3. `docs/architecture.md`
 - [ ] 4. `docs/modernization.md`
@@ -251,3 +251,7 @@ Notes:
 - [ ] 11. `README.md`
 - [ ] 12. Link check and clean-clone run of every documented command
 - [ ] Acceptance: every number in the documentation is in `docs/evidence/`
+
+Notes:
+
+- Step 1 (2026-12-16): `scripts/metrics.ps1 -OutDir docs/evidence/after` with the baseline tool versions (lizard 1.26.1, InspectCode 2026.3.1). The first run found 15 compiler warnings in the phase 6 window code, which the WinForms project does not treat as errors; they were fixed (`fix(ui): resolve the compiler warnings of the view code`) and the measurement repeated on that commit. `scripts/metrics-breakdown.ps1` splits lines and complex functions by project (`breakdown.md`); `tests.txt`, `tests-by-project.txt` and `coverage.txt` hold the final test and coverage runs.

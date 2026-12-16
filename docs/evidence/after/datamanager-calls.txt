@@ -1,0 +1,5 @@
+# git grep -n -E "DataManager\." in Forms/*.cs, without designer files
+# occurrences: 0
+
+# the same in all files of the UI project (LightPOS)
+# occurrences: 0

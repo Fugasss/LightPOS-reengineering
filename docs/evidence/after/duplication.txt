@@ -1,0 +1,789 @@
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+       1      1     17      1       1 DatabaseStartup::InitializeAsync@13-13@LightPOS\Composition\DatabaseStartup.cs
+       6      1     58      1       6 ErrorReporting::Install@16-21@LightPOS\Composition\ErrorReporting.cs
+      19      3     82      2      22 ErrorReporting::Report@23-44@LightPOS\Composition\ErrorReporting.cs
+      42      5    416      2      47 SelfTest::RunAsync@29-75@LightPOS\Composition\SelfTest.cs
+       1      1     20      1       1 SelfTest::IsRequested@77-77@LightPOS\Composition\SelfTest.cs
+       2      1      6      1       2 SelfTest::ConfigureAwait@83-84@LightPOS\Composition\SelfTest.cs
+      27      4    232      3      30 ServiceRegistration::AddLightPos@26-55@LightPOS\Composition\ServiceRegistration.cs
+      16      3    111      2      16 ServiceRegistration::AddPaymentTerminal@58-73@LightPOS\Composition\ServiceRegistration.cs
+       1      1     13      0       1 WinFormsNavigator::ShowFirstRun@23-23@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     21      2       1 WinFormsNavigator::AskPassword@25-25@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     35      0       1 WinFormsNavigator::ShowMainMenu@27-27@LightPOS\Composition\WinFormsNavigator.cs
+       2      1     53      0       2 WinFormsNavigator::ShowPointOfSale@29-30@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     35      0       1 WinFormsNavigator::ShowManagement@32-32@LightPOS\Composition\WinFormsNavigator.cs
+       2      1     39      1       2 WinFormsNavigator::ChoosePayment@34-35@LightPOS\Composition\WinFormsNavigator.cs
+       2      1     39      1       2 WinFormsNavigator::AskCashReceived@37-38@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     35      0       1 WinFormsNavigator::ShowProductEditor@40-40@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     33      0       1 WinFormsNavigator::ShowCategoryEditor@42-42@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     37      0       1 WinFormsNavigator::SelectUser@44-44@LightPOS\Composition\WinFormsNavigator.cs
+       1      2     24      1       1 WinFormsNavigator::ShowUserEditor@46-46@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     25      1       1 WinFormsNavigator::ShowMessage@48-48@LightPOS\Composition\WinFormsNavigator.cs
+       1      1     25      1       1 WinFormsNavigator::ShowError@50-50@LightPOS\Composition\WinFormsNavigator.cs
+       3      1     55      2      14 WinFormsNavigator::ShowUserEditor@52-65@LightPOS\Composition\WinFormsNavigator.cs
+       6      1     28      1       6 WinFormsNavigator::using@59-64@LightPOS\Composition\WinFormsNavigator.cs
+       3      1     55      2      14 WinFormsNavigator::ShowUserEditor@52-65@LightPOS\Composition\WinFormsNavigator.cs
+       7      1     31      1       7 ListBoxDrawHandler::ListBoxDrawHandler@13-19@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       6      1     25      0       6 ListBoxDrawHandler::Dispose@23-28@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       4      1     15      2       4 ListBoxDrawHandler::MeasureItemEventHandler@30-33@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       4      1     15      2       4 ListBoxDrawHandler::DrawItemEventHandler@35-38@LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+       4      1     19      1       4 ProductListBoxDrawHandler::ProductListBoxDrawHandler@24-27@LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+      20      3    168      1      24 ProductListBoxDrawHandler::DrawItem@31-54@LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+       5      2     42      1       5 ProductListBoxDrawHandler::MeasureItem@56-60@LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+     223     17   1683      2     279 StackBlur::Process@92-370@LightPOS\Controls\StackBlur\StackBlur.cs
+       6      1     26      0       6 CurrencyButton::CurrencyButton@26-31@LightPOS\Controls\CurrencyButton.cs
+       4      1     11      0       4 CurrencyButton::ResetButtonColor@64-67@LightPOS\Controls\CurrencyButton.cs
+       5      1     19      1       5 CurrencyButton::OnPaintBackground@69-73@LightPOS\Controls\CurrencyButton.cs
+       5      1     19      1       5 CurrencyButton::OnPaint@75-79@LightPOS\Controls\CurrencyButton.cs
+      18      3     98      1      19 CurrencyButton::DrawButtonForeground@81-99@LightPOS\Controls\CurrencyButton.cs
+       6      3     37      1       6 CurrencyButton::OnClick@101-106@LightPOS\Controls\CurrencyButton.cs
+       8      1     59      3       8 CurrencyButton::ZoomDrawImage@108-115@LightPOS\Controls\CurrencyButton.cs
+      22      2    140      2      23 CurrencyButton::DrawShadow@117-139@LightPOS\Controls\CurrencyButton.cs
+       5      1     18      1       5 CurrencyButton::OnResize@141-145@LightPOS\Controls\CurrencyButton.cs
+       5      1     13      0       5 CurrencyButton::InvalidateCachedShadow@147-151@LightPOS\Controls\CurrencyButton.cs
+       6      1     29      1       6 CurrencyButton::OnMouseMove@153-158@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseUp@160-165@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseDown@167-172@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseLeave@174-179@LightPOS\Controls\CurrencyButton.cs
+       6      1     22      1       6 CurrencyButton::OnMouseEnter@181-186@LightPOS\Controls\CurrencyButton.cs
+      11      3     56      1      11 CurrencyButton::DrawButtonBackground@188-198@LightPOS\Controls\CurrencyButton.cs
+       4      1     18      1       4 CurrencyButton::Darken2@200-203@LightPOS\Controls\CurrencyButton.cs
+       4      1     15      1       4 CurrencyButton::Lighten@205-208@LightPOS\Controls\CurrencyButton.cs
+       5      1     27      0       6 ListBoxNoFlicker::ListBoxNoFlicker@13-18@LightPOS\Controls\ListBoxNoFlicker.cs
+       5      1     18      1       5 ListBoxNoFlicker::OnMouseLeave@20-24@LightPOS\Controls\ListBoxNoFlicker.cs
+       5      2     22      1       5 ListBoxNoFlicker::OnNotifyMessage@26-30@LightPOS\Controls\ListBoxNoFlicker.cs
+       5      1     17      1       5 ModernProductButton::ModernProductButton@8-12@LightPOS\Controls\ModernProductButton.cs
+       3      1     19      5       3 ModernTabDrawHandler::DrawCustomTabBackground@7-9@LightPOS\Controls\ModernTabDrawHandler.cs
+      15      1     83      5      15 ModernTabDrawHandler::DrawTabContent@11-25@LightPOS\Controls\ModernTabDrawHandler.cs
+       4      1     13      2       4 ModernTabDrawHandler::HandleTabClick@27-30@LightPOS\Controls\ModernTabDrawHandler.cs
+       6      1     26      0       6 NickCustomTabControl::NickCustomTabControl@21-26@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     16      1       5 NickCustomTabControl::if@56-60@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     18      0       5 NickCustomTabControl::OnCreateControl@68-72@LightPOS\Controls\NickCustomTabControl.cs
+       8      1     58      1       8 NickCustomTabControl::OnFontChanged@74-81@LightPOS\Controls\NickCustomTabControl.cs
+       6      1     45      1       6 NickCustomTabControl::OnMouseMove@83-88@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     19      1       5 NickCustomTabControl::OnMouseLeave@90-94@LightPOS\Controls\NickCustomTabControl.cs
+       4      1     29      2       4 NickCustomTabControl::DrawControlShadow@98-101@LightPOS\Controls\NickCustomTabControl.cs
+      17      3    136      1      20 NickCustomTabControl::OnPaintBackground@107-126@LightPOS\Controls\NickCustomTabControl.cs
+       5      3     56      0       5 NickCustomTabControl::GetHeaderRectangle@128-132@LightPOS\Controls\NickCustomTabControl.cs
+       6      2     37      1       6 NickCustomTabControl::OnPaint@134-139@LightPOS\Controls\NickCustomTabControl.cs
+      23      9    141      1      26 NickCustomTabControl::WndProc@141-166@LightPOS\Controls\NickCustomTabControl.cs
+       4      1     28      2       4 NickCustomTabControl::Makelparam@172-175@LightPOS\Controls\NickCustomTabControl.cs
+       6      1     22      1       6 NickCustomTabControl::HotRectangleFromTabRect@189-194@LightPOS\Controls\NickCustomTabControl.cs
+       4      1     33      1       4 NickCustomTabControl::HotRectangleFromTabRect@235-238@LightPOS\Controls\NickCustomTabControl.cs
+       6      1     25      1       6 NickCustomTabControl::GetTabRect@243-248@LightPOS\Controls\NickCustomTabControl.cs
+      13      2     83      1      13 NickCustomTabControl::OnSelectedIndexChanged@250-262@LightPOS\Controls\NickCustomTabControl.cs
+       8      2     55      2      17 NickCustomTabControl::DrawTabBackground@268-284@LightPOS\Controls\NickCustomTabControl.cs
+       4      2     33      2      67 NickCustomTabControl::DrawTabContent@286-352@LightPOS\Controls\NickCustomTabControl.cs
+       5      1     26      2       5 Tchittestinfo::Tchittestinfo@371-375@LightPOS\Controls\NickCustomTabControl.cs
+       3      1     10      0       3 OuterShadowPanel::OuterShadowPanel@21-23@LightPOS\Controls\OuterShadowPanel.cs
+      11      2     79      1      11 OuterShadowPanel::OuterShadowPanel@25-35@LightPOS\Controls\OuterShadowPanel.cs
+      21      2    139      2      32 OuterShadowPanel::SetImageOpacity@50-81@LightPOS\Controls\OuterShadowPanel.cs
+       9      1     50      0      10 OuterShadowPanel::Freeze@83-92@LightPOS\Controls\OuterShadowPanel.cs
+       5      1     13      0       5 OuterShadowPanel::UnFreeze@94-98@LightPOS\Controls\OuterShadowPanel.cs
+       6      2     24      1       6 OuterShadowPanel::OnSizeChanged@100-105@LightPOS\Controls\OuterShadowPanel.cs
+       7      3     45      1      10 OuterShadowPanel::OnPaint@107-116@LightPOS\Controls\OuterShadowPanel.cs
+      50      1    426      1      56 OuterShadowPanel::StackBlurTiled@119-174@LightPOS\Controls\OuterShadowPanel.cs
+      23      3    191      3      26 OuterShadowPanel::DrawControlShadow@176-201@LightPOS\Controls\OuterShadowPanel.cs
+       5      1     36      0       5 PriceKeypadControl::PriceKeypadControl@16-20@LightPOS\Controls\PriceKeypadControl.cs
+      26     12    108      1      37 PriceKeypadControl::GetRectangleText@31-67@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     22      1       6 PriceKeypadControl::OnMouseDown@112-117@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     22      1       6 PriceKeypadControl::OnMouseUp@119-124@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     22      1       6 PriceKeypadControl::OnMouseLeave@126-131@LightPOS\Controls\PriceKeypadControl.cs
+       5      1     18      1       5 PriceKeypadControl::OnMouseMove@133-137@LightPOS\Controls\PriceKeypadControl.cs
+      32      3    186      1      34 PriceKeypadControl::OnPaint@139-172@LightPOS\Controls\PriceKeypadControl.cs
+       4      2     17      1       4 PriceKeypadControl::OnButtonClicked@180-183@LightPOS\Controls\PriceKeypadControl.cs
+       6      1     26      0       6 SimpleSelectionControl::SimpleSelectionControl@12-17@LightPOS\Controls\SimpleSelectionControl.cs
+       5      2     26      1       6 SimpleSelectionControl::OnSelectionChanged@44-49@LightPOS\Controls\SimpleSelectionControl.cs
+      16      6    138      1      19 SimpleSelectionControl::GetEnumItemAtLocation@51-69@LightPOS\Controls\SimpleSelectionControl.cs
+       5      1     23      1       5 SimpleSelectionControl::OnMouseClick@71-75@LightPOS\Controls\SimpleSelectionControl.cs
+       8      2     58      1       8 SimpleSelectionControl::ColorForBackground@77-84@LightPOS\Controls\SimpleSelectionControl.cs
+      42      8    299      1      44 SimpleSelectionControl::OnPaint@86-129@LightPOS\Controls\SimpleSelectionControl.cs
+       4      1     11      1       4 EnumEventArgs::EnumEventArgs@133-136@LightPOS\Controls\SimpleSelectionControl.cs
+      30     10    171      2      35 TextBoxEx::ProcessCmdKey@7-41@LightPOS\Controls\TextBoxEx.cs
+      25      7    233      1      28 UserPanel::SetupUsers@38-65@LightPOS\Controls\UserPanel.cs
+      28      3    287      0      30 MoneyCurrencyForm::MoneyCurrencyForm@23-52@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+       1      1     14      1       1 MoneyCurrencyForm::ShowTotal@67-67@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+       6      2     36      2       6 MoneyCurrencyForm::ShowFeedback@69-74@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+       5      1     15      0       5 MoneyCurrencyForm::Accept@76-80@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+       5      2     26      1       5 MoneyCurrencyForm::OnFormClosed@82-86@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+       5      1     32      3       5 MoneyCurrencyForm::Place@88-92@LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+      10      2     89      0      11 CurrencyPickerForm::CurrencyPickerForm@16-26@LightPOS\Forms\POS\CurrencyPickerForm.cs
+       1      1     11      1       1 CurrencyPickerForm::ShowTotal@35-35@LightPOS\Forms\POS\CurrencyPickerForm.cs
+       1      1     13      1       1 CurrencyPickerForm::ShowMockNotice@37-37@LightPOS\Forms\POS\CurrencyPickerForm.cs
+       5      1     17      1       5 CurrencyPickerForm::Accept@39-43@LightPOS\Forms\POS\CurrencyPickerForm.cs
+       5      2     26      1       5 CurrencyPickerForm::OnFormClosed@45-49@LightPOS\Forms\POS\CurrencyPickerForm.cs
+       6      2     67      3       6 CurrencyPickerForm::AddMethod@51-56@LightPOS\Forms\POS\CurrencyPickerForm.cs
+      13      4    100      0      13 PointOfSaleForm::PointOfSaleForm@23-35@LightPOS\Forms\POS\PointOfSaleForm.cs
+      22      2    174      1      23 PointOfSaleForm::ShowCatalogue@54-76@LightPOS\Forms\POS\PointOfSaleForm.cs
+      10      2     90      3      10 PointOfSaleForm::ShowCart@78-87@LightPOS\Forms\POS\PointOfSaleForm.cs
+       6      2     24      1       6 PointOfSaleForm::ShowBusy@89-94@LightPOS\Forms\POS\PointOfSaleForm.cs
+       5      2     26      1       5 PointOfSaleForm::OnLoad@96-100@LightPOS\Forms\POS\PointOfSaleForm.cs
+       5      2     26      1       5 PointOfSaleForm::OnFormClosed@102-106@LightPOS\Forms\POS\PointOfSaleForm.cs
+       1      2     22      2       1 PointOfSaleForm::modernButton1_Click@108-108@LightPOS\Forms\POS\PointOfSaleForm.cs
+       9      1     36      1       9 ProductListBoxItem::ProductListBoxItem@113-121@LightPOS\Forms\POS\PointOfSaleForm.cs
+      10      1     70      0      10 ModifyCategoryForm::ModifyCategoryForm@14-23@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       6      3     54      1       6 ModifyCategoryForm::ShowError@43-48@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       1      1     25      1       1 ModifyCategoryForm::ShowSaved@50-50@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       5      1     19      0       5 ModifyCategoryForm::ClearInput@52-56@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       5      2     26      1       5 ModifyCategoryForm::OnFormClosed@58-62@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       1      2     22      2       1 ModifyCategoryForm::MetroButton1_Click@64-64@LightPOS\Forms\Products\ModifyCategoryForm.cs
+       2      1      3      0       2 ModifyCategoryForm::Custom@72-73@LightPOS\Forms\Products\ModifyCategoryForm.cs
+      14      2     91      0      14 ModifyProductForm::ModifyProductForm@23-36@LightPOS\Forms\Products\ModifyProductForm.cs
+       9      4     87      1       9 ModifyProductForm::ShowCategories@64-72@LightPOS\Forms\Products\ModifyProductForm.cs
+      16      5    103      2      16 ModifyProductForm::ShowError@74-89@LightPOS\Forms\Products\ModifyProductForm.cs
+       1      1     25      1       1 ModifyProductForm::ShowSaved@91-91@LightPOS\Forms\Products\ModifyProductForm.cs
+      10      2     64      0      10 ModifyProductForm::ClearInput@93-102@LightPOS\Forms\Products\ModifyProductForm.cs
+       5      1     18      1       5 ModifyProductForm::ShowBusy@104-108@LightPOS\Forms\Products\ModifyProductForm.cs
+       5      2     26      1       5 ModifyProductForm::OnLoad@110-114@LightPOS\Forms\Products\ModifyProductForm.cs
+       5      2     26      1       5 ModifyProductForm::OnFormClosed@116-120@LightPOS\Forms\Products\ModifyProductForm.cs
+       2      2     33      2       2 ModifyProductForm::AdaptToErrorImage@122-123@LightPOS\Forms\Products\ModifyProductForm.cs
+       6      2     42      3       6 ModifyProductForm::ShowFieldError@125-130@LightPOS\Forms\Products\ModifyProductForm.cs
+       1      2     22      2       1 ModifyProductForm::MetroButton1_Click@132-132@LightPOS\Forms\Products\ModifyProductForm.cs
+       1      2     22      2       1 ModifyProductForm::ModernButton2_Click@134-134@LightPOS\Forms\Products\ModifyProductForm.cs
+       8      2     58      0       8 ModifyUserForm::ModifyUserForm@39-46@LightPOS\Forms\Users\ModifyUserForm.cs
+       6      2     31      1       6 ModifyUserForm::ShowMode@70-75@LightPOS\Forms\Users\ModifyUserForm.cs
+       7      2     69      3       7 ModifyUserForm::ShowUser@77-83@LightPOS\Forms\Users\ModifyUserForm.cs
+      20      7    121      1      21 ModifyUserForm::SetDeactivateAvailable@85-105@LightPOS\Forms\Users\ModifyUserForm.cs
+       4      2     33      1       4 ModifyUserForm::ShowError@107-110@LightPOS\Forms\Users\ModifyUserForm.cs
+       5      2     26      1       5 ModifyUserForm::OnLoad@112-116@LightPOS\Forms\Users\ModifyUserForm.cs
+       5      2     26      1       5 ModifyUserForm::OnFormClosed@118-122@LightPOS\Forms\Users\ModifyUserForm.cs
+       1      2     22      2       1 ModifyUserForm::MetroButton1_Click@124-124@LightPOS\Forms\Users\ModifyUserForm.cs
+       1      1      6      0       1 PermissionItem::ToString@128-128@LightPOS\Forms\Users\ModifyUserForm.cs
+      13      1     13      0     132 *global*@0-131@LightPOS\Forms\Users\ModifyUserForm.cs
+      64      4    356      2      66 SecureUserLoginForm::SecureUserLoginForm@27-92@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       6      2     55      3       6 SecureUserLoginForm::Ask@95-100@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       7      5     52      1       7 SecureUserLoginForm::OnKeyUp@102-108@LightPOS\Forms\Users\SecureUserLoginForm.cs
+       8      2     48      0       8 SelectUserForm::SelectUserForm@20-27@LightPOS\Forms\Users\SelectUserForm.cs
+       7      1     34      1       7 SelectUserForm::ShowUsers@42-48@LightPOS\Forms\Users\SelectUserForm.cs
+       5      1     17      1       5 SelectUserForm::Accept@50-54@LightPOS\Forms\Users\SelectUserForm.cs
+       7      2     37      1       7 SelectUserForm::OnLoad@56-62@LightPOS\Forms\Users\SelectUserForm.cs
+       5      2     26      1       5 SelectUserForm::OnFormClosed@64-68@LightPOS\Forms\Users\SelectUserForm.cs
+       6      3     58      1       6 SelectUserForm::Recenter@70-75@LightPOS\Forms\Users\SelectUserForm.cs
+       8      2     47      0       9 UserLoginForm::UserLoginForm@18-26@LightPOS\Forms\Users\UserLoginForm.cs
+       7      2     33      1       7 UserLoginForm::ShowBusy@41-47@LightPOS\Forms\Users\UserLoginForm.cs
+       5      1     22      1       5 UserLoginForm::ShowUsers@49-53@LightPOS\Forms\Users\UserLoginForm.cs
+       3      1      5      0       3 UserLoginForm::HideWhileAway@56-58@LightPOS\Forms\Users\UserLoginForm.cs
+       1      1      8      0       1 UserLoginForm::ShowAgain@60-60@LightPOS\Forms\Users\UserLoginForm.cs
+       5      2     26      1       5 UserLoginForm::OnLoad@62-66@LightPOS\Forms\Users\UserLoginForm.cs
+       5      2     26      1       5 UserLoginForm::OnFormClosed@68-72@LightPOS\Forms\Users\UserLoginForm.cs
+       6      3     36      1       6 UserLoginForm::OnResize@74-79@LightPOS\Forms\Users\UserLoginForm.cs
+       6      3     58      1       6 UserLoginForm::Recenter@81-86@LightPOS\Forms\Users\UserLoginForm.cs
+       5      1     16      0       5 MainMenuForm::MainMenuForm@20-24@LightPOS\Forms\MainMenuForm.cs
+       1      1     11      1       1 MainMenuForm::ShowUserName@43-43@LightPOS\Forms\MainMenuForm.cs
+       1      1     16      1       1 MainMenuForm::SetSellAvailable@45-45@LightPOS\Forms\MainMenuForm.cs
+       1      1     16      1       1 MainMenuForm::SetManageAvailable@47-47@LightPOS\Forms\MainMenuForm.cs
+       6      3     38      1       6 MainMenuForm::OnFormClosed@49-54@LightPOS\Forms\MainMenuForm.cs
+       1      2     22      2       1 MainMenuForm::MainMenuForm_Load@56-56@LightPOS\Forms\MainMenuForm.cs
+       1      2     22      2       1 MainMenuForm::tilePanelReborn1_Click@58-58@LightPOS\Forms\MainMenuForm.cs
+       1      2     22      2       1 MainMenuForm::TilePanelReborn2_Click_1@60-60@LightPOS\Forms\MainMenuForm.cs
+       5      1     16      0       5 ManagementForm::ManagementForm@12-16@LightPOS\Forms\ManagementForm.cs
+       7      1     40      4       7 ManagementForm::SetAvailable@37-43@LightPOS\Forms\ManagementForm.cs
+       5      2     26      1       5 ManagementForm::OnLoad@45-49@LightPOS\Forms\ManagementForm.cs
+       5      2     26      1       5 ManagementForm::OnFormClosed@51-55@LightPOS\Forms\ManagementForm.cs
+       1      2     22      2       1 ManagementForm::TilePanelReborn1_Click@57-57@LightPOS\Forms\ManagementForm.cs
+       1      2     22      2       1 ManagementForm::TilePanelReborn2_Click@59-59@LightPOS\Forms\ManagementForm.cs
+       1      2     22      2       1 ManagementForm::TilePanelReborn3_Click@61-61@LightPOS\Forms\ManagementForm.cs
+       1      2     22      2       1 ManagementForm::TilePanelReborn4_Click@63-63@LightPOS\Forms\ManagementForm.cs
+       4      1     11      0       4 TemplateForm::CenterToParent@15-18@LightPOS\Forms\TemplateForm.cs
+       4      1     11      0       4 TemplateForm::CenterToScreen@19-22@LightPOS\Forms\TemplateForm.cs
+      10      3     49      0      10 TemplateForm::TemplateForm@24-33@LightPOS\Forms\TemplateForm.cs
+       5      1     20      1       5 TemplateForm::OnLoad@35-39@LightPOS\Forms\TemplateForm.cs
+       5      2     26      1       6 TemplateForm::WndProc@41-46@LightPOS\Forms\TemplateForm.cs
+       4      1     12      1       4 TranslationHelper::CanExtend@30-33@LightPOS\Translation\TranslationHelper.cs
+      14      2     51      1      16 TranslationHelper::EnsureProviderExists@35-50@LightPOS\Translation\TranslationHelper.cs
+       4      1     15      1       4 TranslationHelper::GetTranslationLocation@54-57@LightPOS\Translation\TranslationHelper.cs
+       4      1     19      2       4 TranslationHelper::SetTranslationLocation@59-62@LightPOS\Translation\TranslationHelper.cs
+       9      1     39      1      10 TranslationHelper::Translate@64-73@LightPOS\Translation\TranslationHelper.cs
+       4      1     18      1       4 TranslationHelper::GetTranslation@75-78@LightPOS\Translation\TranslationHelper.cs
+      19      4     96      1      20 TranslationHelper::TranslateControl@80-99@LightPOS\Translation\TranslationHelper.cs
+       6      3     57      2       6 TranslationHelper::GetTranslation@101-106@LightPOS\Translation\TranslationHelper.cs
+       7      1     40      1       7 TranslationHelper::TranslateMultilineResult@109-115@LightPOS\Translation\TranslationHelper.cs
+      17      4    112      1      18 TranslationHelper::TranslateResult@117-134@LightPOS\Translation\TranslationHelper.cs
+       4      1     12      1       4 TranslationHelper::GetLanguage@136-139@LightPOS\Translation\TranslationHelper.cs
+       4      1      9      0       4 TranslationProvider::TranslationProvider@145-148@LightPOS\Translation\TranslationHelper.cs
+       6      1     42      2       6 EaseAnimation::EaseAnimation@19-24@LightPOS\Utils\EaseAnimation.cs
+       6      1     35      2       6 EaseAnimation::Start@30-35@LightPOS\Utils\EaseAnimation.cs
+       2      1     30      3       2 EaseAnimation::Interpolate@37-38@LightPOS\Utils\EaseAnimation.cs
+       5      1     17      0       5 EaseAnimation::Dispose@40-44@LightPOS\Utils\EaseAnimation.cs
+       6      2     42      0       6 EaseAnimation::Tick@46-51@LightPOS\Utils\EaseAnimation.cs
+       2      2     34      1       2 EaseAnimation::Ease@53-54@LightPOS\Utils\EaseAnimation.cs
+      14      4     88      1      16 EnumUtils::GetDescription@16-31@LightPOS\Utils\EnumUtils.cs
+      10      2     57      1      12 EnumUtils::HasDescription@42-53@LightPOS\Utils\EnumUtils.cs
+       6      2     87      2       7 EnumUtils::And@57-63@LightPOS\Utils\EnumUtils.cs
+       4      1     30      1       5 EnumUtils::Not@67-71@LightPOS\Utils\EnumUtils.cs
+       6      2     87      2       7 EnumUtils::Or@75-81@LightPOS\Utils\EnumUtils.cs
+       9      2     65      1      11 Extensions::GetEnumDescription@19-29@LightPOS\Utils\Extensions.cs
+       4      1     20      2       4 Extensions::AppendLine@36-39@LightPOS\Utils\Extensions.cs
+      19      2    131      2      30 Extensions::SetImageOpacity@47-76@LightPOS\Utils\Extensions.cs
+       7      4     39      2       7 Extensions::InvokeIfRequired@80-86@LightPOS\Utils\Extensions.cs
+       4      1     20      1       4 FrontendExtensions::ToCurrency@19-22@LightPOS\Utils\FrontendExtensions.cs
+      26      3    153      1      31 FrontendExtensions::DrawToBitmapEx@24-54@LightPOS\Utils\FrontendExtensions.cs
+       5      1     27      2       5 FrontendExtensions::CloseDialog@70-74@LightPOS\Utils\FrontendExtensions.cs
+      46      1    416      1      52 FrontendExtensions::StackBlurTiled@130-181@LightPOS\Utils\FrontendExtensions.cs
+       4      1     17      1       4 FrontendExtensions::GetShadedFormBitmap@183-186@LightPOS\Utils\FrontendExtensions.cs
+      13      1     85      1      14 FrontendExtensions::BlurAndShade@188-201@LightPOS\Utils\FrontendExtensions.cs
+      61      8    506      4      66 GraphicsExtension::GenerateRoundedRectangle@25-90@LightPOS\Utils\GraphicsExtensions.cs
+      42      4    207      2      43 GraphicsExtension::GenerateCapsule@92-134@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     88      8      17 GraphicsExtension::DrawRoundedRectangle@136-152@LightPOS\Utils\GraphicsExtensions.cs
+      18      1     47      7      18 GraphicsExtension::DrawRoundedRectangle@154-171@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     68      7      17 GraphicsExtension::DrawRoundedRectangle@173-189@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::DrawRoundedRectangle@191-206@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::DrawRoundedRectangle@208-222@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::DrawRoundedRectangle@224-239@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::DrawRoundedRectangle@241-255@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     88      8      17 GraphicsExtension::FillRoundedRectangle@257-273@LightPOS\Utils\GraphicsExtensions.cs
+      18      1     47      7      18 GraphicsExtension::FillRoundedRectangle@275-292@LightPOS\Utils\GraphicsExtensions.cs
+      17      1     68      7      17 GraphicsExtension::FillRoundedRectangle@294-310@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::FillRoundedRectangle@312-327@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::FillRoundedRectangle@329-343@LightPOS\Utils\GraphicsExtensions.cs
+      16      1     47      5      16 GraphicsExtension::FillRoundedRectangle@345-360@LightPOS\Utils\GraphicsExtensions.cs
+      15      1     46      4      15 GraphicsExtension::FillRoundedRectangle@362-376@LightPOS\Utils\GraphicsExtensions.cs
+      26      2    250      1      37 Program::Main@29-65@LightPOS\Program.cs
+      27     13    289      3      32 AuthenticationService::SignInAsync@24-55@src\LightPOS.Core\Application\AuthenticationService.cs
+       7      2     63      1       7 AuthenticationService::SignOutAsync@57-63@src\LightPOS.Core\Application\AuthenticationService.cs
+       6      3     53      1       6 AuthenticationService::GetSignedInUserAsync@66-71@src\LightPOS.Core\Application\AuthenticationService.cs
+      21      8    250      3      24 AuthenticationService::ConfirmPasswordAsync@77-100@src\LightPOS.Core\Application\AuthenticationService.cs
+      13      5    142      3      14 AuthenticationService::RefuseIfBlockedAsync@104-117@src\LightPOS.Core\Application\AuthenticationService.cs
+      10      2    105      4      11 AuthenticationService::RecordFailureAsync@119-129@src\LightPOS.Core\Application\AuthenticationService.cs
+       7      2     97      1       7 CatalogService::ListProductsAsync@18-24@src\LightPOS.Core\Application\CatalogService.cs
+       7      2     97      1       7 CatalogService::ListCategoriesAsync@26-32@src\LightPOS.Core\Application\CatalogService.cs
+      10      3    162      3      11 CatalogService::CreateCategoryAsync@34-44@src\LightPOS.Core\Application\CatalogService.cs
+      12      4    199      4      13 CatalogService::UpdateCategoryAsync@46-58@src\LightPOS.Core\Application\CatalogService.cs
+      13      5    183      2      14 CatalogService::RemoveCategoryAsync@61-74@src\LightPOS.Core\Application\CatalogService.cs
+      11      3    164      5      12 CatalogService::CreateProductAsync@76-87@src\LightPOS.Core\Application\CatalogService.cs
+      13      4    197      6      14 CatalogService::UpdateProductAsync@89-102@src\LightPOS.Core\Application\CatalogService.cs
+      11      3    139      2      12 CatalogService::RemoveProductAsync@104-115@src\LightPOS.Core\Application\CatalogService.cs
+      15      7    180      6      17 CatalogService::BuildProductAsync@117-133@src\LightPOS.Core\Application\CatalogService.cs
+      17      3    107      3      18 CatalogService::TryCreate<T>@136-153@src\LightPOS.Core\Application\CatalogService.cs
+       1      1     16      1       1 CatalogService::NotFound@155-155@src\LightPOS.Core\Application\CatalogService.cs
+       1      1     11      1       1 ServiceError::Result@27-27@src\LightPOS.Core\Application\Result.cs
+       1      1      3      0       1 ServiceError::get@29-29@src\LightPOS.Core\Application\Result.cs
+       1      1      9      0       1 ServiceError::Success@33-33@src\LightPOS.Core\Application\Result.cs
+       1      1     20      2       1 ServiceError::Failure@35-35@src\LightPOS.Core\Application\Result.cs
+       1      1     16      1       1 ServiceError::Success<T>@37-37@src\LightPOS.Core\Application\Result.cs
+       1      1     16      1       1 ServiceError::Failure<T>@39-39@src\LightPOS.Core\Application\Result.cs
+      10      3    125      3      11 SalesOptions::PayCashAsync@25-35@src\LightPOS.Core\Application\SaleService.cs
+      18      5    228      2      20 SalesOptions::PayByCardAsync@37-56@src\LightPOS.Core\Application\SaleService.cs
+       8      2     71      2       8 SalesOptions::PrintReceiptAsync@58-65@src\LightPOS.Core\Application\SaleService.cs
+       8      3     65      2       8 SalesOptions::RequireSellableAsync@67-74@src\LightPOS.Core\Application\SaleService.cs
+       8      1     73      2       8 SalesOptions::StoreAsync@76-83@src\LightPOS.Core\Application\SaleService.cs
+       1      1     17      1       1 SalesOptions::Money@85-85@src\LightPOS.Core\Application\SaleService.cs
+      11      5    125      2      11 Authorizer::RequireAsync@13-23@src\LightPOS.Core\Application\ServiceSupport.cs
+       2      1     37      4       2 AuditWriter::WriteAsync@29-30@src\LightPOS.Core\Application\ServiceSupport.cs
+       7      3     55      1       7 SignInThrottleOptions::DelayAfter@19-25@src\LightPOS.Core\Application\SignInThrottle.cs
+       6      4     57      3       6 SignInThrottleOptions::AfterFailure@28-33@src\LightPOS.Core\Application\SignInThrottle.cs
+       2      1     49      1       2 UserService::ListActiveUsersAsync@30-31@src\LightPOS.Core\Application\UserService.cs
+       7      2     97      1       7 UserService::ListUsersAsync@34-40@src\LightPOS.Core\Application\UserService.cs
+       2      1     27      1       2 UserService::IsFirstRunAsync@42-43@src\LightPOS.Core\Application\UserService.cs
+      11      3    161      3      12 UserService::CreateFirstAdministratorAsync@46-57@src\LightPOS.Core\Application\UserService.cs
+      13      5    201      4      14 UserService::CreateUserAsync@59-72@src\LightPOS.Core\Application\UserService.cs
+      22     13    361      5      24 UserService::UpdateUserAsync@75-98@src\LightPOS.Core\Application\UserService.cs
+      16      7    209      2      17 UserService::DeactivateUserAsync@100-116@src\LightPOS.Core\Application\UserService.cs
+       8      2     49      3       8 UserService::CheckGrant@121-128@src\LightPOS.Core\Application\UserService.cs
+      14      9    139      3      14 UserService::Validate@130-143@src\LightPOS.Core\Application\UserService.cs
+       7      3     56      3       7 UserService::CheckNameIsFreeAsync@145-151@src\LightPOS.Core\Application\UserService.cs
+       2      1     32      1       2 UserService::IsLastAdministratorAsync@153-154@src\LightPOS.Core\Application\UserService.cs
+      11      3     87      3      11 Category::Category@6-16@src\LightPOS.Core\Domain\Category.cs
+      14      3    109      5      14 Product::Product@6-19@src\LightPOS.Core\Domain\Product.cs
+       5      3     42      1       5 SignInAttempts::KeyOf@13-17@src\LightPOS.Core\Domain\SignInAttempts.cs
+      10      1     59      5      10 User::User@9-18@src\LightPOS.Core\Domain\User.cs
+       1      2     16      1       1 User::Has@35-35@src\LightPOS.Core\Domain\User.cs
+       1      1     19      1       1 User::WithId@37-37@src\LightPOS.Core\Domain\User.cs
+       1      1     19      1       1 User::WithUserName@39-39@src\LightPOS.Core\Domain\User.cs
+       1      1     19      1       1 User::WithPermissions@41-41@src\LightPOS.Core\Domain\User.cs
+       1      1     19      1       1 User::WithPasswordHash@43-43@src\LightPOS.Core\Domain\User.cs
+       1      1     19      0       1 User::Deactivated@45-45@src\LightPOS.Core\Domain\User.cs
+       5      1     44      3       5 PriceCalculator::LineTotal@12-16@src\LightPOS.Core\Pricing\PriceCalculator.cs
+       5      1     31      2       5 PriceCalculator::LineTotal@18-22@src\LightPOS.Core\Pricing\PriceCalculator.cs
+       1      1     15      1       1 PriceCalculator::Total@24-24@src\LightPOS.Core\Pricing\PriceCalculator.cs
+      21      7    197      1      25 PriceParser::Parse@37-61@src\LightPOS.Core\Pricing\PriceParser.cs
+       1      1     17      1       1 PriceParser::Format@64-64@src\LightPOS.Core\Pricing\PriceParser.cs
+       1      1     22      2       1 PriceParser::Fail@66-66@src\LightPOS.Core\Pricing\PriceParser.cs
+      10      2     99      2      10 Cart::Add@27-36@src\LightPOS.Core\Sales\Cart.cs
+       7      2     57      2       7 Cart::SetQuantity@38-44@src\LightPOS.Core\Sales\Cart.cs
+       1      1     19      1       1 Cart::Remove@46-46@src\LightPOS.Core\Sales\Cart.cs
+       1      1     10      0       1 Cart::Clear@48-48@src\LightPOS.Core\Sales\Cart.cs
+       1      1     19      1       1 Cart::IndexOf@50-50@src\LightPOS.Core\Sales\Cart.cs
+       7      2     56      2       7 Payment::Cash@17-23@src\LightPOS.Core\Sales\Payment.cs
+       6      1     41      2       6 Payment::Card@25-30@src\LightPOS.Core\Sales\Payment.cs
+      11      1     56      7      11 SaleLine::Sale@18-28@src\LightPOS.Core\Sales\Sale.cs
+      17      4    167      4      18 SaleLine::Complete@47-64@src\LightPOS.Core\Sales\Sale.cs
+       3      1     44      7       3 SaleLine::Restore@67-69@src\LightPOS.Core\Sales\Sale.cs
+       1      1     23      1       1 SaleLine::WithId@71-71@src\LightPOS.Core\Sales\Sale.cs
+      52      9    471      4      60 LegacyImportException::ImportAsync@40-99@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       6      1     55      2       6 LegacyImportException::OpenReadOnlyAsync@101-106@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      10      3     73      2      11 LegacyImportException::DetectAsync@108-118@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      10      2     95      4      10 LegacyImportException::BackupAsync@120-129@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       5      1     50      2       5 LegacyImportException::CreateSchemaAsync@131-135@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      22      6    293      8      24 LegacyImportException::CopyAsync@137-160@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      16      5    224      5      18 LegacyImportException::CopyUsersAsync@162-179@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      14      4    199      5      14 LegacyImportException::CopyCategoriesAsync@181-194@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      15      7    257      5      15 LegacyImportException::CopyProductsAsync@196-210@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      14      5    198      5      16 LegacyImportException::CopyAuditAsync@212-227@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       8      2    114      4       8 LegacyImportException::CopySalesAsync@229-236@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      16      1     87      1      16 LegacyImportException::MapEvent@238-253@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      25      1     27      0     361 *global*@0-360@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      13      1    189      2      13 LegacyImportException::CountLegacyAsync@255-267@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      15      1    194      2      15 LegacyImportException::CountTargetAsync@269-283@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       5      2     31      3       5 LegacyImportException::Verify@285-289@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       9      2    106      3       9 LegacyImportException::WasImportedAsync@291-299@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      12      5    127      3      12 LegacyImportException::ReadAsync@301-312@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      13      2     74      4      13 LegacyImportException::ScalarAsync@314-326@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       8      1     86      5       8 LegacyImportException::ExecuteAsync@328-335@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       8      1     61      1       8 LegacyImportException::ToDecimal@339-346@src\LightPOS.Data\Legacy\LegacyImporter.cs
+      25      1     27      0     361 *global*@0-360@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       1      1     19      1       1 LegacyImportException::Text@348-348@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       5      1     54      2       5 LegacyImportException::Sha256Async@350-354@src\LightPOS.Data\Legacy\LegacyImporter.cs
+       4      2     23      1       4 LegacyImportException::DeleteIfExists@356-359@src\LightPOS.Data\Legacy\LegacyImporter.cs
+     168      1   1349      1     181 InitialSchema::Up@11-191@src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs
+      15      1     61      1      20 InitialSchema::Down@194-213@src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs
+      54      1    385      1      58 LegacyImport::Up@11-68@src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs
+       7      1     25      1       8 LegacyImport::Down@71-78@src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs
+      16      1    110      1      16 SignInThrottle::Up@11-26@src\LightPOS.Data\Migrations\20261216080049_SignInThrottle.cs
+       5      1     16      1       5 SignInThrottle::Down@29-33@src\LightPOS.Data\Migrations\20261216080049_SignInThrottle.cs
+     269      1   1641      1     362 LightPosDbContextModelSnapshot::BuildModel@14-375@src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs
+       1      1     33      1       1 Mapping::ToDomain@9-9@src\LightPOS.Data\Repositories\Mapping.cs
+       7      1     46      2       7 Mapping::CopyTo@11-17@src\LightPOS.Data\Repositories\Mapping.cs
+       1      1     27      1       1 Mapping::ToDomain@19-19@src\LightPOS.Data\Repositories\Mapping.cs
+       5      1     32      2       5 Mapping::CopyTo@21-25@src\LightPOS.Data\Repositories\Mapping.cs
+       2      2     40      1       2 Mapping::ToDomain@27-28@src\LightPOS.Data\Repositories\Mapping.cs
+       7      2     51      2       7 Mapping::CopyTo@30-36@src\LightPOS.Data\Repositories\Mapping.cs
+      24      1    200      1      24 Mapping::ToEntity@38-61@src\LightPOS.Data\Repositories\Mapping.cs
+      11      1     12      0      80 *global*@0-79@src\LightPOS.Data\Repositories\Mapping.cs
+      13      1    155      1      13 Mapping::ToDomain@63-75@src\LightPOS.Data\Repositories\Mapping.cs
+       2      1     39      1       2 Mapping::ToDomain@77-78@src\LightPOS.Data\Repositories\Mapping.cs
+       2      1     53      1       2 UserRepository::ListAsync@11-12@src\LightPOS.Data\Repositories\Repositories.cs
+       2      2     45      2       2 UserRepository::FindByIdAsync@14-15@src\LightPOS.Data\Repositories\Repositories.cs
+       2      2     49      2       2 UserRepository::FindByNameAsync@18-19@src\LightPOS.Data\Repositories\Repositories.cs
+       8      1     70      2       8 UserRepository::AddAsync@21-28@src\LightPOS.Data\Repositories\Repositories.cs
+       6      2     51      2       6 UserRepository::UpdateAsync@30-35@src\LightPOS.Data\Repositories\Repositories.cs
+       7      3     69      2       7 SignInAttemptRepository::FindAsync@40-46@src\LightPOS.Data\Repositories\Repositories.cs
+      12      3    101      2      13 SignInAttemptRepository::SaveAsync@48-60@src\LightPOS.Data\Repositories\Repositories.cs
+       5      2     50      2       5 SignInAttemptRepository::RemoveAsync@62-66@src\LightPOS.Data\Repositories\Repositories.cs
+       2      1     53      1       2 CategoryRepository::ListAsync@71-72@src\LightPOS.Data\Repositories\Repositories.cs
+       2      2     45      2       2 CategoryRepository::FindByIdAsync@74-75@src\LightPOS.Data\Repositories\Repositories.cs
+       8      1     65      2       8 CategoryRepository::AddAsync@77-84@src\LightPOS.Data\Repositories\Repositories.cs
+       6      2     51      2       6 CategoryRepository::UpdateAsync@86-91@src\LightPOS.Data\Repositories\Repositories.cs
+       5      2     50      2       5 CategoryRepository::RemoveAsync@93-97@src\LightPOS.Data\Repositories\Repositories.cs
+       3      1     62      1       3 ProductRepository::ListAsync@102-104@src\LightPOS.Data\Repositories\Repositories.cs
+       2      2     54      2       2 ProductRepository::FindByIdAsync@106-107@src\LightPOS.Data\Repositories\Repositories.cs
+       2      2     58      2       2 ProductRepository::FindByBarcodeAsync@109-110@src\LightPOS.Data\Repositories\Repositories.cs
+       8      1     71      2       8 ProductRepository::AddAsync@112-119@src\LightPOS.Data\Repositories\Repositories.cs
+       6      2     51      2       6 ProductRepository::UpdateAsync@121-126@src\LightPOS.Data\Repositories\Repositories.cs
+       5      2     50      2       5 ProductRepository::RemoveAsync@128-132@src\LightPOS.Data\Repositories\Repositories.cs
+       7      1     53      2       7 SaleRepository::AddAsync@137-143@src\LightPOS.Data\Repositories\Repositories.cs
+       3      1     71      1       3 SaleRepository::ListAsync@145-147@src\LightPOS.Data\Repositories\Repositories.cs
+      11      1     62      2      11 AuditLog::AddAsync@152-162@src\LightPOS.Data\Repositories\Repositories.cs
+       2      1     53      1       2 AuditLog::ListAsync@164-165@src\LightPOS.Data\Repositories\Repositories.cs
+       2      1     17      1       2 DatabaseLocation::DefaultPath@15-16@src\LightPOS.Data\DatabaseLocation.cs
+       8      2     58      2       8 DatabaseLocation::Resolve@19-26@src\LightPOS.Data\DatabaseLocation.cs
+      14      1    133      2      14 DataServiceCollectionExtensions::AddLightPosData@11-24@src\LightPOS.Data\DataServiceCollectionExtensions.cs
+       2      1     26      1       2 DesignTimeDbContextFactory::CreateDbContext@9-10@src\LightPOS.Data\DesignTimeDbContextFactory.cs
+      17      3     73      1      17 EfUnitOfWork::SaveChangesAsync@17-33@src\LightPOS.Data\EfUnitOfWork.cs
+       8      3     50      0       8 EfUnitOfWork::DisposeAsync@37-44@src\LightPOS.Data\EfUnitOfWork.cs
+       8      3     38      0       8 EfUnitOfWork::Dispose@50-57@src\LightPOS.Data\EfUnitOfWork.cs
+      13      3     56      1      13 EfUnitOfWork::FlushAsync@60-72@src\LightPOS.Data\EfUnitOfWork.cs
+       9      3     45      0      12 EfUnitOfWork::RollbackAsync@74-85@src\LightPOS.Data\EfUnitOfWork.cs
+       9      2     38      0      10 EfUnitOfWork::EndAsync@87-96@src\LightPOS.Data\EfUnitOfWork.cs
+      71      1    722      1      79 LightPosDbContext::OnModelCreating@24-102@src\LightPOS.Data\LightPosDbContext.cs
+       7      2     47      1       7 Units::ToCents@6-12@src\LightPOS.Data\Units.cs
+       1      1     10      1       1 Units::FromCents@14-14@src\LightPOS.Data\Units.cs
+       7      2     47      1       7 Units::ToBasisPoints@16-22@src\LightPOS.Data\Units.cs
+       1      1     10      1       1 Units::FromBasisPoints@24-24@src\LightPOS.Data\Units.cs
+       1      1     16      1       1 Units::ToUnixMs@26-26@src\LightPOS.Data\Units.cs
+       1      1     13      1       1 Units::FromUnixMs@28-28@src\LightPOS.Data\Units.cs
+       4      1     20      1       4 HttpPaymentGateway::new@31-34@src\LightPOS.Infrastructure\Payments\HttpPaymentGateway.cs
+      20      3    170      2      20 HttpPaymentGateway::ChargeAsync@36-55@src\LightPOS.Infrastructure\Payments\HttpPaymentGateway.cs
+      23      5    162      3      26 HttpPaymentGateway::QueryStatusAsync@57-82@src\LightPOS.Infrastructure\Payments\HttpPaymentGateway.cs
+      17      5    134      2      18 HttpPaymentGateway::ReadAsync@84-101@src\LightPOS.Infrastructure\Payments\HttpPaymentGateway.cs
+      14      1    130      2      14 SimulatedPaymentGateway::ChargeAsync@32-45@src\LightPOS.Infrastructure\Payments\SimulatedPaymentGateway.cs
+      10      1     98      2      10 FileReceiptPrinter::PrintAsync@27-36@src\LightPOS.Infrastructure\Receipts\FileReceiptPrinter.cs
+      22      4    241      1      23 FileReceiptPrinter::Render@39-61@src\LightPOS.Infrastructure\Receipts\FileReceiptPrinter.cs
+       5      1     56      3       5 FileReceiptPrinter::Row@63-67@src\LightPOS.Infrastructure\Receipts\FileReceiptPrinter.cs
+       7      1     49      1       7 Pbkdf2PasswordHasher::Hash@27-33@src\LightPOS.Infrastructure\Security\Pbkdf2PasswordHasher.cs
+      18      4    131      2      19 Pbkdf2PasswordHasher::Verify@35-53@src\LightPOS.Infrastructure\Security\Pbkdf2PasswordHasher.cs
+       7      4     77      4       7 Pbkdf2PasswordHasher::VerifyPbkdf2@55-61@src\LightPOS.Infrastructure\Security\Pbkdf2PasswordHasher.cs
+       7      2     52      3       7 Pbkdf2PasswordHasher::VerifyLegacy@63-69@src\LightPOS.Infrastructure\Security\Pbkdf2PasswordHasher.cs
+       2      1     43      4       2 Pbkdf2PasswordHasher::Derive@71-72@src\LightPOS.Infrastructure\Security\Pbkdf2PasswordHasher.cs
+       5      1     21      1       5 catch@22-26@src\LightPOS.Migrator\Program.cs
+       6      1     28      1       6 when@27-32@src\LightPOS.Migrator\Program.cs
+      18      6    202      1      22 ImportAsync@34-55@src\LightPOS.Migrator\Program.cs
+      18      4    214      1      18 InspectAsync@57-74@src\LightPOS.Migrator\Program.cs
+       6      1     26      0       6 Usage@79-84@src\LightPOS.Migrator\Program.cs
+       7      4     98      1       7 ParseArguments@86-92@src\LightPOS.Migrator\Program.cs
+      18      6    105      0      18 if@8-25@src\LightPOS.PaymentMock\Program.cs
+      33      8    299      5      39 PaymentEndpoints::CreateAsync@88-126@src\LightPOS.PaymentMock\Program.cs
+       2      2     37      2       2 PaymentEndpoints::Get@128-129@src\LightPOS.PaymentMock\Program.cs
+       7      1    127      3       7 PaymentEndpoints::Decide@131-137@src\LightPOS.PaymentMock\Program.cs
+       7      1      9      0     153 *global*@0-152@src\LightPOS.PaymentMock\Program.cs
+      11      6    117      1      11 PaymentEndpoints::Validate@139-149@src\LightPOS.PaymentMock\Program.cs
+      13      1    147      3      13 ProductEditorPresenter::ProductEditorPresenter@19-31@src\LightPOS.Presentation\EditorPresenters.cs
+      11      2     87      0      12 ProductEditorPresenter::LoadCategoriesAsync@33-44@src\LightPOS.Presentation\EditorPresenters.cs
+       5      3     46      1       5 ProductEditorPresenter::CheckPrice@46-50@src\LightPOS.Presentation\EditorPresenters.cs
+       5      1     24      0      28 ProductEditorPresenter::SaveAsync@52-79@src\LightPOS.Presentation\EditorPresenters.cs
+       5      1     27      1       5 ProductEditorPresenter::if@56-60@src\LightPOS.Presentation\EditorPresenters.cs
+       5      2     41      1       5 ProductEditorPresenter::if@73-77@src\LightPOS.Presentation\EditorPresenters.cs
+       2      1      7      0       2 ProductEditorPresenter::ShowSaved@80-81@src\LightPOS.Presentation\EditorPresenters.cs
+       5      1     40      2       5 CategoryEditorPresenter::CategoryEditorPresenter@89-93@src\LightPOS.Presentation\EditorPresenters.cs
+       7      1     40      2       7 CategoryEditorPresenter::TaxRate@95-101@src\LightPOS.Presentation\EditorPresenters.cs
+      22      3     31      0     242 *global*@0-241@src\LightPOS.Presentation\EditorPresenters.cs
+       4      1     41      0      10 CategoryEditorPresenter::SaveAsync@103-112@src\LightPOS.Presentation\EditorPresenters.cs
+       5      1     23      1       5 CategoryEditorPresenter::if@106-110@src\LightPOS.Presentation\EditorPresenters.cs
+       2      1      7      0       2 CategoryEditorPresenter::ShowSaved@114-115@src\LightPOS.Presentation\EditorPresenters.cs
+      12      1     90      3      12 SelectUserPresenter::SelectUserPresenter@124-135@src\LightPOS.Presentation\EditorPresenters.cs
+      11      2     83      0      12 SelectUserPresenter::LoadAsync@139-150@src\LightPOS.Presentation\EditorPresenters.cs
+      11      3    128      5      11 UserEditorPresenter::UserEditorPresenter@166-176@src\LightPOS.Presentation\EditorPresenters.cs
+      27     11    215      0      28 UserEditorPresenter::LoadAsync@181-208@src\LightPOS.Presentation\EditorPresenters.cs
+       9      2    111      0      15 UserEditorPresenter::SaveAsync@210-224@src\LightPOS.Presentation\EditorPresenters.cs
+       5      1     23      1       5 UserEditorPresenter::if@218-222@src\LightPOS.Presentation\EditorPresenters.cs
+       2      1      5      0       2 UserEditorPresenter::Close@225-226@src\LightPOS.Presentation\EditorPresenters.cs
+       4      2     22      0      11 UserEditorPresenter::DeactivateAsync@228-238@src\LightPOS.Presentation\EditorPresenters.cs
+       5      1     23      1       5 UserEditorPresenter::UserEditorPresenter::DeactivateAsync.if@232-236@src\LightPOS.Presentation\EditorPresenters.cs
+       2      1      5      0       2 UserEditorPresenter::UserEditorPresenter::DeactivateAsync.Close@239-240@src\LightPOS.Presentation\EditorPresenters.cs
+      10      1     85      5      10 LoginPresenter::LoginPresenter@14-23@src\LightPOS.Presentation\LoginPresenters.cs
+      11      3     65      0      13 LoginPresenter::LoadAsync@25-37@src\LightPOS.Presentation\LoginPresenters.cs
+       4      1     42      1      15 LoginPresenter::SignInAsync@39-53@src\LightPOS.Presentation\LoginPresenters.cs
+       8      3     64      1       8 LoginPresenter::while@44-51@src\LightPOS.Presentation\LoginPresenters.cs
+       3      1      7      1       3 LoginPresenter::ConfigureAwait@62-64@src\LightPOS.Presentation\LoginPresenters.cs
+       6      1     55      0       6 LoginPresenter::ShowUsersAsync@66-71@src\LightPOS.Presentation\LoginPresenters.cs
+       9      1    155      3       9 MainMenuPresenter::MainMenuPresenter@80-88@src\LightPOS.Presentation\LoginPresenters.cs
+      12      2     71      0      13 MainMenuPresenter::LoadAsync@90-102@src\LightPOS.Presentation\LoginPresenters.cs
+      14      2    207      3      14 ManagementPresenter::ManagementPresenter@110-123@src\LightPOS.Presentation\LoginPresenters.cs
+       5      3     42      1       5 ManagementPresenter::CanManageAnything@125-129@src\LightPOS.Presentation\LoginPresenters.cs
+      14      2     85      0      16 ManagementPresenter::LoadAsync@131-146@src\LightPOS.Presentation\LoginPresenters.cs
+       6      1     24      1       6 Presenter::Presenter@12-17@src\LightPOS.Presentation\Presenter.cs
+       8      1     74      3       8 Presenter::On@24-31@src\LightPOS.Presentation\Presenter.cs
+       8      1     89      3       8 Presenter::On<T>@33-40@src\LightPOS.Presentation\Presenter.cs
+      14      2     47      1      14 Presenter::RunExclusiveAsync@43-56@src\LightPOS.Presentation\Presenter.cs
+       6      1     34      2       6 Presenter::OnClosed@58-63@src\LightPOS.Presentation\Presenter.cs
+       5      1     26      1       5 CurrentUserSession::SignIn@71-75@src\LightPOS.Presentation\Presenter.cs
+       1      1      8      0       1 CurrentUserSession::SignOut@77-77@src\LightPOS.Presentation\Presenter.cs
+      11      1    156      5      11 PointOfSalePresenter::PointOfSalePresenter@23-33@src\LightPOS.Presentation\SalePresenters.cs
+      18      4    172      0      20 PointOfSalePresenter::LoadAsync@37-56@src\LightPOS.Presentation\SalePresenters.cs
+       6      2     34      1       6 PointOfSalePresenter::Add@58-63@src\LightPOS.Presentation\SalePresenters.cs
+       8      3     66      1       8 PointOfSalePresenter::Reduce@65-72@src\LightPOS.Presentation\SalePresenters.cs
+       5      2     21      0      33 PointOfSalePresenter::PayAsync@74-106@src\LightPOS.Presentation\SalePresenters.cs
+       5      2     44      1       5 PointOfSalePresenter::if@84-88@src\LightPOS.Presentation\SalePresenters.cs
+       5      1     23      1       6 PointOfSalePresenter::if@99-104@src\LightPOS.Presentation\SalePresenters.cs
+       4      2     20      1       4 PointOfSalePresenter::ShowMessage@110-113@src\LightPOS.Presentation\SalePresenters.cs
+       4      1     77      0       4 PointOfSalePresenter::Refresh@115-118@src\LightPOS.Presentation\SalePresenters.cs
+       1      1     17      1       1 PointOfSalePresenter::Money@120-120@src\LightPOS.Presentation\SalePresenters.cs
+      12      1     91      3      12 PaymentPickerPresenter::PaymentPickerPresenter@128-139@src\LightPOS.Presentation\SalePresenters.cs
+       9      1    124      3       9 CashPaymentPresenter::CashPaymentPresenter@154-162@src\LightPOS.Presentation\SalePresenters.cs
+      17      3     90      1      19 CashPaymentPresenter::Check@166-184@src\LightPOS.Presentation\SalePresenters.cs
+       6      2     23      0       6 CashPaymentPresenter::Confirm@186-191@src\LightPOS.Presentation\SalePresenters.cs
+       2      1     25      2       2 MoneyText::Format@17-18@src\LightPOS.Presentation\Views.cs
+86 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+     12       1.0     1.0       17.0         1     LightPOS\Composition\DatabaseStartup.cs
+     36      12.5     2.0       70.0         2     LightPOS\Composition\ErrorReporting.cs
+     84      15.0     2.3      147.3         3     LightPOS\Composition\SelfTest.cs
+     62      21.5     3.5      171.5         2     LightPOS\Composition\ServiceRegistration.cs
+     46       1.8     1.1       34.5        16     LightPOS\Composition\WinFormsNavigator.cs
+     32       5.2     1.0       21.5         4     LightPOS\Controls\DrawHandler\IListBoxDrawHandler.cs
+     51       9.7     2.0       76.3         3     LightPOS\Controls\DrawHandler\ProductListBoxDrawHandler.cs
+    280     223.0    17.0     1683.0         1     LightPOS\Controls\StackBlur\StackBlur.cs
+    172       7.4     1.4       35.9        18     LightPOS\Controls\CurrencyButton.cs
+     23       5.0     1.3       22.3         3     LightPOS\Controls\ListBoxNoFlicker.cs
+     13       5.0     1.0       17.0         1     LightPOS\Controls\ModernProductButton.cs
+     29       7.3     1.0       38.3         3     LightPOS\Controls\ModernTabDrawHandler.cs
+    256       7.4     1.8       46.6        19     LightPOS\Controls\NickCustomTabControl.cs
+    164      15.0     1.8      108.6         9     LightPOS\Controls\OuterShadowPanel.cs
+     17       0.0     0.0        0.0         0     LightPOS\Controls\PercentageUpDown.cs
+    136      11.2     2.8       53.9         8     LightPOS\Controls\PriceKeypadControl.cs
+    116      12.3     3.0       83.0         7     LightPOS\Controls\SimpleSelectionControl.cs
+     37      30.0    10.0      171.0         1     LightPOS\Controls\TextBoxEx.cs
+     45      25.0     7.0      233.0         1     LightPOS\Controls\UserPanel.cs
+     75       8.3     1.7       68.3         6     LightPOS\CurrencyImpl\MoneyCurrencyForm.cs
+     44       4.7     1.5       37.2         6     LightPOS\Forms\POS\CurrencyPickerForm.cs
+    103       8.9     2.1       62.2         8     LightPOS\Forms\POS\PointOfSaleForm.cs
+     57       4.3     1.6       31.3         7     LightPOS\Forms\Products\ModifyCategoryForm.cs
+    101       6.2     2.2       46.6        12     LightPOS\Forms\Products\ModifyProductForm.cs
+     99       7.0     2.3       40.5        10     LightPOS\Forms\Users\ModifyUserForm.cs
+    100      25.7     3.7      154.3         3     LightPOS\Forms\Users\SecureUserLoginForm.cs
+     58       6.3     1.8       36.7         6     LightPOS\Forms\Users\SelectUserForm.cs
+     65       5.1     1.9       29.0         9     LightPOS\Forms\Users\UserLoginForm.cs
+     37       2.1     1.6       20.4         8     LightPOS\Forms\MainMenuForm.cs
+     47       3.2     1.8       24.5         8     LightPOS\Forms\ManagementForm.cs
+     38       5.6     1.6       23.4         5     LightPOS\Forms\TemplateForm.cs
+     13       0.0     0.0        0.0         0     LightPOS\Properties\AssemblyInfo.cs
+    124       8.0     1.8       40.0        12     LightPOS\Translation\TranslationHelper.cs
+     41       4.5     1.3       33.3         6     LightPOS\Utils\EaseAnimation.cs
+     57       8.0     2.2       69.8         5     LightPOS\Utils\EnumUtils.cs
+     57       9.8     2.2       63.8         4     LightPOS\Utils\Extensions.cs
+    171      16.3     1.3      119.7         6     LightPOS\Utils\FrontendExtensions.cs
+    350      20.7     1.6       93.2        16     LightPOS\Utils\GraphicsExtensions.cs
+     45      26.0     2.0      250.0         1     LightPOS\Program.cs
+     40       0.0     0.0        0.0         0     src\LightPOS.Core\Abstractions\Infrastructure.cs
+     48       0.0     0.0        0.0         0     src\LightPOS.Core\Abstractions\Repositories.cs
+    101      14.0     5.5      150.3         6     src\LightPOS.Core\Application\AuthenticationService.cs
+    128      10.6     3.4      140.1        11     src\LightPOS.Core\Application\CatalogService.cs
+     36       1.0     1.0       12.5         6     src\LightPOS.Core\Application\Result.cs
+     70       8.8     2.5       96.5         6     src\LightPOS.Core\Application\SaleService.cs
+     22       6.5     3.0       81.0         2     src\LightPOS.Core\Application\ServiceSupport.cs
+     21       6.5     3.5       56.0         2     src\LightPOS.Core\Application\SignInThrottle.cs
+    118       9.5     4.3      125.5        11     src\LightPOS.Core\Application\UserService.cs
+     19       0.0     0.0        0.0         0     src\LightPOS.Core\Domain\AuditEntry.cs
+     18      11.0     3.0       87.0         1     src\LightPOS.Core\Domain\Category.cs
+     17       0.0     0.0        0.0         0     src\LightPOS.Core\Domain\Permissions.cs
+     24      14.0     3.0      109.0         1     src\LightPOS.Core\Domain\Product.cs
+     10       5.0     3.0       42.0         1     src\LightPOS.Core\Domain\SignInAttempts.cs
+     26       2.3     1.1       24.3         7     src\LightPOS.Core\Domain\User.cs
+     16       3.7     1.0       30.0         3     src\LightPOS.Core\Pricing\PriceCalculator.cs
+     45       7.7     3.0       78.7         3     src\LightPOS.Core\Pricing\PriceParser.cs
+     34       4.0     1.4       40.8         5     src\LightPOS.Core\Sales\Cart.cs
+     22       6.5     1.5       48.5         2     src\LightPOS.Core\Sales\Payment.cs
+     52       8.0     1.8       72.5         4     src\LightPOS.Core\Sales\Sale.cs
+     83       0.0     0.0        0.0         0     src\LightPOS.Data\Entities\Entities.cs
+    305      13.2     2.7      125.4        25     src\LightPOS.Data\Legacy\LegacyImporter.cs
+    190      91.5     1.0      705.0         2     src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs
+     68      30.5     1.0      205.0         2     src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs
+     28      10.5     1.0       63.0         2     src\LightPOS.Data\Migrations\20261216080049_SignInThrottle.cs
+    280     269.0     1.0     1641.0         1     src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs
+     69       7.3     1.2       63.5        10     src\LightPOS.Data\Repositories\Mapping.cs
+    140       5.0     1.7       58.1        23     src\LightPOS.Data\Repositories\Repositories.cs
+     16       5.0     1.5       37.5         2     src\LightPOS.Data\DatabaseLocation.cs
+     22      14.0     1.0      133.0         1     src\LightPOS.Data\DataServiceCollectionExtensions.cs
+      8       2.0     1.0       26.0         1     src\LightPOS.Data\DesignTimeDbContextFactory.cs
+     72      10.7     2.8       50.0         6     src\LightPOS.Data\EfUnitOfWork.cs
+     85      71.0     1.0      722.0         1     src\LightPOS.Data\LightPosDbContext.cs
+     22       3.0     1.3       23.8         6     src\LightPOS.Data\Units.cs
+     82      16.0     3.5      121.5         4     src\LightPOS.Infrastructure\Payments\HttpPaymentGateway.cs
+     33      14.0     1.0      130.0         1     src\LightPOS.Infrastructure\Payments\SimulatedPaymentGateway.cs
+     53      12.3     2.0      131.7         3     src\LightPOS.Infrastructure\Receipts\FileReceiptPrinter.cs
+     54       8.2     2.4       70.4         5     src\LightPOS.Infrastructure\Security\Pbkdf2PasswordHasher.cs
+      6       0.0     0.0        0.0         0     src\LightPOS.Infrastructure\SystemClock.cs
+     78      10.0     2.8       98.2         6     src\LightPOS.Migrator\Program.cs
+    130      13.0     4.0      115.7         6     src\LightPOS.PaymentMock\Program.cs
+    198       7.8     1.9       55.0        23     src\LightPOS.Presentation\EditorPresenters.cs
+    125       8.7     1.8       79.8        11     src\LightPOS.Presentation\LoginPresenters.cs
+     26       0.0     0.0        0.0         0     src\LightPOS.Presentation\Navigation.cs
+     60       6.9     1.1       43.1         7     src\LightPOS.Presentation\Presenter.cs
+    156       7.9     1.9       68.4        14     src\LightPOS.Presentation\SalePresenters.cs
+    136       2.0     1.0       25.0         1     src\LightPOS.Presentation\Views.cs
+
+===========================================================================================================
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+     223     17   1683      2     279 StackBlur::Process@92-370@LightPOS\Controls\StackBlur\StackBlur.cs
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+      6685      10.1     2.1       78.8      474            1      0.00    0.05
+Duplicates
+===================================
+Duplicate block:
+--------------------------
+LightPOS\Controls\StackBlur\StackBlur.cs:140 ~ 166
+LightPOS\Controls\StackBlur\StackBlur.cs:259 ~ 284
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+LightPOS\Forms\MainMenuForm.cs:7 ~ 35
+LightPOS\Forms\ManagementForm.cs:2 ~ 26
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Legacy\LegacyImporter.cs:181 ~ 186
+src\LightPOS.Data\Legacy\LegacyImporter.cs:196 ~ 201
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:1 ~ 17
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:1 ~ 17
+src\LightPOS.Data\Migrations\20261216080049_SignInThrottle.cs:1 ~ 17
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:1 ~ 20
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:1 ~ 20
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:13 ~ 19
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:28 ~ 34
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:45 ~ 51
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:90 ~ 96
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:13 ~ 19
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:13 ~ 19
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:28 ~ 34
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:45 ~ 51
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:13 ~ 19
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:68 ~ 75
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:120 ~ 127
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:29 ~ 36
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:13 ~ 20
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:45 ~ 52
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:13 ~ 20
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:120 ~ 127
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:29 ~ 36
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:45 ~ 52
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:13 ~ 20
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:65 ~ 74
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:87 ~ 96
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:117 ~ 126
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:26 ~ 35
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:65 ~ 75
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:117 ~ 127
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:26 ~ 36
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:117 ~ 127
+src\LightPOS.Data\Migrations\20261215212821_LegacyImport.cs:26 ~ 36
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:63 ~ 75
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:115 ~ 127
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:65 ~ 74
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:87 ~ 96
+src\LightPOS.Data\Migrations\20261215212257_InitialSchema.cs:117 ~ 126
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:17 ~ 25
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:47 ~ 55
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:69 ~ 77
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:99 ~ 107
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:133 ~ 141
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:168 ~ 176
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:221 ~ 229
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:291 ~ 299
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:69 ~ 80
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:168 ~ 179
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:291 ~ 302
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:17 ~ 30
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:47 ~ 60
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:133 ~ 146
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:221 ~ 234
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:17 ~ 30
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:47 ~ 60
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:221 ~ 234
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:22 ~ 30
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:52 ~ 60
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:138 ~ 146
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:146 ~ 154
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:226 ~ 234
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:240 ~ 248
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:22 ~ 30
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:52 ~ 60
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:146 ~ 154
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:226 ~ 234
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:240 ~ 248
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:46 ~ 55
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:68 ~ 77
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:98 ~ 107
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:132 ~ 141
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:167 ~ 176
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:220 ~ 229
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:290 ~ 299
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:68 ~ 80
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:167 ~ 179
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:290 ~ 302
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:46 ~ 60
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:132 ~ 146
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:220 ~ 234
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:65 ~ 80
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:287 ~ 302
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:67 ~ 80
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:166 ~ 179
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:289 ~ 302
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Duplicate block:
+--------------------------
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:68 ~ 78
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:167 ~ 177
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:220 ~ 230
+src\LightPOS.Data\Migrations\LightPosDbContextModelSnapshot.cs:290 ~ 300
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Total duplicate rate: 3.65%
+Total unique rate: 95.94%

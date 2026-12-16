@@ -1,0 +1,7 @@
+# dotnet test --project tests/LightPOS.UnitTests -c Release --no-build --coverlet --coverlet-include [LightPOS.Core]* --coverlet-include [LightPOS.Presentation]* --coverlet-include [LightPOS.Infrastructure]* --coverlet-output-format cobertura
+# 2026-12-16T09:15:13Z, commit 62946a6; coverlet.MTP 10.1.1; unit tests only
+assembly | line rate | branch rate
+LightPOS.Core | 98.9 % | 89.2 %
+LightPOS.Infrastructure | 60.9 % | 61.4 %
+LightPOS.Presentation | 75.4 % | 66.7 %
+total | 85.4 % | 81.9 %
