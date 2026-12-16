@@ -224,10 +224,14 @@ Notes:
 
 ## Phase 9: CI and releases
 
-- [ ] 1. `ci.yml` with `test-linux`, `test-windows`, `security`, `containers`
+- [x] 1. `ci.yml` with `test-linux`, `test-windows`, `security`, `containers`
 - [ ] 2. `release` job: single-file `.exe` and ZIP, self-test, checksums
 - [ ] 3. Branch protection requested from the owner
 - [ ] Acceptance: the merge publishes a release, the owner starts both assets
+
+Notes:
+
+- Step 1 (2026-12-16): `test-linux` restores, format-checks, builds and tests the platform-neutral projects through the solution filter `LightPOS.Linux.slnf`, with a coverage gate: line coverage of `LightPOS.Core` at least 95 % (coverlet.MTP 10.1.1, MIT; measured 98.9 % lines, 89.2 % branches when the gate was set; a run with the threshold at 100 failed with exit code 14, so the gate does stop the build). `test-windows` builds and tests the whole solution, checks its format and starts the application. Deviation from the plan's table: the format check runs in both jobs, because the WinForms projects can only be loaded on Windows. `security` runs the vulnerable-package check on Linux, restoring the Windows projects with `EnableWindowsTargeting`. `containers` is unchanged from phase 8.
 
 ## Phase 10: Evaluation and documentation
 

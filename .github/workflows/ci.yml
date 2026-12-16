@@ -11,8 +11,13 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
 jobs:
   test-linux:
+    # The platform-neutral projects (LightPOS.Linux.slnf); the WinForms projects need Windows.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,16 +27,32 @@ jobs:
         with:
           global-json-file: global.json
 
-      # The platform-neutral projects only; the WinForms projects need Windows.
       - name: Restore
-        run: |
-          dotnet restore tests/LightPOS.UnitTests --locked-mode
-          dotnet restore tests/LightPOS.IntegrationTests --locked-mode
+        run: dotnet restore LightPOS.Linux.slnf --locked-mode
 
-      - name: Test
-        run: |
-          dotnet test --project tests/LightPOS.UnitTests -c Release
-          dotnet test --project tests/LightPOS.IntegrationTests -c Release
+      - name: Format
+        run: dotnet format LightPOS.Linux.slnf --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build LightPOS.Linux.slnf -c Release --no-restore
+
+      # Core holds the business rules; its line coverage must stay at 95 % or more.
+      - name: Unit tests and coverage gate
+        run: >
+          dotnet test --project tests/LightPOS.UnitTests -c Release --no-build
+          --results-directory artifacts/coverage
+          --coverlet --coverlet-include "[LightPOS.Core]*" --coverlet-output-format cobertura
+          --coverlet-threshold 95 --coverlet-threshold-type line --coverlet-threshold-stat total
+
+      - name: Integration tests
+        run: dotnet test --project tests/LightPOS.IntegrationTests -c Release --no-build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: coverage
+          path: artifacts/coverage/*.xml
+          if-no-files-found: warn
 
   test-windows:
     runs-on: windows-latest
@@ -46,18 +67,12 @@ jobs:
       - name: Restore
         run: dotnet restore LightPOS.sln --locked-mode
 
+      # The whole solution, so that the WinForms projects are checked too.
       - name: Format
         run: dotnet format LightPOS.sln --verify-no-changes --no-restore
 
       - name: Build
         run: dotnet build LightPOS.sln -c Release --no-restore
-
-      - name: Vulnerable packages
-        shell: pwsh
-        run: |
-          $out = dotnet list LightPOS.sln package --vulnerable --include-transitive 2>&1
-          $out
-          if ($LASTEXITCODE -ne 0 -or ($out -match 'has the following vulnerable packages')) { exit 1 }
 
       - name: Test
         run: dotnet test --solution LightPOS.sln -c Release --no-build
@@ -65,6 +80,27 @@ jobs:
       - name: Start check
         shell: pwsh
         run: ./scripts/smoke-start.ps1
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      # EnableWindowsTargeting lets Linux restore the net10.0-windows projects; nothing is built.
+      - name: Restore
+        run: dotnet restore LightPOS.sln --locked-mode -p:EnableWindowsTargeting=true
+
+      - name: Vulnerable packages
+        shell: pwsh
+        run: |
+          $out = dotnet list LightPOS.sln package --vulnerable --include-transitive 2>&1
+          $out
+          if ($LASTEXITCODE -ne 0 -or ($out -match 'has the following vulnerable packages')) { exit 1 }
 
   containers:
     # The acceptance commands of docker-compose.yml on a clean checkout: the payment terminal image
