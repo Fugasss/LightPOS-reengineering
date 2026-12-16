@@ -194,8 +194,8 @@ Notes:
 - [x] 4. Minimum password length in the service
 - [x] 5. A test for every permission
 - [x] 6. Dependabot and CodeQL
-- [ ] 7. `docs/threat-model.md`
-- [ ] Acceptance: S1 to S7 closed in `docs/FINDINGS.md`
+- [x] 7. `docs/threat-model.md`
+- [x] Acceptance: S1 to S7 closed in `docs/FINDINGS.md`
 
 Notes:
 
@@ -203,6 +203,8 @@ Notes:
 - Step 4 (2026-12-16): `UserService` refuses passwords shorter than 15 or longer than 128 characters when a user is created (first administrator included) or a password is changed. 15 follows the OWASP Authentication Cheat Sheet for passwords without a second factor, 128 is above its minimum of 64 for the maximum (`docs/evidence/phase7/owasp-password-length.txt`). Signing in does not check the length, so imported users with shorter legacy passwords can still sign in and are asked for nothing; the threat model lists this. Tests that created users with the two-letter password `pw` now use a 15-character one; they test other rules, not the length.
 - Step 5 (2026-12-16): `PermissionTests` runs every service operation that needs a permission (13) three ways: with only that permission (allowed), with every other permission (refused, nothing stored, charged or printed) and signed out (refused). Writing it found S8: `CreateUser` or `ModifyUser` alone was enough to hand out every permission, own account included. The tests failed first (`docs/evidence/phase7/s8-failing-tests.txt`); `UserService` now refuses permissions the actor does not hold and any change of one's own permissions. `LastAdministrator_CannotLoseUserManagement` reached the last-administrator rule through a self-edit, which is now refused earlier; it now reaches it through a user with `ModifyUser` only, the path that remains.
 - Step 6 (2026-12-16): `.github/dependabot.yml` asks for weekly update pull requests for NuGet (central versions, one directory) and the pinned actions. `.github/workflows/codeql.yml` runs CodeQL for C# with the `security-and-quality` queries on pushes to `master`, pull requests and weekly; build mode `none` lets it read the WinForms sources on Linux. The action is pinned to the commit of v4.39.7. Only files were added: Dependabot alerts and security updates are repository settings, which the owner switches on (CLAUDE.md asks before changing settings).
+- Step 7 (2026-12-16): `docs/threat-model.md`, one page: trust boundaries as a Mermaid diagram, assets, threats with their answer and test, and the limits; first among them, whoever controls the Windows account controls the database, receipts, logs and the audit log. The S1 and S2 tests had gone with the legacy backend, so `ArchitectureTests.Application_LoadsNoPluginsAndUsesNoBinaryFormatter` now checks that no assembly of the application references MEF or uses `BinaryFormatter`, down to method bodies.
+- Acceptance (2026-12-16): S1 to S8 are fixed in `docs/FINDINGS.md`, each with the tests named; 336 tests pass, format check clean.
 
 ## Phase 8: Containers
 

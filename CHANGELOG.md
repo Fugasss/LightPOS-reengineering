@@ -11,6 +11,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Added
 
+- `docs/threat-model.md`: what is protected, from whom, and where the protection ends.
+- A test that no part of the application uses MEF plug-in loading or `BinaryFormatter` (S1, S2).
 - `.github/dependabot.yml` (weekly NuGet and GitHub Actions updates) and
   `.github/workflows/codeql.yml` (CodeQL code scanning of the C# sources).
 - `.githooks/commit-msg`: rejects commit messages that contain co-author trailers,
