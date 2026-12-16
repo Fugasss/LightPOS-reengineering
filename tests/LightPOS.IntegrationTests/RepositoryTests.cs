@@ -51,6 +51,24 @@ public sealed class RepositoryTests
     }
 
     [Fact]
+    public async Task ProductFoundByBarcode_InANewScope_HasItsCategoryAndCanBePriced()
+    {
+        // F10: the legacy lookup by barcode did not load the category, and pricing the result threw.
+        await using var db = await TestDatabase.CreateAsync(Ct);
+        await using var app = AppHarness.Build(db, new TestCurrentUser());
+        await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "correct-horse-1", Ct));
+        await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("Admin", "correct-horse-1", Ct));
+        var drinks = await app.InScopeAsync<CatalogService, Result<Category>>(s => s.CreateCategoryAsync("Drinks", 0.23m, Ct));
+        await app.InScopeAsync<CatalogService, Result<Product>>(s => s.CreateProductAsync("111", "Water", 1.50m, drinks.Value.Id, Ct));
+
+        await using var scope = app.CreateAsyncScope();
+        var found = await scope.ServiceProvider.GetRequiredService<IProductRepository>().FindByBarcodeAsync(" 111 ", Ct);
+
+        Assert.Equal(("Drinks", 0.23m), (found!.Category!.Name, found.TaxRate));
+        Assert.Equal(3.69m, LightPOS.Core.Pricing.PriceCalculator.LineTotal(found, 2));
+    }
+
+    [Fact]
     public async Task SellingAProductAgain_KeepsBothSales()
     {
         await using var db = await TestDatabase.CreateAsync(Ct);
