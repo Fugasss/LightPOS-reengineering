@@ -225,13 +225,14 @@ Notes:
 ## Phase 9: CI and releases
 
 - [x] 1. `ci.yml` with `test-linux`, `test-windows`, `security`, `containers`
-- [ ] 2. `release` job: single-file `.exe` and ZIP, self-test, checksums
+- [x] 2. `release` job: single-file `.exe` and ZIP, self-test, checksums
 - [ ] 3. Branch protection requested from the owner
 - [ ] Acceptance: the merge publishes a release, the owner starts both assets
 
 Notes:
 
 - Step 1 (2026-12-16): `test-linux` restores, format-checks, builds and tests the platform-neutral projects through the solution filter `LightPOS.Linux.slnf`, with a coverage gate: line coverage of `LightPOS.Core` at least 95 % (coverlet.MTP 10.1.1, MIT; measured 98.9 % lines, 89.2 % branches when the gate was set; a run with the threshold at 100 failed with exit code 14, so the gate does stop the build). `test-windows` builds and tests the whole solution, checks its format and starts the application. Deviation from the plan's table: the format check runs in both jobs, because the WinForms projects can only be loaded on Windows. `security` runs the vulnerable-package check on `windows-latest`, not on Linux as the plan says: on Linux the restore of the WinForms projects with `EnableWindowsTargeting` failed twice with NU1102 for `System.Diagnostics.EventLog` 10.0.16, a version that exists, while Windows restores them exactly as they are built. `containers` is unchanged from phase 8.
+- Step 2 (2026-12-16): the version is `<VersionMajorMinor>.<run_number>`, `2.0.N`, in the assemblies, the login window title and the tag `v2.0.N`. `LightPOS.exe --self-test` composes the services, migrates a temporary database, makes one MOCK card sale, writes its receipt and exits with 0; tested in `SelfTestTests`, and by hand on both published forms before the job was written (single file alone in an empty folder: exit 0; folder publish: exit 0). The `release` job needs the four check jobs, runs on pushes to `master` and skips pushes that change only `docs/` or Markdown files. It verifies the lock files with a locked restore, then publishes the single file (`PublishSingleFile`, `IncludeNativeLibrariesForSelfExtract`, embedded symbols) and the folder form into separate folders. A locked publish was not possible: publishing for `win-x64` adds runtime packs to the lock files of every referenced project, so the publish restores normally on the runner after the locked restore has checked the versions. It writes `THIRD-PARTY-NOTICES.txt` from the restored packages (43 packages, each with its declared licence), packs the ZIP with the licence, the notices and `packaging/START.txt`, self-tests the `.exe` alone in an empty folder and the unpacked ZIP, writes `SHA256SUMS.txt`, refuses to publish when an asset is missing, and creates the release with generated notes and the SmartScreen and hash note. A re-run finds the release of its version and does nothing. The workflow cancels superseded runs except on `master`, and the release job has its own concurrency group. Pull requests run the same job without the upload. No code uses `Assembly.Location`.
 
 ## Phase 10: Evaluation and documentation
 
