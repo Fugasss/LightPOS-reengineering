@@ -1,6 +1,16 @@
 <Project>
 
   <!-- Settings shared by every project in the repository. -->
+  <!-- The release version is <major.minor>.<build>: major.minor here, the build number from CI
+       (github.run_number, passed as -p:BuildNumber=...). Local builds are <major.minor>.0. The same
+       version goes into the assemblies, the login window title and the release tag. -->
+  <PropertyGroup>
+    <VersionMajorMinor>2.0</VersionMajorMinor>
+    <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+    <Version>$(VersionMajorMinor).$(BuildNumber)</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
   <PropertyGroup>
     <Deterministic>true</Deterministic>
     <!-- packages.lock.json pins the full package graph; CI restores in locked mode. -->

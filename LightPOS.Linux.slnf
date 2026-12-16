@@ -1,0 +1,15 @@
+{
+  "solution": {
+    "path": "LightPOS.sln",
+    "projects": [
+      "src\\LightPOS.Core\\LightPOS.Core.csproj",
+      "src\\LightPOS.Data\\LightPOS.Data.csproj",
+      "src\\LightPOS.Infrastructure\\LightPOS.Infrastructure.csproj",
+      "src\\LightPOS.Presentation\\LightPOS.Presentation.csproj",
+      "src\\LightPOS.Migrator\\LightPOS.Migrator.csproj",
+      "src\\LightPOS.PaymentMock\\LightPOS.PaymentMock.csproj",
+      "tests\\LightPOS.UnitTests\\LightPOS.UnitTests.csproj",
+      "tests\\LightPOS.IntegrationTests\\LightPOS.IntegrationTests.csproj"
+    ]
+  }
+}
