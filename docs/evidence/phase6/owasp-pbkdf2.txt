@@ -1,0 +1,9 @@
+# Source of the PBKDF2 iteration count of Pbkdf2PasswordHasher
+# Fetched 2026-12-16: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (HTTP 200)
+# The page shows no revision date.
+Section "PBKDF2", iteration counts:
+  PBKDF2-HMAC-SHA256: 600,000 iterations
+  PBKDF2-HMAC-SHA512: 220,000 iterations
+  PBKDF2-HMAC-SHA1: 1,400,000 iterations ("legacy only, do not select for new systems")
+Summary: "If FIPS-140 compliance is required, use PBKDF2 with a work factor of 600,000 or more and set with an internal hash function of HMAC-SHA-256."
+Salt: "A unique salt must be added to each password to prevent attackers from using precomputed lookup tables like rainbow tables."

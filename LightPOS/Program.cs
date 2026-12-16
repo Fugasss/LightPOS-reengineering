@@ -1,20 +1,19 @@
-﻿//
-// Copyright (c) NickAc. All rights reserved.
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
-//
-
+﻿//
+// Copyright (c) NickAc. All rights reserved.
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+//
+
 using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using LightPOS.Core.Application;
 using LightPOS.Data;
+using LightPOS.Presentation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using NickAc.LightPOS.Backend.Data;
-using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Composition;
 using NickAc.LightPOS.Frontend.Forms.Users;
-using CurrencyManager = NickAc.LightPOS.Backend.Currency.CurrencyManager;
 
 namespace NickAc.LightPOS.Frontend
 {
@@ -32,64 +31,24 @@ namespace NickAc.LightPOS.Frontend
             // changes the size of every control that does not set its own font.
             Application.SetHighDpiMode(HighDpiMode.DpiUnaware);
             Application.SetDefaultFont(new Font(new FontFamily("Microsoft Sans Serif"), 8.25f));
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
 
             var builder = Host.CreateApplicationBuilder();
             var databasePath = DatabaseLocation.Resolve(
                 builder.Configuration[DatabaseLocation.ConfigurationKey],
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
-            builder.Services.AddLightPos(databasePath);
+            ErrorReporting.Install(Path.Combine(Path.GetDirectoryName(databasePath)!, "logs"));
+            builder.Services.AddLightPos(databasePath, builder.Configuration);
             using var host = builder.Build();
 
-            // The legacy forms still read the payment methods from GlobalStorage; they get the
-            // ones composed in ServiceRegistration until they move to presenters (phase 6).
-            GlobalStorage.CurrencyManager = host.Services.GetRequiredService<CurrencyManager>();
-            GlobalStorage.CurrencyManager.LoadCurrencies();
-
-            //Do winforms stuff
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new UserLoginForm());
-
-            // Disposing the host disposes the payment methods it created.
-        }
-
-        public static void CreateGenericProducts()
-        {
-#if NDB
-            var catgories = new[] {"Drink", "General"};
-            var barcode = 0;
-            foreach (var prodName in catgories)
-            {
-                var cat = new Category
-                {
-                    Name = prodName,
-                    Tax = 0.23m
-                };
-                DataManager.AddCategory(cat);
-                const decimal incrementPrice = 0.1m;
-                var basePrice = 0.5m;
-                for (var i = 1; i <= 5; i++)
-                {
-                    DataManager.AddProduct(new Product
-                    {
-                        Barcode = barcode.ToString(),
-                        Category = cat,
-                        Name = $"{prodName} #{i}",
-                        Price = basePrice,
-                        UnitPrice = basePrice
-                    });
-
-                    basePrice += incrementPrice;
-                    barcode++;
-                }
-            }
-#endif
-        }
-
-        public static void InitializeDatabase()
-        {
-            DataManager.Initialize(new FileInfo("POS.db"));
-            CreateGenericProducts();
+            // One message loop on this thread; every other window is a modal dialog (A5).
+            using var scope = host.Services.CreateScope();
+            using var login = new UserLoginForm();
+            var services = scope.ServiceProvider;
+            _ = new LoginPresenter(login, services.GetRequiredService<UserService>(), services.GetRequiredService<AuthenticationService>(),
+                services.GetRequiredService<INavigator>(), services.GetRequiredService<IApplicationStartup>());
+            Application.Run(login);
         }
     }
 }

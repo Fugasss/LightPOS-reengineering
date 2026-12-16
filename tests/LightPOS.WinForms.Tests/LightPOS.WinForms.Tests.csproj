@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests of the WinForms application: every window can be created and shown, the composition
+       root resolves, and the UI helpers behave. Windows only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>LightPOS.WinForms.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\LightPOS\LightPOS.csproj" />
+    <ProjectReference Include="..\..\external\ModernUIDoneRight\ModernUIDoneRight.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -3,28 +3,35 @@
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 //
 
+#nullable enable
 using System;
 using System.Drawing;
-using NickAc.LightPOS.Backend.Utils;
-using NickAc.LightPOS.Frontend.Forms.POS;
+using System.Windows.Forms;
+using LightPOS.Presentation;
 
 namespace NickAc.LightPOS.Frontend.Forms
 {
-    public partial class MainMenuForm : TemplateForm
+    /// <summary>
+    /// The main menu (passive view of <see cref="MainMenuPresenter"/>). Closing it, with the title,
+    /// signs the user out.
+    /// </summary>
+    public partial class MainMenuForm : TemplateForm, IMainMenuView
     {
-        private const int FormPadding = 8;
-
-        #region Constructors
-
         public MainMenuForm()
         {
             InitializeComponent();
             translationHelper1.Translate(this);
         }
 
-        #endregion
+        public event EventHandler? Loaded;
 
-        #region Properties
+        public event EventHandler? SellChosen;
+
+        public event EventHandler? ManageChosen;
+
+        public event EventHandler? LogOutChosen;
+
+        public event EventHandler? Closed;
 
         public override Size MaximumSize
         {
@@ -32,21 +39,23 @@ namespace NickAc.LightPOS.Frontend.Forms
             set => base.MaximumSize = value;
         }
 
-        #endregion
+        public void ShowUserName(string userName) => Text = $"{Text} - {userName}";
 
-        private void TilePanelReborn2_Click_1(object sender, EventArgs e)
+        public void SetSellAvailable(bool available) => tilePanelReborn1.Visible = label1.Visible = available;
+
+        public void SetManageAvailable(bool available) => tilePanelReborn2.Visible = label2.Visible = available;
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            if (GlobalStorage.CurrentUser.CanOpenManagement())
-                this.HideAndStart<ManagementForm>();
+            base.OnFormClosed(e);
+            LogOutChosen?.Invoke(this, EventArgs.Empty);
+            Closed?.Invoke(this, EventArgs.Empty);
         }
 
-        private void MainMenuForm_Load(object sender, EventArgs e)
-        {
-        }
+        private void MainMenuForm_Load(object? sender, EventArgs e) => Loaded?.Invoke(this, EventArgs.Empty);
 
-        private void tilePanelReborn1_Click(object sender, EventArgs e)
-        {
-            this.HideAndRunInAnotherApplication<PointOfSaleForm>(false);
-        }
+        private void tilePanelReborn1_Click(object? sender, EventArgs e) => SellChosen?.Invoke(this, EventArgs.Empty);
+
+        private void TilePanelReborn2_Click_1(object? sender, EventArgs e) => ManageChosen?.Invoke(this, EventArgs.Empty);
     }
 }

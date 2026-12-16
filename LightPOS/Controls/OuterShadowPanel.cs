@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Utils;
+using NickAc.LightPOS.Frontend.Utils;
 using NickAc.ModernUIDoneRight.Utils;
 
 namespace NickAc.LightPOS.Frontend.Controls
@@ -107,15 +107,12 @@ namespace NickAc.LightPOS.Frontend.Controls
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            var targetGraphics = Parent?.CreateGraphics();
-            if (targetGraphics == null) return;
-            if (FrozenImage != null) return;
+            if (FrozenImage != null || Parent == null) return;
 
-            Extensions.RunInAnotherThread(() =>
-            {
-                DrawControlShadow(DisplayRectangle, Bounds, targetGraphics);
-                targetGraphics.Dispose();
-            }, false);
+            // Drawn on the UI thread: the shadow used to be drawn from a hand-made thread into the
+            // parent's graphics while the UI thread kept painting the same window.
+            using var targetGraphics = Parent.CreateGraphics();
+            DrawControlShadow(DisplayRectangle, Bounds, targetGraphics);
         }
 
 

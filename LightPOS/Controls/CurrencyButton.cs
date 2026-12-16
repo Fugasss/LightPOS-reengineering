@@ -6,9 +6,6 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Currency;
-using NickAc.LightPOS.Backend.Translation;
-using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Utils;
 using NickAc.ModernUIDoneRight.Utils;
 
@@ -18,7 +15,6 @@ namespace NickAc.LightPOS.Frontend.Controls
     {
         private const int ShadowOffset = 3;
         private const int HalfShadowOffset = ShadowOffset / 2;
-        private readonly TranslationHelper _translationHelper = new TranslationHelper();
         private int _cornerRadius = 4;
 
         private Image _frozenShadowImage;
@@ -34,7 +30,10 @@ namespace NickAc.LightPOS.Frontend.Controls
                 ControlStyles.SupportsTransparentBackColor | ControlStyles.ResizeRedraw, true);
         }
 
-        public AbstractCurrency Currency { get; set; }
+        /// <summary>The text under the image, already translated.</summary>
+        public string Caption { get; set; }
+
+        public Image ButtonImage { get; set; }
 
         public Color ButtonColor { get; set; } = SystemColors.ControlLight;
 
@@ -51,7 +50,7 @@ namespace NickAc.LightPOS.Frontend.Controls
         public int BorderPadding { get; set; } = 16;
 
         public Rectangle ButtonRectangle =>
-            Rectangle.FromLTRB(BorderPadding, BorderPadding, Right - BorderPadding, Bottom - BorderPadding);
+            Rectangle.FromLTRB(BorderPadding, BorderPadding, Width - BorderPadding, Height - BorderPadding);
 
         public Rectangle ImageRectangle =>
             Rectangle.FromLTRB(ButtonRectangle.Left, ButtonRectangle.Top + BorderPadding, ButtonRectangle.Right,
@@ -82,7 +81,7 @@ namespace NickAc.LightPOS.Frontend.Controls
         private void DrawButtonForeground(PaintEventArgs e)
         {
             var color = ControlPaint.Dark(ButtonColor);
-            if (Currency?.Name != null)
+            if (Caption != null)
                 using (var sf = new StringFormat
                 {
                     LineAlignment = StringAlignment.Center,
@@ -91,12 +90,12 @@ namespace NickAc.LightPOS.Frontend.Controls
                 {
                     using (var sb = new SolidBrush(color))
                     {
-                        e.Graphics.DrawString(_translationHelper.GetTranslation(Currency.Name), Font, sb, TextRectangle,
+                        e.Graphics.DrawString(Caption, Font, sb, TextRectangle,
                             sf);
                     }
                 }
 
-            if (Currency?.Image != null) ZoomDrawImage(e.Graphics, Currency.Image.ChangeToColor(color), ImageRectangle);
+            if (ButtonImage != null) ZoomDrawImage(e.Graphics, ButtonImage.ChangeToColor(color), ImageRectangle);
         }
 
         protected override void OnClick(EventArgs e)

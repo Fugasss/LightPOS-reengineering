@@ -83,8 +83,29 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `HttpPaymentGateway`: after a timeout it asks the terminal for the payment status instead of
   charging again.
 - `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
+- `src/LightPOS.Presentation`: presenters and view interfaces for every window (MVP, passive
+  view), tested on Linux.
+- Architecture tests: Presentation depends on Core only, and no window or control uses the data
+  layer, EF Core, HTTP or an application service, method bodies included.
 
 ### Changed
+
+- The legacy backend (`Backend`, NHibernate, FluentNHibernate, `DataManager`, `GlobalStorage`) is
+  removed. The translation resources and the UI helpers it held moved into the WinForms project;
+  the helpers that started windows on their own threads are gone, and the panel shadow is drawn on
+  the UI thread.
+- `tests/LightPOS.Legacy.Tests` became `tests/LightPOS.WinForms.Tests`: the characterisation tests
+  of the removed backend went with it (their findings are fixed and tested in Core and Data), the
+  window, composition and architecture tests stay.
+- `scripts/rollback-drill.ps1` builds the legacy application from its last commit and also checks
+  that the new application opens an imported database.
+- Every window is a passive view of a presenter and works on the new data layer and the Core
+  services. The data now lives in `%LOCALAPPDATA%\LightPOS\LightPOS.db`; an existing `POS.db` is
+  brought over with `lightpos-migrate import`.
+- The cash window has an amount field, shows the change or why the amount is refused, and
+  confirms the sale (F1). Card payments use the MOCK terminal, labelled as such.
+- All windows are modal dialogs on one UI thread instead of threads with their own message loops
+  (A5); unexpected errors show a short message and are written to `logs\errors.log`.
 
 - New code builds with nullable reference types, the recommended .NET analyzers and warnings as
   errors; high and critical NuGet advisories fail the build.
@@ -117,6 +138,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Security
 
+- Passwords are hashed with PBKDF2-HMAC-SHA256, 600,000 iterations (OWASP), a random salt per
+  password and a constant-time comparison. Imported legacy hashes work once and are replaced at the
+  next sign-in (S4).
 - The NHibernate configuration is no longer cached in `nh.config` with `BinaryFormatter`.
   A file planted in the working directory could decide which database was opened, and
   `BinaryFormatter` can run code while reading (S1).
@@ -126,6 +150,13 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Fixed
 
+- The second payment button was cut off and only partly clickable: `CurrencyButton` built its
+  rectangle from its position in the panel instead of its own size. It never showed in the legacy
+  application, which had only one payment method.
+- No sale could be completed: the cash payment always cancelled (F1). Prices typed with a comma
+  were stored a hundred times too high (F3). The delete-user item never appeared (F5). The audit
+  log stored empty product names (F6). Duplicate barcodes failed on a background thread (F8). A
+  product without a category broke the point of sale (F11).
 - The shared NHibernate session factory is no longer disposed after every database call. NHibernate 4
   ignored it; NHibernate 5 throws (A3, first part).
 

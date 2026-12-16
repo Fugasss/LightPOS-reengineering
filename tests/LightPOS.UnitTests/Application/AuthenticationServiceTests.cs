@@ -80,4 +80,16 @@ public sealed class AuthenticationServiceTests
         Assert.Equal(ErrorCode.InvalidCredentials, (await _f.Authentication.ConfirmPasswordAsync(2, "nope", Ct)).Error!.Code);
         Assert.Null(_f.CurrentUser.UserId);
     }
+
+    [Fact]
+    public async Task GetSignedInUser_ReturnsTheStoredActiveUserOnly()
+    {
+        Assert.Null(await _f.Authentication.GetSignedInUserAsync(Ct));
+
+        var actor = _f.SignInAs(Permissions.DoSale);
+        Assert.Equal(actor.Id, (await _f.Authentication.GetSignedInUserAsync(Ct))!.Id);
+
+        _f.Store.Users[0] = actor.Deactivated();
+        Assert.Null(await _f.Authentication.GetSignedInUserAsync(Ct));
+    }
 }

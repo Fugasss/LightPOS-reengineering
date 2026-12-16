@@ -5,10 +5,10 @@ re-engineered for the course SFT7303 *Software Development Management and Reengi
 The goal is a maintainable, tested and automatically released point-of-sale application,
 reached by upgrading the 2018 code in stages instead of rewriting it.
 
-**Status:** in progress. The application is still the legacy WinForms version on .NET Framework 4.8; see [CHANGELOG.md](CHANGELOG.md) for what has changed so far.
+**Status:** in progress. The WinForms application runs on .NET 10 with a new layered architecture (Core, Data, Presentation); see [CHANGELOG.md](CHANGELOG.md) for what has changed so far.
 The legacy state is tagged `v0-legacy-baseline`.
 
-This application is not for real sales. Card payments and receipt printing will be simulated and labelled as mocks.
+This application is not for real sales. Card payments and receipt printing are simulated and labelled as mocks.
 
 ## Key changes
 
@@ -19,11 +19,12 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 | Platform | .NET 10 (LTS) instead of .NET Framework 4.5, with no known vulnerable package. |
 | Build | A clean clone builds with one command, `dotnet build`. The UI library is part of the repository, the projects use the SDK format with central package versions and lock files, and the LibZ packaging step is gone. |
 | Quality | The baseline is measured with pinned tools (`scripts/metrics.ps1`, results in `docs/evidence/baseline/summary.md`). |
-| Tests | Characterisation tests pin the behaviour of the legacy backend, including its defects, before anything is changed. They run in CI on every push. |
-| Security | The `BinaryFormatter` configuration cache is gone (S1), and payment methods are no longer loaded from any DLL in the working directory (S2). |
+| Architecture | Every window is a passive view of a presenter (MVP). Business rules and permission checks live in Core services, the windows reach nothing but their presenter, and architecture tests enforce it. The NHibernate backend, its static state and the hand-made UI threads are gone. |
+| Tests | Characterisation tests pinned the legacy behaviour before it was changed; unit, integration and window tests now run in CI on every push, the platform-neutral ones also on Linux. |
+| Security | Passwords are hashed with PBKDF2-HMAC-SHA256 (600,000 iterations); legacy hashes are upgraded at the next sign-in. The `BinaryFormatter` configuration cache is gone (S1), and payment methods are no longer loaded from any DLL in the working directory (S2). |
 | Payments | Cash and MOCK card payments (in-process simulator or the `LightPOS.PaymentMock` HTTP service), idempotent and safe on timeouts; receipts are MOCK text files. No real payment ever happens. |
-| Data | A new EF Core data layer with versioned migrations, money in integer cents and a safe import of legacy databases with a verified backup and a rehearsed rollback (`docs/rollback.md`). The forms switch to it in phase 6. |
-| Findings | All 30 findings of the analysis have a status and evidence in `docs/FINDINGS.md`; most are reproduced by a test. |
+| Data | An EF Core data layer with versioned migrations and money in integer cents, used by the whole application. Legacy databases are imported safely with a verified backup and a rehearsed rollback (`docs/rollback.md`). |
+| Findings | All 30 findings of the analysis have a status and evidence in `docs/FINDINGS.md`. Completing a sale works again: the cash window takes the amount and gives the change (F1). |
 | Development | Commit messages are checked by a `commit-msg` hook that rejects attribution trailers. Enable it with `git config core.hooksPath .githooks`. |
 
 ## Building
@@ -35,7 +36,10 @@ dotnet build LightPOS.sln -c Release
 dotnet test --solution LightPOS.sln -c Release --no-build
 ```
 
-Start `LightPOS\bin\Release\net10.0-windows\LightPOS.exe`. It creates `POS.db` in the current working directory. On the first start it asks for an administrator account.
+Start `LightPOS\bin\Release\net10.0-windows\LightPOS.exe`. It keeps its data in `%LOCALAPPDATA%\LightPOS\LightPOS.db` (`Database__Path` overrides it). On the first start it asks for an administrator account.
+
+To bring over the data of the legacy application, close it and run
+`lightpos-migrate import --legacy C:\path\to\POS.db` (in `src\LightPOS.Migrator\bin\Release\net10.0\`); see `docs/rollback.md`.
 
 ## Credits
 

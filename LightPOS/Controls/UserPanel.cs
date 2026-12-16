@@ -1,46 +1,28 @@
-﻿//
-// Copyright (c) NickAc. All rights reserved.
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
-//
-
+﻿//
+// Copyright (c) NickAc. All rights reserved.
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+//
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Translation;
-using NickAc.LightPOS.Backend.Utils;
+using LightPOS.Presentation;
 using NickAc.LightPOS.Frontend.Properties;
 using NickAc.ModernUIDoneRight.Controls;
 using NickAc.ModernUIDoneRight.Objects;
 
 namespace NickAc.LightPOS.Frontend.Controls
 {
-    public partial class UserPanel : FlowLayoutPanel
+    /// <summary>User tiles; raises <see cref="UserClick"/> with the id of the chosen user.</summary>
+    public class UserPanel : FlowLayoutPanel
     {
-        #region Fields
-
         public const int ControlPadding = 8;
 
-        #endregion
+        public event EventHandler<int> UserClick;
 
+        /// <summary>Set by the selection form's designer; what a user may do to themselves is decided by the services.</summary>
         public bool CanSelectCurrentUser { get; set; } = true;
-
-        #region Events
-
-        /// <summary>
-        ///     Called to signal to subscribers that a user was clicked
-        /// </summary>
-        public event EventHandler<UserEventArgs> UserClick;
-
-        /// <summary>
-        ///     Called to signal to subscribers that users' tiles have been created
-        /// </summary>
-        public event EventHandler UserTilesCreated;
-
-        #endregion
-
-        #region Properties
 
         public ColorScheme ColorScheme { get; set; } = DefaultColorSchemes.Blue;
 
@@ -48,74 +30,33 @@ namespace NickAc.LightPOS.Frontend.Controls
 
         public int TileSize { get; set; } = 145;
 
-        #endregion
-
-        #region Methods
-
-        public void SetupUsers(IList<User> usr)
+        public void SetupUsers(IReadOnlyList<UserTile> users)
         {
-            var helper = new TranslationHelper();
+            // Dispose from the end: disposing removes a control, and enumerating while removing
+            // skipped every second tile (F7).
+            for (var i = Controls.Count - 1; i >= 0; i--) Controls[i].Dispose();
+
             var tileSz = new Size(TileSize, TileSize);
-            var numberOfColumns = usr.Count > 0 ? Math.Min(MaxTilesPerRow, usr.Count) : MaxTilesPerRow;
-            var numberOfRows = usr.Count / numberOfColumns + (usr.Count % numberOfColumns > 0 ? 1 : 0);
-
-            this.InvokeIfRequired(() =>
+            var numberOfColumns = users.Count > 0 ? Math.Min(MaxTilesPerRow, users.Count) : MaxTilesPerRow;
+            var numberOfRows = users.Count / numberOfColumns + (users.Count % numberOfColumns > 0 ? 1 : 0);
+            Width = ControlPadding + numberOfColumns * (ControlPadding + tileSz.Width);
+            Height = ControlPadding + Math.Max(1, numberOfRows) * (ControlPadding + tileSz.Height);
+            foreach (var user in users)
             {
-                Width = ControlPadding + Math.Min(MaxTilesPerRow, numberOfColumns) * (ControlPadding + tileSz.Width);
-                Height = ControlPadding + numberOfRows * (ControlPadding + tileSz.Height);
-            });
-
-            var currentExtra = $" ({helper.GetTranslation("current_user")})";
-
-            foreach (var user in usr)
-            {
-                var rb = new TilePanelReborn
+                var tile = new TilePanelReborn
                 {
-                    Tag = user,
+                    Tag = user.Id,
                     Size = tileSz,
-                    Text = user.UserName + (GlobalStorage.CurrentUser != null
-                               ? (GlobalStorage.CurrentUser.UserId == user.UserId ? currentExtra : "")
-                               : ""),
+                    Text = user.IsActive ? user.Name : user.Name + " (inactive)",
                     Image = Resources.ic_person_white_48dp_2x,
-
                     CanBeHovered = true,
-                    BackColor = ColorScheme.PrimaryColor,
+                    BackColor = user.IsActive ? ColorScheme.PrimaryColor : SystemColors.ControlDark,
                     ForeColor = ColorScheme.ForegroundColor,
                     Flat = true
                 };
-
-                this.InvokeIfRequired(() => Controls.Add(rb));
-                rb.Click += (s, e) =>
-                {
-                    rb.InvokeIfRequired(() =>
-                    {
-                        //Invoke click
-                        if (GlobalStorage.CurrentUser != null)
-                            if (user.UserId == GlobalStorage.CurrentUser.UserId && !CanSelectCurrentUser)
-                                return;
-                        OnUserClick(user);
-                    });
-                };
+                tile.Click += (s, e) => UserClick?.Invoke(this, user.Id);
+                Controls.Add(tile);
             }
-
-            helper.Dispose();
-            OnUserTilesCreated(EventArgs.Empty);
         }
-
-        protected virtual void OnUserClick(User u)
-        {
-            var eh = UserClick;
-
-            eh?.Invoke(this, new UserEventArgs(u));
-        }
-
-        protected virtual void OnUserTilesCreated(EventArgs e)
-        {
-            var eh = UserTilesCreated;
-
-            eh?.Invoke(this, e);
-        }
-
-        #endregion
     }
 }

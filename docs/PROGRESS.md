@@ -125,7 +125,7 @@ Notes:
 - [x] 3. Configurable database location
 - [x] 4. Legacy importer
 - [x] 5. Seed the generic customer (F2) (not needed, see notes)
-- [ ] 6. Switch to the new data layer, remove NHibernate and `DataManager` (moved to phase 6, see notes)
+- [x] 6. Switch to the new data layer, remove NHibernate and `DataManager` (done in phase 6)
 - [x] 7. `docs/rollback.md`, `scripts/rollback-drill.ps1`
 - [x] Acceptance: fixture imported without loss, injected failure leaves the old database usable, drill log in `docs/evidence/`
 
@@ -158,27 +158,38 @@ Notes:
 - Steps 3, 4 and 6 in one commit (2026-12-16): the tests of the mock service go through the HTTP gateway, so they belong together. `src/LightPOS.PaymentMock`: `POST /payments`, `GET /payments/{id}` (the id is the idempotency key), `GET /health`, OpenAPI at `/openapi/v1.json`, logs with key, amount, currency, status and scenario only. The timeout scenario records the charge and answers late, as a lost reply would. `HttpPaymentGateway` cancels after its timeout and then asks for the status of the same id, never posting again. 19 new integration tests: approve, decline, timeout (resolved by a status query, one charge), error, repeated key, key reused for another amount (409), validation, unknown id, unreachable terminal; and sales through the services, both terminals and SQLite: approved card and cash payments store a complete sale, a declined one stores nothing. 48 integration tests pass.
 - Step 5 (2026-12-16): `FileReceiptPrinter` writes `receipt-<sale>-<time>.txt` with the MOCK notice in the first line, lines with quantity, unit price, tax and total, payment, change or card reference. Gate: build, 263 tests, format, vulnerable packages, start check all pass.
 
-## Phase 6: MVP
+## Phase 6: MVP (branch `phase/06-mvp`)
 
-- [ ] 1. `LightPOS.Presentation`, `INavigator`, `ICurrentUser`
-- [ ] 2.1 Product editor
-- [ ] 2.2 Point of sale
-- [ ] 2.3 Payment picker and cash payment
-- [ ] 2.4 Category editor
-- [ ] 2.5 Login and password prompt
-- [ ] 2.6 User selection and user editor (F5)
-- [ ] 2.7 Main menu and management
-- [ ] 3. F6, F7, F8 with tests
-- [ ] 4. One message loop, async calls, busy state (A5)
-- [ ] 5. Global exception handling
-- [ ] 6. Split large custom controls where it pays off
-- [ ] 7. Architecture tests (SC6) and form smoke test
-- [ ] Acceptance: no business logic in forms, manual checklist confirmed
+- [x] 1. `LightPOS.Presentation`, `INavigator`, `ICurrentUser`
+- [x] 2.1 Product editor
+- [x] 2.2 Point of sale
+- [x] 2.3 Payment picker and cash payment
+- [x] 2.4 Category editor
+- [x] 2.5 Login and password prompt
+- [x] 2.6 User selection and user editor (F5)
+- [x] 2.7 Main menu and management
+- [x] 3. F6, F7, F8 with tests
+- [x] 4. One message loop, async calls, busy state (A5)
+- [x] 5. Global exception handling
+- [x] 6. Split large custom controls where it pays off (decided against, see notes)
+- [x] 7. Architecture tests (SC6) and form smoke test
+- [x] Acceptance: no business logic in forms, manual checklist confirmed
+
+Notes:
+
+- Plan change (2026-12-16): phase 7 steps 1 and 2 (PBKDF2 hashing, legacy hashes accepted once) come first in phase 6, because the login window cannot use the new data layer without a real `IPasswordHasher`. `Pbkdf2PasswordHasher`: PBKDF2-HMAC-SHA256, 600,000 iterations from the OWASP Password Storage Cheat Sheet (`docs/evidence/phase6/owasp-pbkdf2.txt`), 16-byte random salt, format `pbkdf2-sha256$iterations$salt$hash`, `FixedTimeEquals`; legacy and weaker hashes succeed with a rehash request. An imported fixture user signs in with the legacy password and then has a PBKDF2 hash (integration test). Phase 6 also carries phase 4 step 6 (remove NHibernate, `DataManager`, `Backend`).
+- Step 1, in progress (2026-12-16): `src/LightPOS.Presentation` with `INavigator`, `IApplicationStartup`, `CurrentUserSession`, the view interfaces and presenters for every window. Not yet done: presenter tests (the plan wants them first; they are the next commit), the WinForms views, the composition, and removing `Backend`. The presenters are not used by the application yet.
+- Steps 2 to 5 (2026-12-16, after the owner reported that the cash window showed only a keypad, F1): all windows are passive views of their presenters, opened by `WinFormsNavigator` as modal dialogs on the one UI thread, each with its own DI scope (A5). The window code-behind was rewritten in one commit instead of one commit per window, because the windows share the new composition root and the switch from `POS.db` to the new database; a mixed state would have shown two databases. The cash window now has an amount field, the total, the change or the reason for refusal, and a confirm button (F1). `Program.Main` composes everything in `ServiceRegistration`; `DatabaseStartup` migrates the database before the login lists users; `ErrorReporting` shows a short message and writes details to `logs\errors.log`. The payment terminal is the simulator unless `Payments:Terminal=http` (phase 8 step 4 done early). A form smoke test creates and shows every window; a test found that the window scopes were disposed synchronously while the unit of work was only async-disposable, which would have thrown on every window close. The three legacy UI tests that pinned F1, F3/F6 and F5 through the old form code were removed; presenter tests cover the fixed behaviour. 311 tests pass; the first-run window opens on a new database (`docs/evidence/phase6/first-run-window.png`). Not done yet: removing `Backend`, NHibernate and `DataManager` (the forms still use its translation helper and UI extensions), the architecture test of step 7, step 6.
+- Owner's manual check (2026-12-16): after the switch everything worked except the cut-off card button of the payment window. A test showed that `CurrencyButton` built its rectangle from its position in the parent; fixed with that test. Captures of the payment and cash windows are in `docs/evidence/phase6/`.
+- Phase 4 step 6 (2026-12-16): `Backend`, NHibernate, FluentNHibernate, `System.Data.SQLite.Core` and `DataManager` are removed. The translation resources keep their resource name so the designers' translation helper still finds them; the window-thread helpers are deleted and the shadow panel draws on the UI thread, so the application has no hand-made thread left. The characterisation tests of the removed backend are deleted with it: the code they pinned no longer exists, and every finding they pinned (F2, F3, F4, F6, F9, F10, S1, S3, A3, ...) is fixed and tested in Core and Data. The fixture generator needed the backend too; the fixture is frozen and the README points to the last commit with the generator. The rollback drill now builds the legacy application from commit `51ccabe` in a temporary worktree and additionally starts the new application on the imported database; all checks pass (`docs/evidence/phase6/rollback-drill.log`).
+- Step 6: not done on purpose. The largest custom control, `NickCustomTabControl` (396 lines), only draws tabs and holds no rule; splitting it would change much and gain nothing for this course. `UserPanel` was rewritten in step 2.6.
+- Step 7: `PresentationDependencyTests` (Linux) and `ArchitectureTests` in `LightPOS.WinForms.Tests`, which reads the fields, signatures and method bodies of every window and control and refuses the data layer, Infrastructure, EF Core, SQLite, HTTP and the Core application services; a second test proves that the check sees a call inside a method body. The form smoke test shows every window.
+- Acceptance (2026-12-16): no business rule, data access or permission check in a window (architecture test); presenter tests for every window; 266 tests pass (`docs/evidence/phase6/tests.txt`); format check clean; the application reaches the login window (`smoke-start`). The owner ran the application by hand and reported two UI defects, both fixed. The full checklist below was given to the owner with the pull request.
 
 ## Phase 7: Security hardening
 
-- [ ] 1. PBKDF2 password hashing (S4)
-- [ ] 2. Re-hash legacy hashes after login
+- [x] 1. PBKDF2 password hashing (S4) (done in phase 6, see its notes)
+- [x] 2. Re-hash legacy hashes after login (done in phase 6)
 - [ ] 3. Persistent progressive login delay (S5)
 - [ ] 4. Minimum password length in the service
 - [ ] 5. A test for every permission

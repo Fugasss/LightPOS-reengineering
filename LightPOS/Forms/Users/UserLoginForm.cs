@@ -3,33 +3,31 @@
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 //
 
+#nullable enable
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Threading;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Data;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Translation;
-using NickAc.LightPOS.Backend.Utils;
-using NickAc.LightPOS.Frontend.Controls;
+using LightPOS.Presentation;
 
 namespace NickAc.LightPOS.Frontend.Forms.Users
 {
-    public partial class UserLoginForm : TemplateForm
+    /// <summary>The login window (passive view of <see cref="LoginPresenter"/>).</summary>
+    public partial class UserLoginForm : TemplateForm, ILoginView
     {
-        #region Constructors
-
         public UserLoginForm()
         {
             InitializeComponent();
             WindowState = FormWindowState.Maximized;
             translationHelper1.Translate(this);
+            panel1.UserClick += (s, id) => UserChosen?.Invoke(this, id);
         }
 
-        #endregion
+        public event EventHandler? Loaded;
 
-        #region Properties
+        public event EventHandler<int>? UserChosen;
+
+        public event EventHandler? Closed;
 
         public override Size MaximumSize
         {
@@ -37,121 +35,51 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
             set => base.MaximumSize = value;
         }
 
-        #endregion
-
-        #region Fields
-
-        private IList<User> _users;
-
-        #endregion
-
-        #region Methods
-
-        public void Recenter(Control c, bool horizontal = true, bool vertical = true)
+        public void ShowBusy(bool busy)
         {
-            if (c?.Parent == null) return;
-            if (horizontal)
-                c.Left = (c.Parent.ClientSize.Width - c.Width) / 2;
-            if (vertical)
-                c.Top = (c.Parent.ClientSize.Height - c.Height) / 2;
+            label1.Visible = busy;
+            panel1.Visible = !busy;
+            UseWaitCursor = busy;
+            Recenter(busy ? label1 : panel1);
         }
+
+        public void ShowUsers(IReadOnlyList<UserTile> users)
+        {
+            panel1.SetupUsers(users);
+            Recenter(panel1);
+        }
+
+        // The menu opens as a dialog owned by this window, so this window stays behind it.
+        public void HideWhileAway()
+        {
+        }
+
+        public void ShowAgain() => Activate();
 
         protected override void OnLoad(EventArgs e)
         {
-            label1.Show();
-            foreach (Control control in panel1.Controls) control.Dispose();
-            panel1.Controls.Clear();
-            Recenter(label1);
-            panel1.Hide();
             base.OnLoad(e);
-            var th = new Thread(() =>
-            {
-                InitEverything();
-
-                _users = DataManager.GetUsers();
-                panel1.SetupUsers(_users);
-            });
-            th.Start();
-            panel1.UserClick += Panel1_UserClick;
-            panel1.UserTilesCreated += Panel1_UserTilesCreated;
+            Loaded?.Invoke(this, EventArgs.Empty);
         }
 
-        private void Panel1_UserTilesCreated(object sender, EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            panel1.InvokeIfRequired(() =>
-            {
-                panel1.Show();
-                Recenter(panel1);
-            });
-            label1.InvokeIfRequired(label1.Hide);
+            base.OnFormClosed(e);
+            Closed?.Invoke(this, EventArgs.Empty);
         }
 
-        private void Panel1_UserClick(object sender, UserPanel.UserEventArgs e)
+        protected override void OnResize(EventArgs e)
         {
-            //Ignore "ghost" click if user is logged in
-            if (GlobalStorage.CurrentUser != null) return;
-            //A user was selected. We can now show a form and ask for a password
-            var usr = e.User;
-
-            var form = new SecureUserLoginForm
-            {
-                //Size = new Size((int) (Width * percentage), (int) (Height * percentage)),
-                Text = Text
-            };
-            form.LoginSucceded += Form_LoginSucceded;
-            form.SecureRequest(usr);
+            base.OnResize(e);
+            if (panel1 != null) Recenter(panel1);
+            if (label1 != null) Recenter(label1);
         }
 
-        private void Form_LoginSucceded(object sender, UserPanel.UserEventArgs e)
+        private static void Recenter(Control c)
         {
-            ((IDisposable)sender).Dispose();
-            var usr = e.User;
-            var th = new Thread(() =>
-            {
-                //Start a new application loop.
-                GlobalStorage.CurrentUser = usr;
-                //Log user login
-                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.Login, ""));
-                this.InvokeIfRequired(Hide);
-                //Run main form
-                var mainForm = new MainMenuForm();
-                Application.Run(mainForm);
-                //Log user logout
-                Extensions.RunInAnotherThread(() => DataManager.LogAction(usr, UserAction.Action.LogOut, ""));
-                GlobalStorage.CurrentUser = null;
-                this.InvokeIfRequired(Show);
-                this.InvokeIfRequired(Activate);
-                if (ModifierKeys.HasFlag(Keys.Shift))
-                    this.InvokeIfRequired(() => OnLoad(EventArgs.Empty));
-            });
-            //Setting the apartment state is needed.
-            th.SetApartmentState(ApartmentState.STA);
-            //Then we can start the thread and and hide this form
-            Hide();
-            th.Start();
+            if (c?.Parent == null) return;
+            c.Left = (c.Parent.ClientSize.Width - c.Width) / 2;
+            c.Top = (c.Parent.ClientSize.Height - c.Height) / 2;
         }
-
-        private void InitEverything()
-        {
-            Program.InitializeDatabase();
-
-            //Get the translated administrator account username
-            var adminUserName = "";
-            using (var helper = new TranslationHelper())
-            {
-                adminUserName = helper.GetTranslation("create_user_admin");
-            }
-
-            var numberOfUsers = 0;
-            numberOfUsers = DataManager.GetNumberOfUsers();
-            if (numberOfUsers < 1)
-                Application.Run(new ModifyUserForm().WithName(adminUserName).WithPermissions(UserPermission.All)
-                    .WithReadOnlyPermissions());
-            //The person might've not created a user
-            //Check if it was created
-            if (DataManager.GetNumberOfUsers() < 1) this.InvokeIfRequired(Close);
-        }
-
-        #endregion
     }
 }
