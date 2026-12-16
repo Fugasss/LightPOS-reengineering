@@ -15,6 +15,7 @@ public static class DataServiceCollectionExtensions
         services.AddScoped<EfUnitOfWork>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<EfUnitOfWork>());
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ISignInAttemptRepository, SignInAttemptRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<ISaleRepository, SaleRepository>();

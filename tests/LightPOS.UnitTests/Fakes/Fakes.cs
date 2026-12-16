@@ -35,7 +35,7 @@ internal sealed class FakePasswordHasher : IPasswordHasher
 /// The repositories and the unit of work over one in-memory store. Writes are staged and become
 /// visible on SaveChangesAsync, like a database transaction; FailNextSave simulates a failure.
 /// </summary>
-internal sealed class InMemoryStore : IUnitOfWork, IUserRepository, ICategoryRepository, IProductRepository, ISaleRepository, IAuditLog
+internal sealed class InMemoryStore : IUnitOfWork, IUserRepository, ICategoryRepository, IProductRepository, ISaleRepository, IAuditLog, ISignInAttemptRepository
 {
     private readonly List<Action> _pending = [];
     private int _nextId = 100;
@@ -49,6 +49,8 @@ internal sealed class InMemoryStore : IUnitOfWork, IUserRepository, ICategoryRep
     public List<Sale> Sales { get; } = [];
 
     public List<AuditEntry> Audit { get; } = [];
+
+    public Dictionary<string, SignInAttempts> Attempts { get; } = [];
 
     public int Saves { get; private set; }
 
@@ -86,6 +88,21 @@ internal sealed class InMemoryStore : IUnitOfWork, IUserRepository, ICategoryRep
     public Task UpdateAsync(User user, CancellationToken ct = default)
     {
         _pending.Add(() => Users[Users.FindIndex(u => u.Id == user.Id)] = user);
+        return Task.CompletedTask;
+    }
+
+    public Task<SignInAttempts?> FindAsync(string userNameKey, CancellationToken ct = default) =>
+        Task.FromResult(Attempts.GetValueOrDefault(userNameKey));
+
+    public Task SaveAsync(SignInAttempts attempts, CancellationToken ct = default)
+    {
+        _pending.Add(() => Attempts[attempts.UserNameKey] = attempts);
+        return Task.CompletedTask;
+    }
+
+    Task ISignInAttemptRepository.RemoveAsync(string userNameKey, CancellationToken ct)
+    {
+        _pending.Add(() => Attempts.Remove(userNameKey));
         return Task.CompletedTask;
     }
 

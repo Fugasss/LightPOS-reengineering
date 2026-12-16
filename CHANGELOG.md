@@ -90,6 +90,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- After three failed sign-ins for a user name, every further attempt waits, doubling from 5 s up
+  to 15 minutes. The count is stored in the database, so a restart does not reset it (S5).
 - The legacy backend (`Backend`, NHibernate, FluentNHibernate, `DataManager`, `GlobalStorage`) is
   removed. The translation resources and the UI helpers it held moved into the WinForms project;
   the helpers that started windows on their own threads are gone, and the panel shadow is drawn on

@@ -20,7 +20,9 @@ internal sealed class ServiceFixture
 
     public AuditWriter Audit => new(Store, Clock);
 
-    public AuthenticationService Authentication => new(Store, Hasher, CurrentUser, Audit, Store);
+    public SignInThrottleOptions Throttle { get; } = new();
+
+    public AuthenticationService Authentication => new(Store, Hasher, CurrentUser, Audit, Store, Store, Clock, Throttle);
 
     public UserService Users => new(Store, Hasher, Authorizer, Audit, Store);
 

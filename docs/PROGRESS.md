@@ -190,12 +190,16 @@ Notes:
 
 - [x] 1. PBKDF2 password hashing (S4) (done in phase 6, see its notes)
 - [x] 2. Re-hash legacy hashes after login (done in phase 6)
-- [ ] 3. Persistent progressive login delay (S5)
+- [x] 3. Persistent progressive login delay (S5)
 - [ ] 4. Minimum password length in the service
 - [ ] 5. A test for every permission
 - [ ] 6. Dependabot and CodeQL
 - [ ] 7. `docs/threat-model.md`
 - [ ] Acceptance: S1 to S7 closed in `docs/FINDINGS.md`
+
+Notes:
+
+- Step 3 (2026-12-16): failed sign-ins are counted per user name in the table `SignInAttempts` (migration `SignInThrottle`), also for names that do not exist, so that the wait does not reveal which names do. The first three failures are free; then the wait doubles from 5 s up to 15 minutes. A refused attempt does not check the password and does not extend the wait; it is audited as `LoginBlocked`. A success clears the count. The password prompt counts towards the same limit. Unit tests cover the sequence of waits and the separation between users; an integration test restarts the service provider on the same database file and is still refused.
 
 ## Phase 8: Containers
 

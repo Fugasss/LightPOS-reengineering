@@ -23,6 +23,16 @@ public interface IUserRepository
     Task UpdateAsync(User user, CancellationToken cancellationToken = default);
 }
 
+/// <summary>Failed sign-ins per user name; part of the unit of work like the other repositories.</summary>
+public interface ISignInAttemptRepository
+{
+    Task<SignInAttempts?> FindAsync(string userNameKey, CancellationToken cancellationToken = default);
+
+    Task SaveAsync(SignInAttempts attempts, CancellationToken cancellationToken = default);
+
+    Task RemoveAsync(string userNameKey, CancellationToken cancellationToken = default);
+}
+
 public interface ICategoryRepository
 {
     Task<IReadOnlyList<Category>> ListAsync(CancellationToken cancellationToken = default);

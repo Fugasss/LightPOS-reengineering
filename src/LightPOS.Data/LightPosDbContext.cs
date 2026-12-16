@@ -7,6 +7,8 @@ public sealed class LightPosDbContext(DbContextOptions<LightPosDbContext> option
 {
     internal DbSet<UserEntity> Users => Set<UserEntity>();
 
+    internal DbSet<SignInAttemptEntity> SignInAttempts => Set<SignInAttemptEntity>();
+
     internal DbSet<CategoryEntity> Categories => Set<CategoryEntity>();
 
     internal DbSet<ProductEntity> Products => Set<ProductEntity>();
@@ -26,6 +28,13 @@ public sealed class LightPosDbContext(DbContextOptions<LightPosDbContext> option
             user.ToTable("Users", t => t.HasCheckConstraint("CK_Users_UserName", "length(trim(UserName)) > 0"));
             user.Property(u => u.UserName).HasMaxLength(50).UseCollation("NOCASE");
             user.HasIndex(u => u.UserName).IsUnique();
+        });
+
+        modelBuilder.Entity<SignInAttemptEntity>(attempt =>
+        {
+            attempt.ToTable("SignInAttempts", t => t.HasCheckConstraint("CK_SignInAttempts_Failures", "Failures > 0"));
+            attempt.HasKey(a => a.UserNameKey);
+            attempt.Property(a => a.UserNameKey).HasMaxLength(64);
         });
 
         modelBuilder.Entity<CategoryEntity>(category =>

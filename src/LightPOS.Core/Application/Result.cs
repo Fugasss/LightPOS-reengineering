@@ -15,6 +15,7 @@ public enum ErrorCode
     InsufficientCash,
     PaymentDeclined,
     PaymentFailed,
+    TooManyAttempts,
 }
 
 public sealed record ServiceError(ErrorCode Code, string Message);
