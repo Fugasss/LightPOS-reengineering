@@ -11,6 +11,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Added
 
+- `.github/dependabot.yml` (weekly NuGet and GitHub Actions updates) and
+  `.github/workflows/codeql.yml` (CodeQL code scanning of the C# sources).
 - `.githooks/commit-msg`: rejects commit messages that contain co-author trailers,
   tool signatures or session links. Enable it once per clone with
   `git config core.hooksPath .githooks`.
