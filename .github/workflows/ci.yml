@@ -82,8 +82,10 @@ jobs:
         run: ./scripts/smoke-start.ps1
 
   security:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # On Linux, restoring the WinForms projects with EnableWindowsTargeting failed with NU1102 for
+    # System.Diagnostics.EventLog 10.0.16, a version that exists; Windows restores them as built.
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -91,9 +93,8 @@ jobs:
         with:
           global-json-file: global.json
 
-      # EnableWindowsTargeting lets Linux restore the net10.0-windows projects; nothing is built.
       - name: Restore
-        run: dotnet restore LightPOS.sln --locked-mode -p:EnableWindowsTargeting=true
+        run: dotnet restore LightPOS.sln --locked-mode
 
       - name: Vulnerable packages
         shell: pwsh
