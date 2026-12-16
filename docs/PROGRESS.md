@@ -242,7 +242,7 @@ Notes:
 - [x] 2. `docs/evaluation.md`
 - [x] 3. `docs/architecture.md`
 - [x] 4. `docs/modernization.md`
-- [ ] 5. `CHANGELOG.md`
+- [x] 5. `CHANGELOG.md`
 - [ ] 6. `docs/demo_script.md`
 - [ ] 7. `docs/DEFENSE_NOTES.md`
 - [ ] 8. `docs/report/report.md` and PDF
@@ -259,3 +259,4 @@ Notes:
 - Step 2 (2026-12-16): `docs/evaluation.md` compares the two measurements, gives SC1 to SC8 their status and evidence, and lists what got worse (size, mean complexity, three new functions above CCN 10, analyzer and InspectCode warnings) with the reason. Writing it found findings still marked "confirmed" although their code had been replaced; they now carry the status and test of the new code, and F10 got the integration test it lacked. The tests and coverage in `docs/evidence/after/` were run again after that test (342 tests).
 - Step 3 (2026-12-16): `docs/architecture.md`: projects and dependencies, the dependency rules with the test that enforces each, the layers, composition and windows, a card sale as a sequence diagram taken from `PointOfSalePresenter.PayAsync` and `SaleService`, the schema and the deployment.
 - Step 4 (2026-12-16): `docs/modernization.md`: five strategies, a weighted decision matrix whose weights and scores are labelled as the author's assessment (totals computed from them: B 455 of 500, then C 350, A 310, D 245, E 240), and a roadmap of nine steps that build on the current layers.
+- Step 5 (2026-12-16): `CHANGELOG.md` now has a section per release in the Keep a Changelog format. `[2.0.45]` states the net change from the legacy baseline, grouped into Added, Changed, Removed, Fixed and Security, instead of the running log of every step that the file had grown into; `[Unreleased]` holds what came after the release. Compare links point to the tags `v0-legacy-baseline` and `v2.0.45`.
