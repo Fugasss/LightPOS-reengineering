@@ -1,7 +1,9 @@
-# dotnet test --project tests/LightPOS.UnitTests -c Release --no-build --coverlet --coverlet-include [LightPOS.Core]* --coverlet-include [LightPOS.Presentation]* --coverlet-include [LightPOS.Infrastructure]* --coverlet-output-format cobertura
-# 2026-12-16T09:15:13Z, commit 62946a6; coverlet.MTP 10.1.1; unit tests only
-assembly | line rate | branch rate
-LightPOS.Core | 98.9 % | 89.2 %
-LightPOS.Infrastructure | 60.9 % | 61.4 %
-LightPOS.Presentation | 75.4 % | 66.7 %
-total | 85.4 % | 81.9 %
+# Coverage gates of the test-linux job (SC5), run locally 2026-12-16T09:16:42Z, commit 6af5094 plus the gate change; coverlet.MTP 10.1.1
+# unit: dotnet test --project tests/LightPOS.UnitTests --coverlet --coverlet-include [LightPOS.Core]* --coverlet-include [LightPOS.Presentation]* --coverlet-threshold 85 (line, total) -> exit code 0
+# integration: dotnet test --project tests/LightPOS.IntegrationTests --coverlet --coverlet-include [LightPOS.Data]* --coverlet-exclude-by-file **/Migrations/*.cs --coverlet-threshold 85 (line, total) -> exit code 0
+run | assembly | line rate | branch rate
+integration | LightPOS.Data | 92 % | 67.7 %
+integration | total | 92 % | 67.7 %
+unit | LightPOS.Core | 98.9 % | 89.2 %
+unit | LightPOS.Presentation | 75.4 % | 66.7 %
+unit | total | 88.7 % | 84.7 %

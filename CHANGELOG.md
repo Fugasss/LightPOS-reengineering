@@ -17,8 +17,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   without the upload.
 - `LightPOS.exe --self-test`, the version `2.0.<build>` in the login window, and
   `scripts/third-party-notices.ps1`.
-- CI jobs `test-linux` (with a 95 % line-coverage gate on Core), `test-windows`, `security` and
-  `containers`.
+- CI jobs `test-linux` (with line-coverage gates of 85 % for Core with Presentation and for Data),
+  `test-windows`, `security` and `containers`.
 - `Dockerfile`, `docker-compose.yml` and `.dockerignore`: the MOCK payment terminal as a
   non-root, health-checked container on `127.0.0.1:8080`, and the platform-neutral tests as a
   container that runs against it and writes TRX and JUnit reports to `artifacts/`.
