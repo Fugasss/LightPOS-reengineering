@@ -192,7 +192,7 @@ Notes:
 - [x] 2. Re-hash legacy hashes after login (done in phase 6)
 - [x] 3. Persistent progressive login delay (S5)
 - [x] 4. Minimum password length in the service
-- [ ] 5. A test for every permission
+- [x] 5. A test for every permission
 - [ ] 6. Dependabot and CodeQL
 - [ ] 7. `docs/threat-model.md`
 - [ ] Acceptance: S1 to S7 closed in `docs/FINDINGS.md`
@@ -201,6 +201,7 @@ Notes:
 
 - Step 3 (2026-12-16): failed sign-ins are counted per user name in the table `SignInAttempts` (migration `SignInThrottle`), also for names that do not exist, so that the wait does not reveal which names do. The first three failures are free; then the wait doubles from 5 s up to 15 minutes. A refused attempt does not check the password and does not extend the wait; it is audited as `LoginBlocked`. A success clears the count. The password prompt counts towards the same limit. Unit tests cover the sequence of waits and the separation between users; an integration test restarts the service provider on the same database file and is still refused.
 - Step 4 (2026-12-16): `UserService` refuses passwords shorter than 15 or longer than 128 characters when a user is created (first administrator included) or a password is changed. 15 follows the OWASP Authentication Cheat Sheet for passwords without a second factor, 128 is above its minimum of 64 for the maximum (`docs/evidence/phase7/owasp-password-length.txt`). Signing in does not check the length, so imported users with shorter legacy passwords can still sign in and are asked for nothing; the threat model lists this. Tests that created users with the two-letter password `pw` now use a 15-character one; they test other rules, not the length.
+- Step 5 (2026-12-16): `PermissionTests` runs every service operation that needs a permission (13) three ways: with only that permission (allowed), with every other permission (refused, nothing stored, charged or printed) and signed out (refused). Writing it found S8: `CreateUser` or `ModifyUser` alone was enough to hand out every permission, own account included. The tests failed first (`docs/evidence/phase7/s8-failing-tests.txt`); `UserService` now refuses permissions the actor does not hold and any change of one's own permissions. `LastAdministrator_CannotLoseUserManagement` reached the last-administrator rule through a self-edit, which is now refused earlier; it now reaches it through a user with `ModifyUser` only, the path that remains.
 
 ## Phase 8: Containers
 

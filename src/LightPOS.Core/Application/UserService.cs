@@ -60,7 +60,8 @@ public sealed class UserService(
     {
         var actor = await authorizer.RequireAsync(Permissions.CreateUser, cancellationToken).ConfigureAwait(false);
         if (!actor.IsSuccess) return Result.Failure<User>(actor.Error!);
-        var invalid = Validate(userName, password, passwordRequired: true)
+        var invalid = CheckGrant(actor.Value, Permissions.None, permissions)
+            ?? Validate(userName, password, passwordRequired: true)
             ?? await CheckNameIsFreeAsync(userName, exceptId: null, cancellationToken).ConfigureAwait(false);
         if (invalid is not null) return Result.Failure<User>(invalid);
 
@@ -77,7 +78,10 @@ public sealed class UserService(
         if (!actor.IsSuccess) return Result.Failure<User>(actor.Error!);
         var user = await users.FindByIdAsync(userId, cancellationToken).ConfigureAwait(false);
         if (user is null) return Result.Failure<User>(new ServiceError(ErrorCode.NotFound, "The user does not exist."));
-        var invalid = Validate(userName, newPassword, passwordRequired: false)
+        if (user.Id == actor.Value.Id && permissions != user.Permissions)
+            return Result.Failure<User>(new ServiceError(ErrorCode.PermissionDenied, "You cannot change your own permissions."));
+        var invalid = CheckGrant(actor.Value, user.Permissions, permissions)
+            ?? Validate(userName, newPassword, passwordRequired: false)
             ?? await CheckNameIsFreeAsync(userName, userId, cancellationToken).ConfigureAwait(false);
         if (invalid is not null) return Result.Failure<User>(invalid);
 
@@ -109,6 +113,18 @@ public sealed class UserService(
         await audit.WriteAsync(actor.Value.Id, AuditAction.DeactivateUser, user.UserName, cancellationToken).ConfigureAwait(false);
         await unitOfWork.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         return Result.Success();
+    }
+
+    // A user may only hand out permissions they hold themselves; otherwise CreateUser or ModifyUser
+    // alone would be enough to make an accomplice, or oneself, an administrator. Permissions the
+    // target already has may stay, so that renaming a user needs no more than ModifyUser.
+    private static ServiceError? CheckGrant(User actor, Permissions current, Permissions requested)
+    {
+        var added = requested & ~current;
+        var lacking = added & ~actor.Permissions;
+        return lacking == Permissions.None
+            ? null
+            : new ServiceError(ErrorCode.PermissionDenied, $"You cannot grant permissions you do not have: {lacking}.");
     }
 
     private static ServiceError? Validate(string userName, string? password, bool passwordRequired)

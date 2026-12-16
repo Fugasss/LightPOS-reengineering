@@ -85,6 +85,7 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
 - `src/LightPOS.Presentation`: presenters and view interfaces for every window (MVP, passive
   view), tested on Linux.
+- `PermissionTests`: every service operation with and without its permission, called directly.
 - Architecture tests: Presentation depends on Core only, and no window or control uses the data
   layer, EF Core, HTTP or an application service, method bodies included.
 
@@ -154,6 +155,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Fixed
 
+- A user allowed only to create or modify users could give any user, themselves included, every
+  permission (S8). Users can now grant only permissions they hold and cannot change their own.
 - The second payment button was cut off and only partly clickable: `CurrencyButton` built its
   rectangle from its position in the panel instead of its own size. It never showed in the legacy
   application, which had only one payment method.

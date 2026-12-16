@@ -181,12 +181,15 @@ public sealed class UserServiceTests
     [Fact]
     public async Task LastAdministrator_CannotLoseUserManagement()
     {
-        _f.SignInAs(Permissions.All);
+        // Nobody may change their own permissions, so the last administrator can only lose them
+        // through a user who may modify users without being an administrator.
+        _f.SignInAs(Permissions.ModifyUser);
+        _f.Seed(2, "Only admin", Permissions.All);
 
-        var result = await _f.Users.UpdateUserAsync(1, "Actor", Permissions.DoSale, null, Ct);
+        var result = await _f.Users.UpdateUserAsync(2, "Only admin", Permissions.DoSale, null, Ct);
 
         Assert.Equal(ErrorCode.LastAdministrator, result.Error!.Code);
-        Assert.Equal(Permissions.All, _f.Store.Users.Single().Permissions);
+        Assert.Equal(Permissions.All, _f.Store.Users.Single(u => u.Id == 2).Permissions);
     }
 
     [Fact]
