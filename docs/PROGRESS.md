@@ -240,7 +240,7 @@ Notes:
 
 - [x] 1. Metrics after, `docs/evidence/after/`
 - [x] 2. `docs/evaluation.md`
-- [ ] 3. `docs/architecture.md`
+- [x] 3. `docs/architecture.md`
 - [ ] 4. `docs/modernization.md`
 - [ ] 5. `CHANGELOG.md`
 - [ ] 6. `docs/demo_script.md`
@@ -257,3 +257,4 @@ Notes:
 - Step 1 (2026-12-16): `scripts/metrics.ps1 -OutDir docs/evidence/after` with the baseline tool versions (lizard 1.26.1, InspectCode 2026.3.1). The first run found 15 compiler warnings in the phase 6 window code, which the WinForms project does not treat as errors; they were fixed (`fix(ui): resolve the compiler warnings of the view code`) and the measurement repeated on that commit. `scripts/metrics-breakdown.ps1` splits lines and complex functions by project (`breakdown.md`); `tests.txt`, `tests-by-project.txt` and `coverage.txt` hold the final test and coverage runs.
 - SC5 correction (2026-12-16): writing the evaluation showed that the phase 9 gate checked only Core (95 %), while SC5 asks for Core, Data and Presentation together at 85 %. `test-linux` now gates the unit-test run (Core and Presentation: 88.7 %) and the integration-test run (Data without the generated migrations: 92.0 %) at 85 % each, so their union is at least 85 % (`docs/evidence/after/coverage.txt`).
 - Step 2 (2026-12-16): `docs/evaluation.md` compares the two measurements, gives SC1 to SC8 their status and evidence, and lists what got worse (size, mean complexity, three new functions above CCN 10, analyzer and InspectCode warnings) with the reason. Writing it found findings still marked "confirmed" although their code had been replaced; they now carry the status and test of the new code, and F10 got the integration test it lacked. The tests and coverage in `docs/evidence/after/` were run again after that test (342 tests).
+- Step 3 (2026-12-16): `docs/architecture.md`: projects and dependencies, the dependency rules with the test that enforces each, the layers, composition and windows, a card sale as a sequence diagram taken from `PointOfSalePresenter.PayAsync` and `SaleService`, the schema and the deployment.
