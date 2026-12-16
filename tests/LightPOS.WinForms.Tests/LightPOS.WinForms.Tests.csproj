@@ -1,27 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--
-    Characterisation tests of the legacy backend. They document the behaviour of the code as it
-    is, including its defects, so that later phases can change it on purpose. Removed together
-    with the legacy backend in phase 4.
-  -->
+  <!-- Tests of the WinForms application: every window can be created and shown, the composition
+       root resolves, and the UI helpers behave. Windows only. -->
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>LightPOS.Legacy.Tests</RootNamespace>
+    <RootNamespace>LightPOS.WinForms.Tests</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
-    <!-- Compiles the assembly that the plug-in loading test plants in the working directory. -->
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Backend\Backend.csproj" />
     <ProjectReference Include="..\..\LightPOS\LightPOS.csproj" />
     <ProjectReference Include="..\..\external\ModernUIDoneRight\ModernUIDoneRight.csproj" />
   </ItemGroup>

@@ -11,7 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NickAc.LightPOS.Frontend.Composition;
 using Xunit;
 
-namespace LightPOS.Legacy.Tests
+namespace LightPOS.WinForms.Tests
 {
     public sealed class CompositionTests : IDisposable
     {

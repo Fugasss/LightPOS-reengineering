@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Utils;
+using NickAc.LightPOS.Frontend.Utils;
 
 namespace NickAc.LightPOS.Frontend.Controls
 {

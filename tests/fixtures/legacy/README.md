@@ -3,9 +3,12 @@
 `POS.db` is a synthetic database in the schema of the legacy application (NHibernate 4, SQLite).
 It is the input of the legacy importer in phase 4. Do not edit it by hand.
 
-Created by `scripts/create-legacy-fixture.ps1`, which compiles and runs `CreateLegacyFixture.cs`
+Created by `scripts/create-legacy-fixture.ps1`, which compiled and ran `CreateLegacyFixture.cs`
 against the legacy backend. `POS.log` is the output of the run that produced the committed file,
 with its SHA-256. Salts and audit timestamps change on every run.
+
+The generator was removed in phase 6 together with the legacy backend it needs; the file is now
+frozen. The generator is in the history up to commit `faa8fab`.
 
 ## Content
 

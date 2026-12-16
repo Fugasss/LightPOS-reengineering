@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace LightPOS.Legacy.Tests
+namespace LightPOS.WinForms.Tests
 {
     /// <summary>Helpers to drive legacy WinForms code from tests.</summary>
     internal static class Sta

@@ -4,7 +4,7 @@ using System.Linq;
 using NickAc.LightPOS.Frontend.Utils;
 using Xunit;
 
-namespace LightPOS.Legacy.Tests
+namespace LightPOS.WinForms.Tests
 {
     public class EaseAnimationTests
     {

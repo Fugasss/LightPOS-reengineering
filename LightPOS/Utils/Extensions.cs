@@ -12,7 +12,7 @@ using System.Threading;
 using System.Windows.Forms;
 using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
-namespace NickAc.LightPOS.Backend.Utils
+namespace NickAc.LightPOS.Frontend.Utils
 {
     public static class Extensions
     {
@@ -33,52 +33,9 @@ namespace NickAc.LightPOS.Backend.Utils
             return GetEnumDescription((Enum)(object)enumValue);
         }
 
-
         public static string AppendLine(this string original, string otherLine)
         {
             return original + Environment.NewLine + otherLine;
-        }
-
-        public static void HideAndStart<T>(this Form owner, params object[] constructor) where T : Form
-        {
-            owner.Hide();
-            ((Form)Activator.CreateInstance(typeof(T), constructor)).ShowDialog(owner);
-            owner.Show();
-        }
-
-        public static void RunInAnotherApplication(this Form form)
-        {
-            RunInAnotherThread(() => Application.Run(form));
-        }
-        public static void RunInAnotherApplicationAndJoin(this Form form)
-        {
-            RunInAnotherThread(() => Application.Run(form), true);
-        }
-
-
-        public static void RunInAnotherApplication<T>(bool join = true, params object[] constructorArgs) where T : Form
-        {
-            RunInAnotherThread(() => Application.Run((Form)Activator.CreateInstance(typeof(T), constructorArgs)),
-                join);
-        }
-
-        public static void HideAndRunInAnotherApplication<T>(this Form form, bool join = true,
-            params object[] constructorArgs) where T : Form
-        {
-            form.InvokeIfRequired(form.Hide);
-            RunInAnotherThread(() =>
-            {
-                Application.Run((Form)Activator.CreateInstance(typeof(T), constructorArgs));
-                form.InvokeIfRequired(form.Show);
-            }, join);
-        }
-
-        public static void RunInAnotherThread(MethodInvoker inv, bool join = false)
-        {
-            var th = new Thread(() => inv?.Invoke());
-            th.Start();
-            if (join)
-                th.Join();
         }
 
         /// <summary>  
@@ -117,7 +74,6 @@ namespace NickAc.LightPOS.Backend.Utils
                 return image;
             }
         }
-
 
         //Code taken and adapted from StackOverflow (https://stackoverflow.com/questions/2367718/automating-the-invokerequired-code-pattern)
         //All credits go to Olivier Jacot-Descombes (https://stackoverflow.com/users/880990/olivier-jacot-descombes)

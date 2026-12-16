@@ -9,19 +9,26 @@
          new database and leave the legacy file unchanged.
       3. Starts the legacy application on the legacy database: it must show its users, not the
          first-run window.
-      4. Runs the import for real and inspects the new database.
+      4. Runs the import for real, inspects the new database and starts the new application on it:
+         it must show the imported users, not the first-run window.
       5. Runs the import again: nothing may change.
       6. Rolls back as docs/rollback.md describes: sets the new database aside, checks the legacy
          file and the backup against the recorded hash, and starts the legacy application again.
     Every step is logged with its result; the script exits with 1 at the first failed check.
 
+    Since phase 6 the application in this repository uses only the new database, so the legacy
+    application is built from -LegacyCommit, the last commit that still read POS.db, in a
+    temporary git worktree. -LegacyExecutable skips that build.
+
 .EXAMPLE
-    ./scripts/rollback-drill.ps1 -Log docs/evidence/phase4/rollback-drill.log
+    ./scripts/rollback-drill.ps1 -Log docs/evidence/phase6/rollback-drill.log
 #>
 [CmdletBinding()]
 param(
-    [string] $Log = (Join-Path $PSScriptRoot '..\docs\evidence\phase4\rollback-drill.log'),
-    [switch] $NoBuild
+    [string] $Log = (Join-Path $PSScriptRoot '..\docs\evidence\phase6\rollback-drill.log'),
+    [switch] $NoBuild,
+    [string] $LegacyCommit = '51ccabe',
+    [string] $LegacyExecutable
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,12 +53,26 @@ if (-not $NoBuild) {
     if ($LASTEXITCODE -ne 0) { Write-Log "Build failed."; Save-Log; exit 1 }
 }
 $migrator = Join-Path $repo 'src\LightPOS.Migrator\bin\Release\net10.0\lightpos-migrate.exe'
+$application = Join-Path $repo 'LightPOS\bin\Release\net10.0-windows\LightPOS.exe'
 # The migrator reports failures on stderr, which Windows PowerShell would turn into terminating
 # errors under 'Stop'; every exit code is checked explicitly instead.
 $ErrorActionPreference = 'Continue'
 $smoke = Join-Path $PSScriptRoot 'smoke-start.ps1'
 
 $work = Join-Path ([IO.Path]::GetTempPath()) ("lightpos-drill-" + [guid]::NewGuid().ToString('N'))
+$legacyTree = $null
+if (-not $LegacyExecutable) {
+    $legacyTree = Join-Path ([IO.Path]::GetTempPath()) ("lightpos-legacy-" + [guid]::NewGuid().ToString('N'))
+    git -C $repo worktree add --detach $legacyTree $LegacyCommit 2>&1 | Out-Null
+    dotnet build (Join-Path $legacyTree 'LightPOS\LightPOS.csproj') -c Release --nologo -v:quiet | Out-Null
+    $LegacyExecutable = Join-Path $legacyTree 'LightPOS\bin\Release\net10.0-windows\LightPOS.exe'
+    if (-not (Test-Path $LegacyExecutable)) {
+        Write-Log "Building the legacy application at $LegacyCommit failed."
+        git -C $repo worktree remove --force $legacyTree 2>&1 | Out-Null
+        Save-Log; exit 1
+    }
+    Write-Log "Legacy application: built from commit $LegacyCommit"
+}
 $legacyFolder = Join-Path $work 'legacy'
 $dataFolder = Join-Path $work 'data'
 New-Item -ItemType Directory $legacyFolder, $dataFolder | Out-Null
@@ -81,7 +102,7 @@ try {
     $run = Join-Path $work 'run-before'
     New-Item -ItemType Directory $run | Out-Null
     Copy-Item $legacy (Join-Path $run 'POS.db')
-    $out = & $smoke -WorkingDirectory $run -ForbiddenTitle 'LightPOS - User Management' 6>&1
+    $out = & $smoke -Executable $LegacyExecutable -WorkingDirectory $run -ForbiddenTitle 'LightPOS - User Management' 6>&1
     $exit = $LASTEXITCODE
     $out | ForEach-Object { Write-Log "  $_" }
     Assert-That ($exit -eq 0) "the application opens the legacy users instead of the first-run window"
@@ -96,6 +117,14 @@ try {
     Assert-That ((Get-Hash $legacy) -eq $legacyHash) "the legacy file is unchanged"
     $backup = Get-ChildItem (Join-Path $dataFolder 'backups') -Filter '*.db' | Select-Object -First 1
     Assert-That ($null -ne $backup -and (Get-Hash $backup.FullName) -eq $legacyHash) "the backup matches the legacy file"
+    $run = Join-Path $work 'run-new'
+    New-Item -ItemType Directory $run | Out-Null
+    $env:Database__Path = $target
+    $out = & $smoke -Executable $application -WorkingDirectory $run -ForbiddenTitle 'LightPOS - User Management' 6>&1
+    $exit = $LASTEXITCODE
+    Remove-Item Env:\Database__Path
+    $out | ForEach-Object { Write-Log "  $_" }
+    Assert-That ($exit -eq 0) "the new application opens the imported users instead of the first-run window"
 
     Write-Log ""
     Write-Log "## 5. Import again"
@@ -114,7 +143,7 @@ try {
     $run = Join-Path $work 'run-after'
     New-Item -ItemType Directory $run | Out-Null
     Copy-Item $backup.FullName (Join-Path $run 'POS.db')
-    $out = & $smoke -WorkingDirectory $run -ForbiddenTitle 'LightPOS - User Management' 6>&1
+    $out = & $smoke -Executable $LegacyExecutable -WorkingDirectory $run -ForbiddenTitle 'LightPOS - User Management' 6>&1
     $exit = $LASTEXITCODE
     $out | ForEach-Object { Write-Log "  $_" }
     Assert-That ($exit -eq 0) "the legacy application works on the restored backup"
@@ -126,4 +155,5 @@ try {
 }
 finally {
     Microsoft.PowerShell.Management\Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
+    if ($legacyTree) { git -C $repo worktree remove --force $legacyTree 2>&1 | Out-Null }
 }

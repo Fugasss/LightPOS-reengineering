@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace NickAc.LightPOS.Backend.Utils
+namespace NickAc.LightPOS.Frontend.Utils
 {
     public static class EnumUtils
     {

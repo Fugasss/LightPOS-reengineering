@@ -6,20 +6,16 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NickAc.LightPOS.Frontend</RootNamespace>
     <AssemblyName>LightPOS</AssemblyName>
-    <!-- Legacy code that phases 3 to 6 replace: nullable annotations and the recommended
-         analyzers would add over 400 warnings to code that is going away, so this project keeps
-         the default analyzers, and warnings are not errors. -->
+    <!-- The forms and controls come from the 2018 code base: nullable annotations and the
+         recommended analyzers would flag hundreds of lines of designer-shaped UI code, so this
+         project keeps the default analyzers, and warnings are not errors. The new view code
+         enables nullable per file. -->
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <AnalysisMode>Default</AnalysisMode>
     <ApplicationIcon>..\SharedResources\lightpos.ico</ApplicationIcon>
-    <Configurations>Debug;Release;Debug-NoDB</Configurations>
   </PropertyGroup>
 
-  <!-- Debug-NoDB starts with a new database filled with sample products (Program.CreateGenericProducts). -->
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug-NoDB'">
-    <DefineConstants>$(DefineConstants);DEBUG;NDB</DefineConstants>
-  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" />
@@ -27,7 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Backend\Backend.csproj" />
     <ProjectReference Include="..\src\LightPOS.Core\LightPOS.Core.csproj" />
     <ProjectReference Include="..\src\LightPOS.Data\LightPOS.Data.csproj" />
     <ProjectReference Include="..\src\LightPOS.Infrastructure\LightPOS.Infrastructure.csproj" />
@@ -36,6 +31,18 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Moved from the removed Backend project; the name stays so that the forms' translation
+         helper finds its resources. -->
+    <Compile Update="Translation\Translation.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Translation.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Translation\Translation.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Translation.Designer.cs</LastGenOutput>
+      <LogicalName>NickAc.LightPOS.Backend.Translation.Translation.resources</LogicalName>
+    </EmbeddedResource>
     <Compile Update="CurrencyResources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -65,8 +72,5 @@
     </Compile>
   </ItemGroup>
 
-  <Target Name="DeleteDatabaseForDebugNoDB" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug-NoDB'">
-    <Delete Files="$(OutDir)POS.db" />
-  </Target>
 
 </Project>

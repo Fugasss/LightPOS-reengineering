@@ -8,7 +8,7 @@ using NickAc.LightPOS.Frontend.Forms.Products;
 using NickAc.LightPOS.Frontend.Forms.Users;
 using Xunit;
 
-namespace LightPOS.Legacy.Tests
+namespace LightPOS.WinForms.Tests
 {
     /// <summary>
     /// The windows of the application. The defects F1, F3, F5 and F6 were pinned here through the

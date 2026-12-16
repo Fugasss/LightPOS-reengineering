@@ -1,0 +1,95 @@
+# Rollback drill, 2026-12-16T07:51:38Z, commit faa8fab
+Legacy application: built from commit 51ccabe
+
+## 1. Legacy database before the migration
+  sha256: ca400562f245364aff14858cde3567476a029ca237f25a4b144139fb9d9146ec
+  Categories = 2
+  Customers = 1
+  Products = 5
+  SaleToCustomer = 1
+  Sales = 1
+  StoredSetting = 0
+  UserActions = 13
+  Users = 3
+
+## 2. Import with a failure injected after the products step
+  step done: backup
+  step done: users
+  step done: categories
+  step done: products
+  Failed: IOException: Injected failure after the step 'products' (--fail-after).
+  CHECK OK: the import reports failure (exit code 1)
+  CHECK OK: no new database exists
+  CHECK OK: no temporary file is left
+  CHECK OK: the legacy file is unchanged
+
+## 3. The legacy application still works on the legacy database
+  OK: window 'LightPOS - User Login' after 1 s.
+  OK: no 'LightPOS - User Management' window within 5 s; windows: LightPOS - User Login.
+  CHECK OK: the application opens the legacy users instead of the first-run window
+
+## 4. Import
+  step done: backup
+  step done: users
+  step done: categories
+  step done: products
+  step done: audit
+  step done: sales
+  step done: verify
+  {
+    "AlreadyImported": false,
+    "SourceSha256": "ca400562f245364aff14858cde3567476a029ca237f25a4b144139fb9d9146ec",
+    "BackupPath": "<temp>\\lightpos-drill-4fca25bda984457abde4168ae1b07684\\data\\backups\\POS-20261216075151-ca400562.db",
+    "Legacy": {
+      "Users": 3,
+      "Categories": 2,
+      "Products": 5,
+      "AuditEntries": 13,
+      "Sales": 1,
+      "ProductPriceSum": 9.19,
+      "SaleTotalSum": 5.121
+    },
+    "Imported": {
+      "Users": 3,
+      "Categories": 2,
+      "Products": 5,
+      "AuditEntries": 13,
+      "Sales": 1,
+      "ProductPriceSum": 9.19,
+      "SaleTotalSum": 5.121
+    },
+    "CustomersNotImported": 1,
+    "Warnings": [
+      "1 customer record(s) not imported: the new application has no customers; legacy sales keep only their totals."
+    ]
+  }
+  Imported into <temp>\lightpos-drill-4fca25bda984457abde4168ae1b07684\data\LightPOS.db.
+  CHECK OK: the import succeeds
+  AuditEntries = 13
+  Categories = 2
+  LegacyImports = 1
+  LegacySales = 1
+  Products = 5
+  SaleLines = 0
+  Sales = 0
+  Users = 3
+  __EFMigrationsHistory = 2
+  __EFMigrationsLock = 0
+  CHECK OK: the legacy file is unchanged
+  CHECK OK: the backup matches the legacy file
+  OK: window 'LightPOS - User Login' after 1 s.
+  OK: no 'LightPOS - User Management' window within 5 s; windows: LightPOS - User Login.
+  CHECK OK: the new application opens the imported users instead of the first-run window
+
+## 5. Import again
+  Already imported into <temp>\lightpos-drill-4fca25bda984457abde4168ae1b07684\data\LightPOS.db; nothing changed.
+  CHECK OK: a second run changes nothing
+
+## 6. Roll back
+  new database set aside as LightPOS.db.rolled-back
+  CHECK OK: the legacy file still matches the hash recorded before the migration
+  OK: window 'LightPOS - User Login' after 1 s.
+  OK: no 'LightPOS - User Management' window within 5 s; windows: LightPOS - User Login.
+  CHECK OK: the legacy application works on the restored backup
+
+Result: all checks passed.

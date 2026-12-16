@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq;
 using System.Resources;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Utils;
+using NickAc.LightPOS.Frontend.Utils;
 
 namespace NickAc.LightPOS.Backend.Translation
 {

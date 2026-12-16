@@ -85,9 +85,20 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
 - `src/LightPOS.Presentation`: presenters and view interfaces for every window (MVP, passive
   view), tested on Linux.
+- Architecture tests: Presentation depends on Core only, and no window or control uses the data
+  layer, EF Core, HTTP or an application service, method bodies included.
 
 ### Changed
 
+- The legacy backend (`Backend`, NHibernate, FluentNHibernate, `DataManager`, `GlobalStorage`) is
+  removed. The translation resources and the UI helpers it held moved into the WinForms project;
+  the helpers that started windows on their own threads are gone, and the panel shadow is drawn on
+  the UI thread.
+- `tests/LightPOS.Legacy.Tests` became `tests/LightPOS.WinForms.Tests`: the characterisation tests
+  of the removed backend went with it (their findings are fixed and tested in Core and Data), the
+  window, composition and architecture tests stay.
+- `scripts/rollback-drill.ps1` builds the legacy application from its last commit and also checks
+  that the new application opens an imported database.
 - Every window is a passive view of a presenter and works on the new data layer and the Core
   services. The data now lives in `%LOCALAPPDATA%\LightPOS\LightPOS.db`; an existing `POS.db` is
   brought over with `lightpos-migrate import`.

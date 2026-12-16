@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Controls;
 using NickAc.LightPOS.Frontend.Forms;
 
