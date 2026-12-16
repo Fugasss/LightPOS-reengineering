@@ -10,7 +10,7 @@ namespace LightPOS.Data;
 /// the whole unit back and clears the change tracker (A3: the legacy wrapper committed even when
 /// the block had thrown).
 /// </summary>
-public sealed class EfUnitOfWork(LightPosDbContext context) : IUnitOfWork, IAsyncDisposable
+public sealed class EfUnitOfWork(LightPosDbContext context) : IUnitOfWork, IAsyncDisposable, IDisposable
 {
     private IDbContextTransaction? _transaction;
 
@@ -32,7 +32,29 @@ public sealed class EfUnitOfWork(LightPosDbContext context) : IUnitOfWork, IAsyn
         }
     }
 
-    public async ValueTask DisposeAsync() => await RollbackAsync().ConfigureAwait(false);
+    // Disposing only rolls back an unfinished transaction; the context goes away with the scope, and
+    // the scope may already have disposed it, so its change tracker is not touched here.
+    public async ValueTask DisposeAsync()
+    {
+        if (_transaction is null) return;
+        try { await _transaction.RollbackAsync().ConfigureAwait(false); }
+        catch (InvalidOperationException) { }
+        await _transaction.DisposeAsync().ConfigureAwait(false);
+        _transaction = null;
+    }
+
+    /// <summary>
+    /// The windows dispose their DI scope synchronously when they close; an unfinished unit is
+    /// rolled back the same way as in <see cref="DisposeAsync"/>.
+    /// </summary>
+    public void Dispose()
+    {
+        if (_transaction is null) return;
+        try { _transaction.Rollback(); }
+        catch (InvalidOperationException) { }
+        _transaction.Dispose();
+        _transaction = null;
+    }
 
     /// <summary>Writes pending changes inside the unit's transaction without committing.</summary>
     internal async Task FlushAsync(CancellationToken cancellationToken)

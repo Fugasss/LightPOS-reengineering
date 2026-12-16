@@ -459,6 +459,12 @@
           "LightPOS.Core": "[1.0.0, )"
         }
       },
+      "lightpos.presentation": {
+        "type": "Project",
+        "dependencies": {
+          "LightPOS.Core": "[1.0.0, )"
+        }
+      },
       "modernuidoneright": {
         "type": "Project"
       },

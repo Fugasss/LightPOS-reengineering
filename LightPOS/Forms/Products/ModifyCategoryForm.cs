@@ -1,102 +1,74 @@
-﻿using System;
-using System.Collections.Generic;
+﻿#nullable enable
+using System;
 using System.ComponentModel;
-using System.Linq;
-using JetBrains.Annotations;
-using NickAc.LightPOS.Backend.Data;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Utils;
+using System.Windows.Forms;
+using LightPOS.Presentation;
 
 namespace NickAc.LightPOS.Frontend.Forms.Products
 {
-    public partial class ModifyCategoryForm : TemplateForm
+    /// <summary>Creates categories (passive view of <see cref="CategoryEditorPresenter"/>).</summary>
+    public partial class ModifyCategoryForm : TemplateForm, ICategoryEditorView
     {
-        private readonly Category _toEdit;
+        private readonly ToolTip _tips = new ToolTip();
 
-
-        private IEnumerable<string> _categories;
-
-        public ModifyCategoryForm(bool translate = true)
+        public ModifyCategoryForm()
         {
             InitializeComponent();
-            _categories = DataManager.GetCategories().Select(c => c.Name);
-            metroButton1.Click += (s, e) =>
-            {
-                _categories = DataManager.GetCategories().Select(c => c.Name);
-                errorImage.Hide();
-            };
-            simpleSelectionControl1.OptionEnum = typeof(PortugueseTax);
-            simpleSelectionControl1.SelectedEnumValue = PortugueseTax.TwentyTree;
-            simpleSelectionControl1.SelectionChanged += (s, e) =>
-            {
-                percentageUpDown1.InvokeIfRequired(() =>
-                {
-                    percentageUpDown1.Visible = Equals(e.NewEnumItem, PortugueseTax.Custom);
-                });
-            };
-
-            textBox1.TextChanged += (s, e) =>
-            {
-                errorImage.Visible = _categories.Any(c => textBox1.Text == c) &&
-                                     (_toEdit == null || _toEdit.Name != textBox1.Text);
-            };
-            if (translate)
-                translationHelper1.Translate(this);
-        }
-
-        public ModifyCategoryForm(Category toEdit) : this(false)
-        {
-            _toEdit = toEdit;
-
-            textBox1.Text = _toEdit.Name;
-            percentageUpDown1.Value = _toEdit.Tax;
-
-            translationHelper1.SetTranslationLocation(this, "edit_cat_title");
-            translationHelper1.SetTranslationLocation(metroButton1, "edit_cat_okbutton");
+            errorImage.Hide();
+            simpleSelectionControl1.OptionEnum = typeof(TaxChoice);
+            simpleSelectionControl1.SelectedEnumValue = TaxChoice.TwentyThree;
+            percentageUpDown1.Visible = false;
+            simpleSelectionControl1.SelectionChanged += (s, e) => percentageUpDown1.Visible = Equals(e.NewEnumItem, TaxChoice.Custom);
             translationHelper1.Translate(this);
         }
 
-        private void MetroButton1_Click(object sender, EventArgs e)
-        {
-            if (_toEdit != null)
-            {
-                var oldName = _toEdit.Name;
-                _toEdit.Name = textBox1.Text;
-                _toEdit.Tax = percentageUpDown1.Value;
-                Extensions.RunInAnotherThread(() =>
-                {
-                    DataManager.AddCategory(_toEdit);
-                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.EditCategory, oldName);
-                });
-            }
-            else
-            {
-                if (string.IsNullOrEmpty(textBox1.Text.Trim()) || errorImage.Visible) return;
-                var finalCategory = new Category
-                {
-                    Name = textBox1.Text,
-                    Tax = !percentageUpDown1.Visible
-                        ? int.Parse(string.Join("",
-                              simpleSelectionControl1.SelectedEnumValue.GetDescription().Where(char.IsDigit))) / 100m
-                        : percentageUpDown1.Value
-                };
-                Extensions.RunInAnotherThread(() =>
-                {
-                    DataManager.AddCategory(finalCategory);
-                    DataManager.LogAction(GlobalStorage.CurrentUser, UserAction.Action.CreateCategory, textBox1.Text);
-                });
-            }
+        public event EventHandler? SaveChosen;
 
-            simpleSelectionControl1.SelectedEnumValue = PortugueseTax.TwentyTree;
-            textBox1.Clear();
+        public event EventHandler? Closed;
+
+        public string CategoryName => textBox1.Text;
+
+        public TaxPreset Preset => (TaxChoice)simpleSelectionControl1.SelectedEnumValue switch
+        {
+            TaxChoice.Six => TaxPreset.Six,
+            TaxChoice.Thirteen => TaxPreset.Thirteen,
+            TaxChoice.TwentyThree => TaxPreset.TwentyThree,
+            _ => TaxPreset.Custom,
+        };
+
+        // The control's Value is a fraction; the view reports the percentage it shows.
+        public decimal CustomPercent => percentageUpDown1.Value * 100m;
+
+        public void ShowError(string? message)
+        {
+            errorImage.Visible = message != null;
+            _tips.SetToolTip(errorImage, message ?? string.Empty);
+            if (message != null) MessageBox.Show(this, message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        private enum PortugueseTax
+        public void ShowSaved(string message) => MessageBox.Show(this, message, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+        public void ClearInput()
         {
-            [UsedImplicitly][Description("6%")] Six,
-            [UsedImplicitly][Description("13%")] Thirteen,
-            [Description("23%")] TwentyTree,
-            Custom
+            textBox1.Clear();
+            simpleSelectionControl1.SelectedEnumValue = TaxChoice.TwentyThree;
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            Closed?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void MetroButton1_Click(object? sender, EventArgs e) => SaveChosen?.Invoke(this, EventArgs.Empty);
+
+        // The presets of the legacy form; the selection control shows their descriptions.
+        private enum TaxChoice
+        {
+            [Description("6%")] Six,
+            [Description("13%")] Thirteen,
+            [Description("23%")] TwentyThree,
+            Custom,
         }
     }
 }

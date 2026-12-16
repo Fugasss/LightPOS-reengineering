@@ -565,6 +565,7 @@
           "LightPOS.Core": "[1.0.0, )",
           "LightPOS.Data": "[1.0.0, )",
           "LightPOS.Infrastructure": "[1.0.0, )",
+          "LightPOS.Presentation": "[1.0.0, )",
           "Microsoft.Extensions.Hosting": "[10.0.16, )",
           "ModernUIDoneRight": "[1.0.0, )"
         }
@@ -580,6 +581,12 @@
         }
       },
       "lightpos.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "LightPOS.Core": "[1.0.0, )"
+        }
+      },
+      "lightpos.presentation": {
         "type": "Project",
         "dependencies": {
           "LightPOS.Core": "[1.0.0, )"

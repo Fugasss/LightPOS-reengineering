@@ -6,7 +6,6 @@ using Microsoft.CodeAnalysis.CSharp;
 using NickAc.LightPOS.Backend.Currency;
 using NickAc.LightPOS.Backend.Data;
 using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Frontend.CurrencyImpl;
 using Xunit;
 
 namespace LightPOS.Legacy.Tests
@@ -51,12 +50,29 @@ namespace LightPOS.Legacy.Tests
             CompilePlantedPlugin(Path.Combine(_db.Folder, "Planted.dll"), marker);
 
             // The composition of Program: the payment methods are listed explicitly (S2).
-            var cash = new MoneyCurrencyImpl();
+            var cash = new ListedCurrency();
             var manager = new CurrencyManager(new AbstractCurrency[] { cash });
             manager.LoadCurrencies();
 
             Assert.Same(cash, Assert.Single(manager.Currencies));
             Assert.False(File.Exists(marker));
+        }
+
+        private sealed class ListedCurrency : AbstractCurrency
+        {
+            public override string Name => "listed";
+
+            public override System.Drawing.Image Image => null!;
+
+            public override void Init()
+            {
+            }
+
+            public override TransactionResult RequestTransaction(ref TransactionState state) => TransactionResult.Canceled;
+
+            public override void Dispose()
+            {
+            }
         }
 
         private static void CompilePlantedPlugin(string output, string marker)

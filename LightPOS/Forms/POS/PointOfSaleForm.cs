@@ -1,44 +1,48 @@
-﻿using System;
+﻿#nullable enable
+using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Data;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Utils;
+using LightPOS.Presentation;
 using NickAc.LightPOS.Frontend.Controls;
 using NickAc.LightPOS.Frontend.Controls.DrawHandler;
-using NickAc.LightPOS.Frontend.Utils;
 
 namespace NickAc.LightPOS.Frontend.Forms.POS
 {
-    public partial class PointOfSaleForm : TemplateForm
+    /// <summary>
+    /// The point of sale (passive view of <see cref="PointOfSalePresenter"/>): product tabs, the
+    /// cart and the pay button. A double click on a cart line takes one unit back.
+    /// </summary>
+    public partial class PointOfSaleForm : TemplateForm, IPointOfSaleView
     {
+        private static readonly Size ButtonSize = new Size(100, 100);
+        private bool _canPay;
+        private bool _busy;
+
         public PointOfSaleForm()
         {
             InitializeComponent();
-            var drawHandler = new ProductListBoxDrawHandler(listBox1);
-
+            _ = new ProductListBoxDrawHandler(listBox1);
             translationHelper1.Translate(this);
-            UpdateSaleButton();
             WindowState = FormWindowState.Maximized;
-
-            _nickCustomTabControl1.LoadProducts(ProductButton_Click);
             listBox1.LostFocus += (s, e) => listBox1.SelectedIndex = -1;
-
             listBox1.MouseDoubleClick += (s, e) =>
             {
                 var index = listBox1.IndexFromPoint(e.Location);
-                if (index == -1) return;
-                var item = listBox1.Items.OfType<ProductListBoxItem>().ElementAtOrDefault(index);
-                if (item == null) return;
-                listBox1.BeginUpdate();
-                item.Product.Quantity -= 1;
-                if (item.Product.Quantity < 1)
-                    listBox1.Items.RemoveAt(index);
-                listBox1.EndUpdate();
-                UpdateSaleButton();
+                if (index >= 0 && listBox1.Items[index] is ProductListBoxItem item) LineReduced?.Invoke(this, item.ProductId);
             };
         }
+
+        public event EventHandler? Loaded;
+
+        public event EventHandler<int>? ProductChosen;
+
+        public event EventHandler<int>? LineReduced;
+
+        public event EventHandler? PayChosen;
+
+        public event EventHandler? Closed;
 
         public override Size MaximumSize
         {
@@ -46,69 +50,78 @@ namespace NickAc.LightPOS.Frontend.Forms.POS
             set => base.MaximumSize = value;
         }
 
-        private void ProductButton_Click(object sender, EventArgs e)
+        public void ShowCatalogue(IReadOnlyList<CatalogueGroup> groups)
         {
-            if (!(sender is ModernProductButton productButton)) return;
-            var prod = productButton.Product;
+            _nickCustomTabControl1.DrawHandler = new ModernTabDrawHandler();
+            _nickCustomTabControl1.TabPages.Clear();
+            foreach (var group in groups)
+            {
+                var page = new TabPage(group.Name) { BackColor = Color.Transparent };
+                var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, BackColor = Color.Transparent };
+                foreach (var product in group.Products)
+                {
+                    var button = new ModernProductButton(product.Id)
+                    {
+                        Text = product.Name + Environment.NewLine + "(" + product.PriceText + ")",
+                        Size = ButtonSize,
+                    };
+                    button.Click += (s, e) => ProductChosen?.Invoke(this, product.Id);
+                    panel.Controls.Add(button);
+                }
 
-            var existingItem = listBox1.Items.OfType<ProductListBoxItem>()
-                .FirstOrDefault(c => c.Product.Name == prod.Name && c.Product.Barcode == prod.Barcode);
+                page.Controls.Add(panel);
+                _nickCustomTabControl1.TabPages.Add(page);
+            }
+        }
+
+        public void ShowCart(IReadOnlyList<CartLineView> lines, string totalText, bool canPay)
+        {
             listBox1.BeginUpdate();
-            if (existingItem == null)
-            {
-                listBox1.Items.Add((ProductListBoxItem)prod);
-            }
-            else
-            {
-                existingItem.Product.Quantity += 1;
-            }
-            listBox1.Refresh();
+            listBox1.Items.Clear();
+            foreach (var line in lines) listBox1.Items.Add(new ProductListBoxItem(line));
             listBox1.EndUpdate();
-            UpdateSaleButton();
+            modernButton1.Text = translationHelper1.GetTranslation("pos_screen_perform_sale") + Environment.NewLine + "(" + totalText + ")";
+            _canPay = canPay;
+            modernButton1.Enabled = _canPay && !_busy;
         }
 
-        private void UpdateSaleButton()
+        public void ShowBusy(bool busy)
         {
-            var loc = translationHelper1.GetTranslationLocation(modernButton1);
-            modernButton1.Text = translationHelper1.GetTranslation(loc).AppendLine($@"({DataManager.CalculateTotal(listBox1.Items.OfType<ProductListBoxItem>()
-                            .Select(c => c.Product))
-                        .ToCurrency()})");
+            _busy = busy;
+            UseWaitCursor = busy;
+            modernButton1.Enabled = _canPay && !busy;
         }
 
-        private void modernButton1_Click(object sender, EventArgs e)
-        {/*
-            Hide();
-            Extensions.RunInAnotherApplication<CurrencyPickerForm>(constructorArgs: listBox1.Items.OfType<ProductListBoxItem>()
-                .Select(c => c.Product).ToList());
-            Show();*/
-            this.ShowBlurryDialog(new CurrencyPickerForm(listBox1.Items.OfType<ProductListBoxItem>()
-                .Select(c => c.Product).ToList()));
-        }
-
-        public class ProductListBoxItem
+        protected override void OnLoad(EventArgs e)
         {
-            private ProductListBoxItem(Product product)
+            base.OnLoad(e);
+            Loaded?.Invoke(this, EventArgs.Empty);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            Closed?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void modernButton1_Click(object? sender, EventArgs e) => PayChosen?.Invoke(this, EventArgs.Empty);
+
+        /// <summary>A cart line as the list draws it; the "$key" parts are translated when drawn.</summary>
+        public sealed class ProductListBoxItem
+        {
+            public ProductListBoxItem(CartLineView line)
             {
-                Product = product;
+                ProductId = line.ProductId;
+                TextValue = string.Join(Environment.NewLine,
+                    $"$pos_list_prodName {line.Name}",
+                    $"$pos_list_prodQuantity {line.Quantity}",
+                    $"$pos_list_prodUnitPrice {line.UnitPriceText}",
+                    $"$pos_list_prodPrice {line.LineTotalText}");
             }
 
+            public int ProductId { get; }
 
-            public Product Product { get; }
-
-            public string TextValue => Product == null
-                ? ""
-                : $"$pos_list_prodName {Product.Name}"
-                    .AppendLine($"$pos_list_prodCategory {Product.Category.Name}")
-                    .AppendLine($"$pos_list_prodQuantity {Product.Quantity}")
-                    .AppendLine($"$pos_list_prodPrice {Product.CalculatePrice().ToCurrency()}")
-                    .AppendLine($"$pos_list_prodUnitPrice {Product.CalculateUnitPrice().ToCurrency()}");
-
-            public static explicit operator ProductListBoxItem(Product prod)
-            {
-                prod.Quantity = 1;
-                prod.RequiresQuantity = true;
-                return new ProductListBoxItem(prod);
-            }
+            public string TextValue { get; }
         }
     }
 }

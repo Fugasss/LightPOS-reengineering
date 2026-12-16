@@ -1,14 +1,13 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Drawing;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Utils;
-using NickAc.LightPOS.Frontend.Forms.Products;
-using NickAc.LightPOS.Frontend.Forms.Users;
-using static NickAc.LightPOS.Backend.Utils.GlobalStorage;
+using System.Windows.Forms;
+using LightPOS.Presentation;
 
 namespace NickAc.LightPOS.Frontend.Forms
 {
-    public partial class ManagementForm : TemplateForm
+    /// <summary>The management window (passive view of <see cref="ManagementPresenter"/>).</summary>
+    public partial class ManagementForm : TemplateForm, IManagementView
     {
         public ManagementForm()
         {
@@ -16,48 +15,50 @@ namespace NickAc.LightPOS.Frontend.Forms
             translationHelper1.Translate(this);
         }
 
+        public event EventHandler? Loaded;
+
+        public event EventHandler? ProductsChosen;
+
+        public event EventHandler? CategoriesChosen;
+
+        public event EventHandler? EditUserChosen;
+
+        public event EventHandler? NewUserChosen;
+
+        public event EventHandler? Closed;
+
         public override Size MaximumSize
         {
             get => Size.Empty;
             set => base.MaximumSize = value;
         }
 
-        private void TilePanelReborn2_Click(object sender, EventArgs e)
+        public void SetAvailable(bool products, bool categories, bool editUser, bool newUser)
         {
-            if (!CurrentUser.CanModifyUsers() || !CurrentUser.CanRemoveUsers())
-                return;
-            this.InvokeIfRequired(Hide);
-            var final = SelectUserForm.ShowUserSelectionDialog(true);
-            this.InvokeIfRequired(Show);
-            if (final == null) return;
-            this.InvokeIfRequired(Hide);
-            new ModifyUserForm(UserAction.Action.ModifyUser).WithUser(final).RunInAnotherApplication();
-            this.InvokeIfRequired(Show);
+            tilePanelReborn1.Visible = products;
+            tilePanelReborn4.Visible = categories;
+            tilePanelReborn2.Visible = editUser;
+            tilePanelReborn3.Visible = newUser;
         }
 
-        private void TilePanelReborn3_Click(object sender, EventArgs e)
+        protected override void OnLoad(EventArgs e)
         {
-            if (!CurrentUser.CanCreateUsers()) return;
-            this.InvokeIfRequired(Hide);
-            new ModifyUserForm().RunInAnotherApplication();
-            this.InvokeIfRequired(Show);
+            base.OnLoad(e);
+            Loaded?.Invoke(this, EventArgs.Empty);
         }
 
-        private void TilePanelReborn1_Click(object sender, EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            if (!CurrentUser.CanManageProducts()) return;
-            this.InvokeIfRequired(Hide);
-            Extensions.RunInAnotherApplication<ModifyProductForm>(true, true);
-
-            this.InvokeIfRequired(Show);
+            base.OnFormClosed(e);
+            Closed?.Invoke(this, EventArgs.Empty);
         }
 
-        private void TilePanelReborn4_Click(object sender, EventArgs e)
-        {
-            if (!CurrentUser.CanManageProducts()) return;
-            this.InvokeIfRequired(Hide);
-            Extensions.RunInAnotherApplication<ModifyCategoryForm>(true, true);
-            this.InvokeIfRequired(Show);
-        }
+        private void TilePanelReborn1_Click(object? sender, EventArgs e) => ProductsChosen?.Invoke(this, EventArgs.Empty);
+
+        private void TilePanelReborn2_Click(object? sender, EventArgs e) => EditUserChosen?.Invoke(this, EventArgs.Empty);
+
+        private void TilePanelReborn3_Click(object? sender, EventArgs e) => NewUserChosen?.Invoke(this, EventArgs.Empty);
+
+        private void TilePanelReborn4_Click(object? sender, EventArgs e) => CategoriesChosen?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -3,68 +3,55 @@
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 //
 
+#nullable enable
 using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Dynamic;
 using System.Linq;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Data;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Utils;
+using LightPOS.Core.Domain;
+using LightPOS.Presentation;
 using NickAc.ModernUIDoneRight.Objects.MenuItems;
 
 namespace NickAc.LightPOS.Frontend.Forms.Users
 {
-    public partial class ModifyUserForm : TemplateForm
+    /// <summary>
+    /// Creates the first administrator, creates users or edits one (passive view of
+    /// <see cref="UserEditorPresenter"/>). The permission checks are in UserService.
+    /// </summary>
+    public partial class ModifyUserForm : TemplateForm, IUserEditorView
     {
-        #region Constructors
+        // Translation keys of the legacy permission descriptions, in the order they are listed.
+        private static readonly (Permissions Flag, string Key)[] PermissionTexts =
+        [
+            (Permissions.DoSale, "permissions_do_sale"),
+            (Permissions.PrintReceipt, "permissions_print_receipt"),
+            (Permissions.CreateUser, "permissions_create_user"),
+            (Permissions.RemoveUser, "permissions_remove_user"),
+            (Permissions.ModifyUser, "permissions_modify_user"),
+            (Permissions.ApplyDiscount, "permissions_apply_discounts"),
+            (Permissions.CreateProducts, "permissions_create_product"),
+            (Permissions.ModifyProducts, "permissions_modify_product"),
+            (Permissions.RemoveProducts, "permissions_remove_product"),
+        ];
 
-        public ModifyUserForm(UserAction.Action action = Backend.Objects.UserAction.Action.CreateUser)
+        private AppBarMenuTextItem? _deactivateItem;
+
+        public ModifyUserForm()
         {
             InitializeComponent();
             WindowState = FormWindowState.Maximized;
-
-            UserAction = action;
-            switch (action)
-            {
-                case Backend.Objects.UserAction.Action.ModifyUser:
-                    if (GlobalStorage.CurrentUser.CanRemoveUsers() && BaseUser != null &&
-                        BaseUser.UserId != GlobalStorage.CurrentUser.UserId)
-                    {
-                        //Remove user menu item
-                        var removeUserItem =
-                            new AppBarMenuTextItem(translationHelper1.GetTranslation("edit_user_delete"));
-                        removeUserItem.Click += (s, e) =>
-                        {
-                            if (BaseUser != null)
-                                Extensions.RunInAnotherThread(() =>
-                                {
-                                    DataManager.RemoveUser(BaseUser.UserId);
-                                    this.InvokeIfRequired(Close);
-                                });
-                        };
-                        appBar1.MenuItems.Add(removeUserItem);
-                    }
-
-                    translationHelper1.SetTranslationLocation(metroButton1, "edit_user_okbutton");
-                    break;
-            }
-
-            translationHelper1.Translate(this);
-            InitializePermissions(checkedListBox1);
             checkedListBox1.CheckOnClick = true;
+            foreach (var (flag, key) in PermissionTexts)
+                checkedListBox1.Items.Add(new PermissionItem(flag, translationHelper1.GetTranslation(key) ?? flag.ToString()));
         }
 
-        #endregion
+        public event EventHandler? Loaded;
 
-        #region Properties
+        public event EventHandler? SaveChosen;
 
-        public bool IsCurrentUser => BaseUser != null && BaseUser.UserId == GlobalStorage.CurrentUser.UserId;
+        public event EventHandler? DeactivateChosen;
 
-        public User BaseUser { get; set; }
-
-        public UserAction.Action UserAction { get; set; }
+        public event EventHandler? Closed;
 
         public override Size MaximumSize
         {
@@ -72,127 +59,72 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
             set => base.MaximumSize = value;
         }
 
-        #endregion
+        public new string UserName => textBox1.Text;
 
-        #region Methods
+        public string Password => textBoxEx1.Text;
 
-        public ModifyUserForm WithAction(UserAction.Action action)
+        public Permissions SelectedPermissions => checkedListBox1.CheckedItems.OfType<PermissionItem>()
+            .Aggregate(Permissions.None, (all, item) => all | item.Flag);
+
+        public void ShowMode(UserEditorMode mode)
         {
-            UserAction = action;
-            return this;
+            if (mode == UserEditorMode.Edit)
+                translationHelper1.SetTranslationLocation(metroButton1, "edit_user_okbutton");
+            translationHelper1.Translate(this);
         }
 
-        public ModifyUserForm WithReadOnlyPermissions()
+        public void ShowUser(string userName, Permissions permissions, bool permissionsEditable)
         {
-            checkedListBox1.Enabled = false;
-            return this;
-        }
-
-        public ModifyUserForm WithName(string name)
-        {
-            textBox1.Text = name;
-            return this;
-        }
-
-        public ModifyUserForm WithPermissions(UserPermission perms)
-        {
-            var flags = perms.SplitFlags<UserPermission>();
+            textBox1.Text = userName;
             for (var i = 0; i < checkedListBox1.Items.Count; i++)
-            {
-                dynamic item = checkedListBox1.Items[i];
-                if (item is ExpandoObject)
-                    if (flags.Contains(item.EnumValue))
-                        checkedListBox1.SetItemChecked(i, true);
-            }
-
-            return this;
+                checkedListBox1.SetItemChecked(i, permissions.HasFlag(((PermissionItem)checkedListBox1.Items[i]).Flag));
+            checkedListBox1.Enabled = permissionsEditable;
         }
 
-        public ModifyUserForm WithUser(User usr)
+        public void SetDeactivateAvailable(bool available)
         {
-            BaseUser = usr;
-            return WithName(usr.UserName).WithPermissions(usr.Permissions);
-        }
-
-        private static UserPermission GetPermissions(IEnumerable<object> enumerable)
-        {
-            Enum final = UserPermission.None;
-            foreach (var i in enumerable)
+            if (available && _deactivateItem == null)
             {
-                dynamic expandoObject = i as ExpandoObject;
-                if (expandoObject == null) continue;
-                if (expandoObject.EnumValue is UserPermission value) final = final.Or(value);
-            }
-
-            return (UserPermission)final;
-        }
-
-        private void InitializePermissions(ListBox listBox)
-        {
-            listBox.Format += (s, e) =>
-            {
-                dynamic obj = e.ListItem;
-                e.Value = obj.Description;
-            };
-
-            foreach (Enum e in Enum.GetValues(typeof(UserPermission)))
-            {
-                if (!e.HasDescription()) continue;
-                dynamic obj = new ExpandoObject();
-                obj.EnumValue = e;
-                obj.Description = translationHelper1.GetTranslation(e.GetDescription());
-                listBox.Items.Add(obj);
-            }
-        }
-
-        private void MetroButton1_Click(object sender, EventArgs e)
-        {
-            var perm = GetPermissions(checkedListBox1.CheckedItems.OfType<object>());
-            if (!string.IsNullOrWhiteSpace(textBox1.Text) &&
-                (UserAction == Backend.Objects.UserAction.Action.ModifyUser ||
-                 !string.IsNullOrWhiteSpace(textBoxEx1.Text)))
-            {
-                var user = BaseUser != null
-                    ? ModifyUser(BaseUser, perm)
-                    : User.CreateUser(textBox1.Text.Trim(), textBoxEx1.Text.Trim(), perm);
-                switch (UserAction)
+                _deactivateItem = new AppBarMenuTextItem(translationHelper1.GetTranslation("edit_user_delete"));
+                _deactivateItem.Click += (s, e) =>
                 {
-                    case Backend.Objects.UserAction.Action.CreateUser:
-                    case Backend.Objects.UserAction.Action.ModifyUser:
-                        DataManager.AddUser(user);
-                        break;
-                }
-
-                Close();
+                    if (MessageBox.Show(this, $"Deactivate {textBox1.Text}? The user keeps their sales and audit records but can no longer sign in.",
+                            Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                        DeactivateChosen?.Invoke(this, EventArgs.Empty);
+                };
+                appBar1.MenuItems.Add(_deactivateItem);
             }
+            else if (!available && _deactivateItem != null)
+            {
+                appBar1.MenuItems.Remove(_deactivateItem);
+                _deactivateItem = null;
+            }
+
+            appBar1.Invalidate();
+        }
+
+        public void ShowError(string? message)
+        {
+            if (message != null) MessageBox.Show(this, message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            if (GlobalStorage.CurrentUser == null) return;
-            textBox1.Enabled = GlobalStorage.CurrentUser.CanModifyUsers();
-            textBoxEx1.Enabled = GlobalStorage.CurrentUser.CanModifyUsers();
-            checkedListBox1.Enabled = GlobalStorage.CurrentUser.CanModifyUsers() && !IsCurrentUser;
-            metroButton1.Enabled = GlobalStorage.CurrentUser.CanModifyUsers();
+            Loaded?.Invoke(this, EventArgs.Empty);
         }
 
-        private User ModifyUser(User baseUser, UserPermission perm)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            baseUser.UserName = textBox1.Text;
-            baseUser.Permissions = perm;
-            if (!string.IsNullOrWhiteSpace(textBoxEx1.Text))
-            {
-                var loginForm = new SecureUserLoginForm();
-                loginForm.LoginSucceded += (s, e) => { baseUser.ChangePassword(textBoxEx1.Text); };
-                loginForm.SecureRequest(baseUser);
-            }
-
-            if (baseUser.UserId == GlobalStorage.CurrentUser.UserId)
-                GlobalStorage.CurrentUser = baseUser;
-            return baseUser;
+            base.OnFormClosed(e);
+            Closed?.Invoke(this, EventArgs.Empty);
         }
 
-        #endregion
+        private void MetroButton1_Click(object? sender, EventArgs e) => SaveChosen?.Invoke(this, EventArgs.Empty);
+
+        private sealed record PermissionItem(Permissions Flag, string Text)
+        {
+            public override string ToString() => Text;
+        }
     }
 }

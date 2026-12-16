@@ -1,26 +1,16 @@
-﻿using NickAc.LightPOS.Backend.Objects;
 using NickAc.ModernUIDoneRight.Controls;
 
 namespace NickAc.LightPOS.Frontend.Controls
 {
+    /// <summary>A catalogue button that remembers which product it stands for.</summary>
     public class ModernProductButton : ModernButton
     {
-        private Product _product;
-
-        public ModernProductButton(Product product)
+        public ModernProductButton(int productId)
         {
-            Product = product;
+            ProductId = productId;
+            ForeColor = ColorScheme.ForegroundColor;
         }
 
-        public Product Product
-        {
-            get => _product;
-            set
-            {
-                _product = value;
-                ForeColor = ColorScheme.ForegroundColor;
-                Refresh();
-            }
-        }
+        public int ProductId { get; }
     }
 }

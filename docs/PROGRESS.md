@@ -160,17 +160,17 @@ Notes:
 
 ## Phase 6: MVP (branch `phase/06-mvp`)
 
-- [ ] 1. `LightPOS.Presentation`, `INavigator`, `ICurrentUser`
-- [ ] 2.1 Product editor
-- [ ] 2.2 Point of sale
-- [ ] 2.3 Payment picker and cash payment
-- [ ] 2.4 Category editor
-- [ ] 2.5 Login and password prompt
-- [ ] 2.6 User selection and user editor (F5)
-- [ ] 2.7 Main menu and management
-- [ ] 3. F6, F7, F8 with tests
-- [ ] 4. One message loop, async calls, busy state (A5)
-- [ ] 5. Global exception handling
+- [x] 1. `LightPOS.Presentation`, `INavigator`, `ICurrentUser`
+- [x] 2.1 Product editor
+- [x] 2.2 Point of sale
+- [x] 2.3 Payment picker and cash payment
+- [x] 2.4 Category editor
+- [x] 2.5 Login and password prompt
+- [x] 2.6 User selection and user editor (F5)
+- [x] 2.7 Main menu and management
+- [x] 3. F6, F7, F8 with tests
+- [x] 4. One message loop, async calls, busy state (A5)
+- [x] 5. Global exception handling
 - [ ] 6. Split large custom controls where it pays off
 - [ ] 7. Architecture tests (SC6) and form smoke test
 - [ ] Acceptance: no business logic in forms, manual checklist confirmed
@@ -179,6 +179,7 @@ Notes:
 
 - Plan change (2026-12-16): phase 7 steps 1 and 2 (PBKDF2 hashing, legacy hashes accepted once) come first in phase 6, because the login window cannot use the new data layer without a real `IPasswordHasher`. `Pbkdf2PasswordHasher`: PBKDF2-HMAC-SHA256, 600,000 iterations from the OWASP Password Storage Cheat Sheet (`docs/evidence/phase6/owasp-pbkdf2.txt`), 16-byte random salt, format `pbkdf2-sha256$iterations$salt$hash`, `FixedTimeEquals`; legacy and weaker hashes succeed with a rehash request. An imported fixture user signs in with the legacy password and then has a PBKDF2 hash (integration test). Phase 6 also carries phase 4 step 6 (remove NHibernate, `DataManager`, `Backend`).
 - Step 1, in progress (2026-12-16): `src/LightPOS.Presentation` with `INavigator`, `IApplicationStartup`, `CurrentUserSession`, the view interfaces and presenters for every window. Not yet done: presenter tests (the plan wants them first; they are the next commit), the WinForms views, the composition, and removing `Backend`. The presenters are not used by the application yet.
+- Steps 2 to 5 (2026-12-16, after the owner reported that the cash window showed only a keypad, F1): all windows are passive views of their presenters, opened by `WinFormsNavigator` as modal dialogs on the one UI thread, each with its own DI scope (A5). The window code-behind was rewritten in one commit instead of one commit per window, because the windows share the new composition root and the switch from `POS.db` to the new database; a mixed state would have shown two databases. The cash window now has an amount field, the total, the change or the reason for refusal, and a confirm button (F1). `Program.Main` composes everything in `ServiceRegistration`; `DatabaseStartup` migrates the database before the login lists users; `ErrorReporting` shows a short message and writes details to `logs\errors.log`. The payment terminal is the simulator unless `Payments:Terminal=http` (phase 8 step 4 done early). A form smoke test creates and shows every window; a test found that the window scopes were disposed synchronously while the unit of work was only async-disposable, which would have thrown on every window close. The three legacy UI tests that pinned F1, F3/F6 and F5 through the old form code were removed; presenter tests cover the fixed behaviour. 311 tests pass; the first-run window opens on a new database (`docs/evidence/phase6/first-run-window.png`). Not done yet: removing `Backend`, NHibernate and `DataManager` (the forms still use its translation helper and UI extensions), the architecture test of step 7, step 6.
 
 ## Phase 7: Security hardening
 

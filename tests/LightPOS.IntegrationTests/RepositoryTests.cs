@@ -115,6 +115,19 @@ public sealed class RepositoryTests
     }
 
     [Fact]
+    public async Task UnitOfWork_DisposedSynchronously_RollsBackToo()
+    {
+        await using var db = await TestDatabase.CreateAsync(Ct);
+        await using (var context = db.NewContext())
+        {
+            using var unitOfWork = new EfUnitOfWork(context);
+            await new LightPOS.Data.Repositories.ProductRepository(context, unitOfWork).AddAsync(new Product(0, "111", "Water", 1.50m, null), Ct);
+        }
+
+        Assert.Equal(0, await db.ScalarAsync("SELECT COUNT(*) FROM Products", Ct));
+    }
+
+    [Fact]
     public async Task DuplicateBarcode_FromTwoTerminals_IsStoppedByTheDatabase()
     {
         await using var db = await TestDatabase.CreateAsync(Ct);

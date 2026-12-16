@@ -3,176 +3,116 @@
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 //
 
+#nullable enable
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using NickAc.LightPOS.Backend.Objects;
 using NickAc.LightPOS.Backend.Translation;
-using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Controls;
 using NickAc.LightPOS.Frontend.Utils;
 using NickAc.ModernUIDoneRight.Controls;
 using NickAc.ModernUIDoneRight.Forms;
-using static NickAc.LightPOS.Frontend.Controls.UserPanel;
 
 namespace NickAc.LightPOS.Frontend.Forms.Users
 {
-    internal class SecureUserLoginForm : ModernForm
+    /// <summary>
+    /// Asks for a password and returns it; it checks nothing itself. The login presenter signs in
+    /// through AuthenticationService and calls it again with the reason when that fails.
+    /// </summary>
+    internal sealed class SecureUserLoginForm : ModernForm
     {
-        #region Constructors
+        private const int ControlPadding = 8;
+        private readonly TextBoxEx _password;
 
-        public SecureUserLoginForm()
+        private SecureUserLoginForm(string userName, string? problem)
         {
             AutoScaleMode = AutoScaleMode.None;
-            Size = new Size(345, 192);
+            Size = new Size(345, problem is null ? 192 : 222);
             Sizable = false;
             TitlebarVisible = false;
             Opacity = 0;
-        }
+            TopMost = true;
+            KeyPreview = true;
 
-        #endregion
-
-        #region Properties
-
-        public User User { get; set; }
-
-        #endregion
-
-        #region Events
-
-        /// <summary>
-        ///     Called to signal to subscribers that login succeded
-        /// </summary>
-        public event EventHandler<UserEventArgs> LoginSucceded;
-
-        #endregion
-
-        #region Fields
-
-        private const int ControlPadding = 8;
-        private const float SizePercentage = 0.65f;
-
-        #endregion
-
-        #region Methods
-
-        public void Recenter(Control c, bool horizontal = true, bool vertical = true)
-        {
-            if (c == null) return;
-            if (horizontal)
-                c.Left = (c.Parent.ClientSize.Width - c.Width) / 2;
-            if (vertical)
-                c.Top = (c.Parent.ClientSize.Height - c.Height) / 2;
-        }
-
-        public void SecureRequest(User usr)
-        {
-            User = usr;
-            AddControls(this);
-            CenterToScreen();
-            ShowDialog();
-        }
-
-        protected virtual void OnLoginSucceded(User e)
-        {
-            var eh = LoginSucceded;
-
-            eh?.Invoke(this, new UserEventArgs(e));
-        }
-
-        private void AddControls(SecureUserLoginForm form)
-        {
-            var translationHelper = new TranslationHelper();
-            var usr = User;
-
-            void EscapeKeyHandler(object s, KeyEventArgs ee)
+            using var translation = new TranslationHelper();
+            var title = AddCentered(new Label
             {
-                if (ee.KeyCode == Keys.Escape && !ee.Control && !ee.Alt && !ee.Shift)
+                AutoSize = true,
+                BackColor = Color.Transparent,
+                Text = translation.GetTranslation("user_login_simple_title"),
+                Font = new Font(Font.FontFamily, 16),
+                Top = ControlPadding,
+            });
+            var name = AddCentered(new Label
+            {
+                AutoSize = true,
+                BackColor = Color.Transparent,
+                Text = userName,
+                Font = new Font(Font.FontFamily, 12),
+                Top = title.Bottom + ControlPadding,
+            });
+            _password = AddCentered(new TextBoxEx
+            {
+                Font = name.Font,
+                UseSystemPasswordChar = true,
+                Width = 241,
+                Top = name.Bottom + 2 * ControlPadding,
+            });
+            var bottom = _password.Bottom;
+            if (problem is not null)
+            {
+                bottom = AddCentered(new Label
                 {
-                    this.InvokeIfRequired(form.Close);
-                    ee.Handled = ee.SuppressKeyPress = true;
-                }
+                    AutoSize = true,
+                    BackColor = Color.Transparent,
+                    ForeColor = Color.Firebrick,
+                    Text = problem,
+                    Top = _password.Bottom + ControlPadding,
+                }).Bottom;
             }
 
-            var mainLabel = new Label
+            var ok = AddCentered(new ModernButton
             {
-                AutoSize = true,
-                BackColor = Color.Transparent,
-                Text = translationHelper.GetTranslation("user_login_simple_title"),
-                Font = new Font(Font.FontFamily, 16),
-                Location = new Point(0, ControlPadding)
-            };
-
-            form.Controls.Add(mainLabel);
-            Recenter(mainLabel, vertical: false);
-
-            var userNameLabel = new Label
+                Text = translation.GetTranslation("user_login_okbutton"),
+                Size = new Size(86, 38),
+                Top = bottom + ControlPadding,
+            });
+            ok.Click += (s, e) =>
             {
-                AutoSize = true,
-                BackColor = Color.Transparent,
-                Text = usr.UserName,
-                Font = new Font(Font.FontFamily, 12),
-                Location = new Point(0, 48)
+                if (string.IsNullOrEmpty(_password.Text)) return;
+                DialogResult = DialogResult.OK;
+                Close();
             };
-
-            form.Controls.Add(userNameLabel);
-            Recenter(userNameLabel, vertical: false);
-
-            var btn = new ModernButton
+            AcceptButton = ok;
+            Load += (s, e) =>
             {
-                Text = translationHelper.GetTranslation("user_login_okbutton"),
-                Size = new Size(86, 38)
+                var from = Opacity;
+                EaseAnimation.Start(400, progress => Opacity = from + (1d - from) * progress);
             };
-            btn.Location = new Point(0 /* Will be centered later */, 192 - ControlPadding - btn.Height);
-
-            var point = new Point(0, 134);
-            point.Offset(0, -8);
-
-            var textBox = new TextBoxEx
-            {
-                Font = userNameLabel.Font,
-                UseSystemPasswordChar = true,
-                Size = new Size(241, 0 /* The textbox sizes automatically */)
-            };
-            point.Offset(0, -textBox.Height);
-            textBox.Location = point;
-
-            form.Controls.Add(textBox);
-            Recenter(textBox, vertical: false);
-
-            //Now we can add the button click
-            btn.Click += (s, ee) =>
-            {
-                if (!string.IsNullOrWhiteSpace(textBox.Text))
-                {
-                    if (usr.CheckPassword(textBox.Text))
-                    {
-                        //Close our smal login-form
-                        form.FormClosed += (sss, eee) => { OnLoginSucceded(usr); };
-                        form.Close();
-                    }
-                    else
-                    {
-                        //Password doesn't work
-                        //Clear the textbox
-                        textBox.Clear();
-                    }
-                }
-            };
-            form.Controls.Add(btn);
-            Recenter(btn, vertical: false);
-            form.AcceptButton = btn;
-            textBox.KeyUp += EscapeKeyHandler;
-            form.KeyUp += EscapeKeyHandler;
-            form.Load += (ss, ee) =>
-            {
-                var fromOpacity = form.Opacity;
-                EaseAnimation.Start(400, progress => form.Opacity = fromOpacity + (1d - fromOpacity) * progress);
-            };
-            translationHelper.Dispose();
-            form.TopMost = true;
         }
 
-        #endregion
+        /// <summary>The typed password, or null when the user cancelled with Escape.</summary>
+        public static string? Ask(IWin32Window? owner, string userName, string? problem)
+        {
+            using var form = new SecureUserLoginForm(userName, problem);
+            form.StartPosition = FormStartPosition.CenterScreen;
+            return form.ShowDialog(owner) == DialogResult.OK ? form._password.Text : null;
+        }
+
+        protected override void OnKeyUp(KeyEventArgs e)
+        {
+            base.OnKeyUp(e);
+            if (e.KeyCode != Keys.Escape || e.Control || e.Alt || e.Shift) return;
+            e.Handled = e.SuppressKeyPress = true;
+            Close();
+        }
+
+        private T AddCentered<T>(T control)
+            where T : Control
+        {
+            Controls.Add(control);
+            control.Left = (ClientSize.Width - control.Width) / 2;
+            return control;
+        }
     }
 }

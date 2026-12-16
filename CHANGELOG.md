@@ -83,8 +83,18 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 - `HttpPaymentGateway`: after a timeout it asks the terminal for the payment status instead of
   charging again.
 - `FileReceiptPrinter`: a MOCK receipt printer that writes text files, marked as not fiscal.
+- `src/LightPOS.Presentation`: presenters and view interfaces for every window (MVP, passive
+  view), tested on Linux.
 
 ### Changed
+
+- Every window is a passive view of a presenter and works on the new data layer and the Core
+  services. The data now lives in `%LOCALAPPDATA%\LightPOS\LightPOS.db`; an existing `POS.db` is
+  brought over with `lightpos-migrate import`.
+- The cash window has an amount field, shows the change or why the amount is refused, and
+  confirms the sale (F1). Card payments use the MOCK terminal, labelled as such.
+- All windows are modal dialogs on one UI thread instead of threads with their own message loops
+  (A5); unexpected errors show a short message and are written to `logs\errors.log`.
 
 - New code builds with nullable reference types, the recommended .NET analyzers and warnings as
   errors; high and critical NuGet advisories fail the build.
@@ -129,6 +139,10 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Fixed
 
+- No sale could be completed: the cash payment always cancelled (F1). Prices typed with a comma
+  were stored a hundred times too high (F3). The delete-user item never appeared (F5). The audit
+  log stored empty product names (F6). Duplicate barcodes failed on a background thread (F8). A
+  product without a category broke the point of sale (F11).
 - The shared NHibernate session factory is no longer disposed after every database call. NHibernate 4
   ignored it; NHibernate 5 throws (A3, first part).
 

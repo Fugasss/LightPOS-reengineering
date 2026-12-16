@@ -1,58 +1,58 @@
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using LightPOS.Core.Abstractions;
+using LightPOS.Core.Application;
 using LightPOS.Infrastructure;
+using LightPOS.Infrastructure.Payments;
+using LightPOS.Infrastructure.Security;
+using LightPOS.Presentation;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using NickAc.LightPOS.Backend.Currency;
-using NickAc.LightPOS.Backend.Objects;
-using NickAc.LightPOS.Backend.Utils;
 using NickAc.LightPOS.Frontend.Composition;
-using NickAc.LightPOS.Frontend.CurrencyImpl;
 using Xunit;
-using CoreUser = LightPOS.Core.Domain.User;
 
 namespace LightPOS.Legacy.Tests
 {
     public sealed class CompositionTests : IDisposable
     {
-        private readonly LegacyDatabase _db = new LegacyDatabase();
+        private readonly string _folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "lightpos-composition", Guid.NewGuid().ToString("N"));
 
         public void Dispose()
         {
-            GlobalStorage.CurrentUser = null;
-            _db.Dispose();
+            if (System.IO.Directory.Exists(_folder)) System.IO.Directory.Delete(_folder, recursive: true);
         }
 
-        private ServiceProvider Compose() =>
+        private ServiceProvider Compose(Dictionary<string, string?>? settings = null) =>
             new ServiceCollection()
-                .AddLightPos(System.IO.Path.Combine(_db.Folder, "LightPOS.db"))
+                .AddLightPos(System.IO.Path.Combine(_folder, "LightPOS.db"), new ConfigurationBuilder().AddInMemoryCollection(settings ?? []).Build())
                 .BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
         [Fact]
-        public void CompositionRoot_ResolvesTheClockAndTheCashPaymentOnly()
+        public void CompositionRoot_ResolvesEveryService()
         {
             using var provider = Compose();
+            using var scope = provider.CreateScope();
 
             Assert.IsType<SystemClock>(provider.GetRequiredService<IClock>());
-            var currencies = provider.GetRequiredService<CurrencyManager>().Currencies;
-            Assert.IsType<MoneyCurrencyImpl>(Assert.Single(currencies));
+            Assert.IsType<CurrentUserSession>(provider.GetRequiredService<ICurrentUser>());
+            Assert.IsType<Pbkdf2PasswordHasher>(provider.GetRequiredService<IPasswordHasher>());
+            Assert.IsType<WinFormsNavigator>(provider.GetRequiredService<INavigator>());
+            Assert.IsType<DatabaseStartup>(scope.ServiceProvider.GetRequiredService<IApplicationStartup>());
+            Assert.NotNull(scope.ServiceProvider.GetRequiredService<SaleService>());
+            Assert.Equal("EUR", provider.GetRequiredService<SalesOptions>().Currency);
         }
 
         [Fact]
-        public void CurrentUser_IsSharedWithTheLegacyForms()
+        public void PaymentTerminal_IsTheSimulatorByDefault_AndTheHttpMockOnRequest()
         {
-            var legacy = NickAc.LightPOS.Backend.Objects.User.CreateUser("Cashier", "pw", UserPermission.DoSale);
-            NickAc.LightPOS.Backend.Data.DataManager.AddUser(legacy);
-            using var provider = Compose();
-            var currentUser = provider.GetRequiredService<ICurrentUser>();
+            using (var provider = Compose())
+                Assert.IsType<SimulatedPaymentGateway>(provider.GetRequiredService<IPaymentGateway>());
 
-            currentUser.SignIn(new CoreUser(legacy.UserId, "Cashier", "hash", LightPOS.Core.Domain.Permissions.DoSale));
-            Assert.Equal(legacy.UserId, GlobalStorage.CurrentUser.UserId);
-            Assert.Equal(legacy.UserId, currentUser.UserId);
-
-            currentUser.SignOut();
-            Assert.Null(GlobalStorage.CurrentUser);
-            Assert.Null(currentUser.UserId);
+            using (var provider = Compose(new() { ["Payments:Terminal"] = "http", ["Payments:BaseAddress"] = "http://127.0.0.1:8080/" }))
+            {
+                Assert.IsType<HttpPaymentGateway>(provider.GetRequiredService<IPaymentGateway>());
+                Assert.Equal(new Uri("http://127.0.0.1:8080/"), provider.GetRequiredService<HttpPaymentGatewayOptions>().BaseAddress);
+            }
         }
     }
 }
