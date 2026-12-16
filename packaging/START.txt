@@ -1,0 +1,40 @@
+LightPOS - start guide
+======================
+
+LightPOS is a point-of-sale application for Windows 10 and 11 (64-bit). This build is a course
+project and not for real sales: card payments and receipts are MOCKS. No money is ever charged.
+
+Starting
+--------
+Unpack the whole ZIP into a folder and start LightPOS.exe. Nothing needs to be installed; the
+.NET runtime is included.
+
+Windows SmartScreen may warn that the publisher is unknown, because the files are not
+code-signed. Check the file first (see below), then choose "More info" and "Run anyway".
+
+On the first start LightPOS asks for an administrator account (passwords need 15 to 128
+characters).
+
+Where the data is
+-----------------
+%LOCALAPPDATA%\LightPOS\LightPOS.db     the database
+%LOCALAPPDATA%\LightPOS\receipts\       MOCK receipts, one text file per sale
+%LOCALAPPDATA%\LightPOS\logs\           errors.log, if something went wrong
+
+Settings, on the command line or in an appsettings.json next to LightPOS.exe:
+  --Database:Path=D:\shop\LightPOS.db      another database file
+  --Payments:Terminal=http                 use the MOCK terminal container (docker compose up -d)
+
+Checking the download
+---------------------
+Compare the hash with SHA256SUMS.txt of the release:
+
+  (Get-FileHash .\LightPOS-<version>-win-x64.zip -Algorithm SHA256).Hash
+
+and check that the program works on this computer without opening a window:
+
+  Start-Process .\LightPOS.exe -ArgumentList --self-test -Wait -PassThru | Select-Object ExitCode
+
+Exit code 0 means it created a temporary database, made one MOCK sale and cleaned up.
+
+More: https://github.com/Fugasss/LightPOS-reengineering

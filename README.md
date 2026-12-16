@@ -25,7 +25,28 @@ The detailed list of changes is in [CHANGELOG.md](CHANGELOG.md).
 | Payments | Cash and MOCK card payments (in-process simulator or the `LightPOS.PaymentMock` HTTP service), idempotent and safe on timeouts; receipts are MOCK text files. No real payment ever happens. |
 | Data | An EF Core data layer with versioned migrations and money in integer cents, used by the whole application. Legacy databases are imported safely with a verified backup and a rehearsed rollback (`docs/rollback.md`). |
 | Findings | All 30 findings of the analysis have a status and evidence in `docs/FINDINGS.md`. Completing a sale works again: the cash window takes the amount and gives the change (F1). |
+| Releases | Every merge to `master` runs the checks on Linux and Windows, the containers and a coverage gate, then publishes a versioned release (`2.0.<build>`) with a portable `.exe` and a ZIP. Both are tested with `--self-test` before the upload and come with SHA-256 checksums. |
 | Development | Commit messages are checked by a `commit-msg` hook that rejects attribution trailers. Enable it with `git config core.hooksPath .githooks`. |
+
+## Download
+
+Every merge to `master` publishes a [release](https://github.com/Fugasss/LightPOS-reengineering/releases/latest)
+with two forms of the same program for 64-bit Windows 10 and 11. Neither needs .NET to be installed.
+
+| File | What it is |
+|---|---|
+| `LightPOS-<version>-win-x64.exe` | One portable file. Start it from any folder. |
+| `LightPOS-<version>-win-x64.zip` | The same program as a folder, with the licence, the third-party notices and `START.txt`. Unpack all of it, then start `LightPOS.exe`. |
+
+The files are not code-signed, so Windows SmartScreen may warn that the publisher is unknown. Check
+the file against `SHA256SUMS.txt` of the release first:
+
+```powershell
+(Get-FileHash .\LightPOS-<version>-win-x64.exe -Algorithm SHA256).Hash
+```
+
+`LightPOS.exe --self-test` checks the program on this computer without opening a window: it makes
+one MOCK sale in a temporary database and exits with code 0.
 
 ## Building
 
