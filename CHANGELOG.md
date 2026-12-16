@@ -90,6 +90,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Changed
 
+- New and changed passwords need 15 to 128 characters, checked in `UserService`, so the first-run
+  window, the user editor and any other caller get the same rule.
 - After three failed sign-ins for a user name, every further attempt waits, doubling from 5 s up
   to 15 minutes. The count is stored in the database, so a restart does not reset it (S5).
 - The legacy backend (`Backend`, NHibernate, FluentNHibernate, `DataManager`, `GlobalStorage`) is

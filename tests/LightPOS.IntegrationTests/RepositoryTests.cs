@@ -20,8 +20,8 @@ public sealed class RepositoryTests
         var currentUser = new TestCurrentUser();
         await using var app = AppHarness.Build(db, currentUser);
 
-        var admin = await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "pw", Ct));
-        var signedIn = await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("ADMIN", "pw", Ct));
+        var admin = await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "correct-horse-1", Ct));
+        var signedIn = await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("ADMIN", "correct-horse-1", Ct));
         var drinks = await app.InScopeAsync<CatalogService, Result<Category>>(s => s.CreateCategoryAsync("Drinks", 0.23m, Ct));
         var water = await app.InScopeAsync<CatalogService, Result<Product>>(s => s.CreateProductAsync("111", "Water", 1.50m, drinks.Value.Id, Ct));
         var giftBag = await app.InScopeAsync<CatalogService, Result<Product>>(s => s.CreateProductAsync("555", "Gift bag", 2.00m, null, Ct));
@@ -56,8 +56,8 @@ public sealed class RepositoryTests
         await using var db = await TestDatabase.CreateAsync(Ct);
         var currentUser = new TestCurrentUser();
         await using var app = AppHarness.Build(db, currentUser);
-        await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "pw", Ct));
-        await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("Admin", "pw", Ct));
+        await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "correct-horse-1", Ct));
+        await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("Admin", "correct-horse-1", Ct));
         var water = (await app.InScopeAsync<CatalogService, Result<Product>>(s => s.CreateProductAsync("111", "Water", 1.50m, null, Ct))).Value;
 
         for (var i = 0; i < 2; i++)

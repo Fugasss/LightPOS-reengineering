@@ -17,8 +17,8 @@ public sealed class PaymentSaleTests(PaymentMockFactory factory) : IClassFixture
     {
         var db = await TestDatabase.CreateAsync(Ct);
         var app = AppHarness.Build(db, new TestCurrentUser(), gateway: gateway);
-        await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "pw", Ct));
-        await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("Admin", "pw", Ct));
+        await app.InScopeAsync<UserService, Result<User>>(s => s.CreateFirstAdministratorAsync("Admin", "correct-horse-1", Ct));
+        await app.InScopeAsync<AuthenticationService, Result<User>>(s => s.SignInAsync("Admin", "correct-horse-1", Ct));
         var water = (await app.InScopeAsync<CatalogService, Result<Product>>(s => s.CreateProductAsync("111", "Water", 1.50m, null, Ct))).Value;
         return (db, app, water);
     }

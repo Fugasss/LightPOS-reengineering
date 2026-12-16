@@ -289,7 +289,7 @@ public sealed class PresenterTests
         var view = new FakeUserEditorView();
         var presenter = new UserEditorPresenter(view, _f.Users, _f.Authentication, UserEditorMode.FirstRun, null);
         await presenter.LoadAsync();
-        view.Password = "pw";
+        view.Password = "correct-horse-1";
 
         await presenter.SaveAsync();
 
@@ -302,7 +302,7 @@ public sealed class PresenterTests
     public async Task UserEditor_ServiceRefusal_IsShownAndTheWindowStaysOpen()
     {
         _f.SignInAs(Permissions.DoSale);
-        var view = new FakeUserEditorView { UserName = "New", Password = "pw" };
+        var view = new FakeUserEditorView { UserName = "New", Password = "correct-horse-1" };
 
         await new UserEditorPresenter(view, _f.Users, _f.Authentication, UserEditorMode.Create, null).SaveAsync();
 
