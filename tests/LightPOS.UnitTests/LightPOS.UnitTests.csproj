@@ -12,6 +12,8 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <!-- Line coverage of Core for the gate in CI (MIT). -->
+    <PackageReference Include="coverlet.MTP" />
   </ItemGroup>
 
   <ItemGroup>

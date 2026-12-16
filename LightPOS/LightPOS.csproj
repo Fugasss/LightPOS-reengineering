@@ -14,6 +14,10 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <AnalysisMode>Default</AnalysisMode>
     <ApplicationIcon>..\SharedResources\lightpos.ico</ApplicationIcon>
+    <!-- Properties\AssemblyInfo.cs keeps the old descriptive attributes; the version comes from
+         Directory.Build.props, so these two are generated again. -->
+    <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>true</GenerateAssemblyFileVersionAttribute>
   </PropertyGroup>
 
 
