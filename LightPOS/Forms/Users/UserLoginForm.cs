@@ -20,6 +20,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
             InitializeComponent();
             WindowState = FormWindowState.Maximized;
             translationHelper1.Translate(this);
+            // The release version (major.minor.build), the same as in the assembly and the release tag.
+            Text = $"{Text} ({Application.ProductVersion})";
             panel1.UserClick += (s, id) => UserChosen?.Invoke(this, id);
         }
 

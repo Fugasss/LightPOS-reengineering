@@ -6,6 +6,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using LightPOS.Core.Application;
 using LightPOS.Data;
@@ -22,9 +23,13 @@ namespace NickAc.LightPOS.Frontend
         /// <summary>
         ///     The main entry point for the application.
         /// </summary>
+        // Async only for the self-test. The window path has no await before Application.Run, so it
+        // runs synchronously on this STA thread, as the message loop requires.
         [STAThread]
-        private static void Main(string[] args)
+        private static async Task<int> Main(string[] args)
         {
+            if (SelfTest.IsRequested(args)) return await SelfTest.RunAsync(Console.Out).ConfigureAwait(false);
+
             // Keep the layout of .NET Framework 4.8, which the forms were designed for: no DPI
             // awareness (the application had no manifest) and Microsoft Sans Serif 8.25 as the
             // default font. .NET 10 would otherwise use system DPI awareness and Segoe UI 9, which
@@ -56,6 +61,7 @@ namespace NickAc.LightPOS.Frontend
             _ = new LoginPresenter(login, services.GetRequiredService<UserService>(), services.GetRequiredService<AuthenticationService>(),
                 services.GetRequiredService<INavigator>(), services.GetRequiredService<IApplicationStartup>());
             Application.Run(login);
+            return 0;
         }
     }
 }
