@@ -11,6 +11,9 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Added
 
+- `Dockerfile`, `docker-compose.yml` and `.dockerignore`: the MOCK payment terminal as a
+  non-root, health-checked container on `127.0.0.1:8080`, and the platform-neutral tests as a
+  container that runs against it and writes TRX and JUnit reports to `artifacts/`.
 - `docs/threat-model.md`: what is protected, from whom, and where the protection ends.
 - A test that no part of the application uses MEF plug-in loading or `BinaryFormatter` (S1, S2).
 - `.github/dependabot.yml` (weekly NuGet and GitHub Actions updates) and

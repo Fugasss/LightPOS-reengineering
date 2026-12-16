@@ -9,7 +9,7 @@ using Xunit;
 namespace LightPOS.IntegrationTests;
 
 /// <summary>Sales through the services, the real data layer and both card terminals.</summary>
-public sealed class PaymentSaleTests(PaymentMockFactory factory) : IClassFixture<PaymentMockFactory>
+public sealed class PaymentSaleTests(PaymentMockEndpoint factory) : IClassFixture<PaymentMockEndpoint>
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -27,7 +27,7 @@ public sealed class PaymentSaleTests(PaymentMockFactory factory) : IClassFixture
 
     private IPaymentGateway Terminal(string kind, PaymentScenario scenario) => kind == "simulated"
         ? new SimulatedPaymentGateway(new SimulatedTerminalOptions { Scenario = scenario })
-        : new HttpPaymentGateway(factory.CreateClient(), new HttpPaymentGatewayOptions { BaseAddress = factory.Server.BaseAddress, Scenario = scenario });
+        : new HttpPaymentGateway(factory.CreateClient(), new HttpPaymentGatewayOptions { BaseAddress = factory.BaseAddress, Scenario = scenario });
 
     [Theory]
     [MemberData(nameof(Terminals))]

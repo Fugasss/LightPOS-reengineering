@@ -208,12 +208,16 @@ Notes:
 
 ## Phase 8: Containers
 
-- [ ] 1. `Dockerfile` for `LightPOS.PaymentMock`
-- [ ] 2. Test target in the `Dockerfile`
-- [ ] 3. `docker-compose.yml`
+- [x] 1. `Dockerfile` for `LightPOS.PaymentMock`
+- [x] 2. Test target in the `Dockerfile`
+- [x] 3. `docker-compose.yml`
 - [ ] 4. Setting to use the container from the desktop application
 - [ ] 5. `.dockerignore` and CI job
 - [ ] Acceptance: the three compose commands work on a clean clone
+
+Notes:
+
+- Steps 1 to 3 (2026-12-16): one multi-stage `Dockerfile`. The base images are pinned by version and digest: SDK 10.0.301 (as `global.json`) and the ASP.NET 10.0.9 chiseled runtime, which has no shell and runs as the non-root user `app`. Restore uses only project and lock files, with `--locked-mode`. The chiseled image has no curl, so the health check runs the mock itself with the argument `healthcheck`, which asks `/health` and returns 0 or 1. The `tests` target builds the unit and integration tests and writes TRX and JUnit reports to `/artifacts`. `docker-compose.yml` publishes `payment-mock` on `127.0.0.1:8080` only, with a read-only root file system, no capabilities and `no-new-privileges`; `tests` is in the profile `test`, waits for the mock to be healthy and mounts `./artifacts`. With `LIGHTPOS_PAYMENT_MOCK_URL` set, the payment tests talk to the container instead of an in-process mock; stopping the container makes exactly those tests fail (`docs/evidence/phase8/tests-without-the-container.txt`).
 
 ## Phase 9: CI and releases
 

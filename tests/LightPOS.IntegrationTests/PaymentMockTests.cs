@@ -19,7 +19,45 @@ public sealed class PaymentMockFactory : WebApplicationFactory<Program>
     }
 }
 
-public sealed class PaymentMockTests(PaymentMockFactory factory) : IClassFixture<PaymentMockFactory>
+/// <summary>
+/// The mock terminal the tests talk to. Normally it runs in the test process. When
+/// LIGHTPOS_PAYMENT_MOCK_URL is set, as in the <c>tests</c> service of docker-compose.yml, the same
+/// tests run over the network against the container instead, which tests the image itself.
+/// </summary>
+public sealed class PaymentMockEndpoint : IDisposable
+{
+    public const string UrlVariable = "LIGHTPOS_PAYMENT_MOCK_URL";
+
+    private readonly PaymentMockFactory? _factory;
+    private readonly HttpClient? _remote;
+
+    public PaymentMockEndpoint()
+    {
+        var url = Environment.GetEnvironmentVariable(UrlVariable);
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            _factory = new PaymentMockFactory();
+            BaseAddress = _factory.Server.BaseAddress;
+        }
+        else
+        {
+            BaseAddress = new Uri(url.EndsWith('/') ? url : url + "/");
+            _remote = new HttpClient { BaseAddress = BaseAddress };
+        }
+    }
+
+    public Uri BaseAddress { get; }
+
+    public HttpClient CreateClient() => _factory?.CreateClient() ?? _remote!;
+
+    public void Dispose()
+    {
+        _factory?.Dispose();
+        _remote?.Dispose();
+    }
+}
+
+public sealed class PaymentMockTests(PaymentMockEndpoint factory) : IClassFixture<PaymentMockEndpoint>
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -28,7 +66,7 @@ public sealed class PaymentMockTests(PaymentMockFactory factory) : IClassFixture
     private HttpPaymentGateway Gateway(PaymentScenario scenario, TimeSpan? timeout = null) =>
         new(factory.CreateClient(), new HttpPaymentGatewayOptions
         {
-            BaseAddress = factory.Server.BaseAddress,
+            BaseAddress = factory.BaseAddress,
             Scenario = scenario,
             Timeout = timeout ?? TimeSpan.FromSeconds(10),
         });

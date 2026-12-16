@@ -3,6 +3,27 @@ using System.Globalization;
 using System.Text.Json.Serialization;
 using LightPOS.PaymentMock;
 
+// The container image has no shell and no curl, so its health check runs this program again:
+// "healthcheck" asks the running server for /health and returns 0 when it answers 200.
+if (args is ["healthcheck", ..])
+{
+    var port = Environment.GetEnvironmentVariable("ASPNETCORE_HTTP_PORTS")?.Split(';', ',')[0] ?? "8080";
+    using var probe = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+    try
+    {
+        using var response = await probe.GetAsync(new Uri($"http://127.0.0.1:{port}/health")).ConfigureAwait(false);
+        return response.IsSuccessStatusCode ? 0 : 1;
+    }
+    catch (HttpRequestException)
+    {
+        return 1;
+    }
+    catch (TaskCanceledException)
+    {
+        return 1;
+    }
+}
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
@@ -18,7 +39,8 @@ app.MapPost("/payments", PaymentEndpoints.CreateAsync)
     .WithSummary("Charge an amount. MOCK: no real payment; the result follows the scenario.");
 app.MapGet("/payments/{id}", PaymentEndpoints.Get)
     .WithSummary("The payment with this id, which is the idempotency key of its request.");
-app.Run();
+await app.RunAsync().ConfigureAwait(false);
+return 0;
 
 public partial class Program;
 

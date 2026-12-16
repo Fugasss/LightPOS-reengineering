@@ -1,0 +1,29 @@
+# docker compose stop payment-mock; docker compose --profile test run --rm --no-deps tests
+# 2026-12-16T08:27:18Z: the payment terminal container is stopped, so the payment tests that use it must fail. Exit code: 2
+/src/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll (net10.0|x64) passed (747ms)
+Test run summary: Passed!
+  total: 262
+  failed: 0
+  succeeded: 262
+  skipped: 0
+failed LightPOS.IntegrationTests.PaymentSaleTests.DeclinedCardPayment_StoresNothing(terminal: "http") (20s 244ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.Approve_ReturnsAReference (27s 852ms)
+failed LightPOS.IntegrationTests.PaymentSaleTests.ApprovedCardPayment_StoresACompleteSale(terminal: "http") (20s 160ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.RepeatedKey_ReturnsTheFirstResult (43s 637ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.InvalidRequest_IsRejected(amount: 1, currency: "EUR", validKey: False) (3s 958ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.InvalidRequest_IsRejected(amount: 1, currency: "EURO", validKey: True) (3s 962ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.InvalidRequest_IsRejected(amount: 1.555, currency: "EUR", validKey: True) (3s 971ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.InvalidRequest_IsRejected(amount: 0, currency: "EUR", validKey: True) (3s 965ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.RepeatedKey_ForAnotherAmount_IsAConflict (3s 953ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.Error_IsAFailureNotAnException (15s 862ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.UnknownPayment_IsNotFound (3s 965ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.Timeout_IsResolvedByAStatusQuery_WithoutASecondCharge (1s 203ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.Health_IsOk (6s 711ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.OpenApiDocument_DescribesThePaymentEndpoints (3s 967ms)
+failed LightPOS.IntegrationTests.PaymentMockTests.Decline_IsDeclinedWithoutReference (15s 850ms)
+/src/tests/LightPOS.IntegrationTests/bin/Release/net10.0/LightPOS.IntegrationTests.dll (net10.0|x64) failed with 15 error(s) (2m 19s 235ms)
+Test run summary: Failed!
+  total: 51
+  failed: 15
+  succeeded: 36
+  skipped: 0
