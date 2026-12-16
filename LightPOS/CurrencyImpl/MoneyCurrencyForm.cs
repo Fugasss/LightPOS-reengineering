@@ -55,7 +55,8 @@ namespace NickAc.LightPOS.Frontend.CurrencyImpl
 
         public event EventHandler? ConfirmChosen;
 
-        public event EventHandler? Closed;
+        // Hides the obsolete Form.Closed on purpose; the view interface names its event Closed.
+        public new event EventHandler? Closed;
 
         public override Size MaximumSize
         {

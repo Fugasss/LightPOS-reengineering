@@ -43,7 +43,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
 
         public event EventHandler? NewCategoryChosen;
 
-        public event EventHandler? Closed;
+        // Hides the obsolete Form.Closed on purpose; the view interface names its event Closed.
+        public new event EventHandler? Closed;
 
         public override Size MaximumSize
         {
@@ -53,7 +54,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
 
         public string Barcode => textBoxEx1.Text;
 
-        public string ProductName => textBox1.Text;
+        // Hides Control.ProductName (the assembly product name), which the editor does not use.
+        public new string ProductName => textBox1.Text;
 
         public string PriceText => textBoxEx2.Text;
 
@@ -66,7 +68,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
             foreach (var category in categories) comboBox2.Items.Add(category);
             comboBox2.SelectedIndex = 0;
             for (var i = 0; i < comboBox2.Items.Count; i++)
-                if (((CategoryOption)comboBox2.Items[i]).Id == selected) comboBox2.SelectedIndex = i;
+                if (comboBox2.Items[i] is CategoryOption option && option.Id == selected) comboBox2.SelectedIndex = i;
         }
 
         public void ShowError(ProductField field, string? message)
@@ -74,10 +76,10 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
             switch (field)
             {
                 case ProductField.Price:
-                    ShowIcon(textBoxEx2, pictureBox2, message);
+                    ShowFieldError(textBoxEx2, pictureBox2, message);
                     break;
                 case ProductField.Barcode:
-                    ShowIcon(textBoxEx1, pictureBox1, message);
+                    ShowFieldError(textBoxEx1, pictureBox1, message);
                     if (message != null) MessageBox.Show(this, message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     break;
                 default:
@@ -94,8 +96,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
             textBoxEx1.Clear();
             textBoxEx2.Clear();
             comboBox2.SelectedIndex = comboBox2.Items.Count > 0 ? 0 : -1;
-            ShowIcon(textBoxEx1, pictureBox1, null);
-            ShowIcon(textBoxEx2, pictureBox2, null);
+            ShowFieldError(textBoxEx1, pictureBox1, null);
+            ShowFieldError(textBoxEx2, pictureBox2, null);
             textBox1.Focus();
         }
 
@@ -120,7 +122,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
         private static void AdaptToErrorImage(Control target, Control errorImage) =>
             target.Width = (errorImage.Visible ? errorImage.Left - 8 : errorImage.Right) - target.Left;
 
-        private void ShowIcon(Control field, PictureBox icon, string? message)
+        private void ShowFieldError(Control field, PictureBox icon, string? message)
         {
             icon.Visible = message != null;
             _tips.SetToolTip(icon, message ?? string.Empty);

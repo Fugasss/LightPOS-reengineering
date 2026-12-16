@@ -51,7 +51,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
 
         public event EventHandler? DeactivateChosen;
 
-        public event EventHandler? Closed;
+        // Hides the obsolete Form.Closed on purpose; the view interface names its event Closed.
+        public new event EventHandler? Closed;
 
         public override Size MaximumSize
         {
@@ -59,7 +60,7 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
             set => base.MaximumSize = value;
         }
 
-        public new string UserName => textBox1.Text;
+        public string UserName => textBox1.Text;
 
         public string Password => textBoxEx1.Text;
 

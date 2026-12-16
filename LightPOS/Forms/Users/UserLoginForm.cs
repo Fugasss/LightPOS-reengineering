@@ -29,7 +29,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Users
 
         public event EventHandler<int>? UserChosen;
 
-        public event EventHandler? Closed;
+        // Hides the obsolete Form.Closed on purpose; the view interface names its event Closed.
+        public new event EventHandler? Closed;
 
         public override Size MaximumSize
         {
