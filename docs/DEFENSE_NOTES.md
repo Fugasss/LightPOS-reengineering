@@ -27,8 +27,8 @@ no hours of manual work were recorded.
 
 **How were changes to the plan handled?**
 Every deviation is written down with its reason in [PROGRESS.md](PROGRESS.md) before or with the
-change. Examples: the A3 fix was moved before the NHibernate 5 upgrade because 22 tests failed
-without it (phase 2, step 5); switching the forms to the new data layer was moved from phase 4 to
+change. Examples: the A3 fix was moved before the NHibernate 5 upgrade because the characterisation
+tests failed without it (phase 2, step 5; `docs/evidence/phase2/a3-failing-test.txt`); switching the forms to the new data layer was moved from phase 4 to
 phase 6 so that every form changes only once.
 
 **How do you know the findings were real?**

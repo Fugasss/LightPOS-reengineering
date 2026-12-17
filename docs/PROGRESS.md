@@ -1,6 +1,6 @@
 # Progress
 
-The plan is in [`REENGINEERING_PLAN.md`](REENGINEERING_PLAN.md); the working rules are in [`../CLAUDE.md`](../CLAUDE.md).
+The plan is in [`REENGINEERING_PLAN.md`](REENGINEERING_PLAN.md); the working rules for the assistant are kept locally, outside the repository.
 One line per step. A step is checked only after its acceptance check was run and passed.
 Notes record splits, deviations from the plan and anything that was not run.
 
@@ -249,8 +249,8 @@ Notes:
 - [x] 9. "Use of AI tools" section, confirmed by the owner
 - [x] 10. `docs/presentation_outline.md`
 - [x] 11. `README.md`
-- [ ] 12. Link check and clean-clone run of every documented command
-- [ ] Acceptance: every number in the documentation is in `docs/evidence/`
+- [x] 12. Link check and clean-clone run of every documented command
+- [x] Acceptance: every number in the documentation is in `docs/evidence/`
 
 Notes:
 
@@ -268,3 +268,5 @@ Notes:
 - Mock label in the logs (2026-12-17), found while writing the README: the working rules ask for every simulated part to be labelled as a mock in the UI, the README and the logs, but the three log messages of `LightPOS.PaymentMock` began with "Payment". `PaymentMockLogTests.EveryPaymentLogMessage_SaysMock` captures the log of a charge, a repeated request and a key conflict; it failed for all three (`docs/evidence/phase10/mock-log-failing-test.txt`) and passes now. 343 tests pass.
 - Step 11 (2026-12-17): `README.md` follows section 6 of the plan: badges and the payment window capture of phase 6 with its MOCK notice, origin, a before-and-after table whose values come from `docs/evaluation.md`, what changed, quick start, first run, what is mocked, a configuration table read from `ServiceRegistration` and `HttpPaymentGateway`, legacy upgrade, development, documentation index, credits and licence. The author is named by the GitHub handle, which the repository already shows. Every relative link was checked to exist.
 - Step 9 (2026-12-17): the section "Use of AI tools" of the report (tool and model, stages, how the results were checked, limits) was put to the owner, who confirmed it as written; the draft note is replaced by the date of the confirmation. Slide 12 of the outline uses it.
+- Step 12 (2026-12-17): `scripts/check-links.ps1` checks relative links, heading anchors and, with `-External`, web links of every tracked Markdown file; a throwaway repository with a bad path and a bad anchor made it fail as it should. A fresh clone of the pushed branch (commit `625b711`) ran every documented command (`docs/evidence/after/clean-clone.txt`): build, 343 tests, start check, `--self-test`, the legacy import of the fixture and `inspect`, the backup hash, format, vulnerable packages, the runtime check, the report build, the compose config, the hook setting and the demo preparation with the legacy build at `51ccabe`. The link check found `PROGRESS.md` linking to the local-only `CLAUDE.md`, which existed on this computer and so had passed here; the link is gone and the checker now accepts only tracked files. Not complete on the clone: the release download, stopped by hand after 13 minutes of a slow network (it passed in phase 9), and the three compose commands, because Docker was not running; CI ran them on a fresh checkout of the same commit (run 50027076777, all jobs green, the terminal log reads "MOCK payment ..."). Not run: `scripts/metrics.ps1` and the rollback drill, whose outputs are in `docs/evidence/after/` and `docs/evidence/phase6/`.
+- Acceptance (2026-12-17): the measured numbers of README, report, evaluation, defence notes and outline were looked up in `docs/evidence/` (tests per project, coverage, lines, complexity, duplication, warnings, inspections, vulnerable packages, runtime versions, PBKDF2 iterations). One number had no evidence file, the 22 tests that failed in phase 2 before the A3 fix; the report and the defence notes now point to `docs/evidence/phase2/a3-failing-test.txt` instead of quoting it. The estimates (`governance.md`) and the decision matrix (`modernization.md`) are the author's assessment and are labelled so; they are not measurements.

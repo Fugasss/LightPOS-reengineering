@@ -15,6 +15,15 @@ $ErrorActionPreference = 'Stop'
 Push-Location $Root
 try {
     $files = git ls-files '*.md' | Where-Object { $_ -notlike 'external/*' }
+    # A link must point to a file in the repository, not to a file that exists only on this
+    # computer (an ignored or local file), so the targets are compared with the tracked files.
+    $tracked = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($path in git ls-files) {
+        $full = [IO.Path]::GetFullPath((Join-Path $Root $path))
+        [void]$tracked.Add($full)
+        $folder = Split-Path $full
+        while ($folder.Length -gt $Root.Length -and $tracked.Add($folder)) { $folder = Split-Path $folder }
+    }
 } finally {
     Pop-Location
 }
@@ -64,8 +73,8 @@ foreach ($file in $files) {
             $checked++
             $path, $anchor = $target -split '#', 2
             $resolved = if ($path) { [IO.Path]::GetFullPath((Join-Path (Split-Path $full) ([Uri]::UnescapeDataString($path)))) } else { $full }
-            if (-not (Test-Path -LiteralPath $resolved)) {
-                Write-Host "BROKEN ${file}:$lineNumber $target (no such file)"
+            if (-not $tracked.Contains($resolved.TrimEnd('\', '/'))) {
+                Write-Host "BROKEN ${file}:$lineNumber $target (not a file of the repository)"
                 $broken++
                 continue
             }

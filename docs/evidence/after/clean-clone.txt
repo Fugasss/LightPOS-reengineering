@@ -1,0 +1,167 @@
+﻿# Every command of the documentation, run on a fresh clone of the pushed branch phase/10-evaluation
+# (commit 625b711), 2026-12-17, Windows 11, SDK 10.0.405, by the clean-clone script of the session.
+# Output is copied from the run; lines were filtered to the results, paths shortened to <clone> and <home>.
+#
+# Notes on the run:
+# - scripts/check-links.ps1 found one broken link, docs/PROGRESS.md -> ../CLAUDE.md, a file that exists only on
+#   the author's computer. The link was removed and the script now accepts only tracked files; re-run after the
+#   fix on the working tree: '30 files, 112 links checked, 0 broken.' (external links included).
+# - gh release download was stopped by hand after 13 minutes: the network had delivered 14,962,624 bytes of the .exe, so
+#   the hash comparison below compares an incomplete file and its 'False' means nothing. The same download and
+#   hash check of release v2.0.45 passed in phase 9 (docs/evidence/phase9/release-2.0.45.txt).
+# - docker compose up / run tests / down: Docker was not running on this computer. The containers job of CI ran
+#   the three commands on a fresh checkout of the same commit 625b711 (run 50027076777):
+#     docker compose up --build -d --wait   -> Container lightpos-payment-mock-1 Healthy
+#     docker compose --profile test run --build --rm tests -> unit total: 262, failed: 0; integration total: 53, failed: 0
+#     docker compose logs payment-mock      -> 'MOCK payment 7aeb1957...: Approved, 5.69 EUR, scenario Approve'
+#     docker compose down -v                -> success
+# - Not run on the clone: scripts/metrics.ps1 (it produced docs/evidence/after/ on commit 62946a6) and
+#   scripts/rollback-drill.ps1 (its last run is docs/evidence/phase6/rollback-drill.log).
+
+
+## git clone --branch phase/10-evaluation (fresh clone of the pushed branch)
+625b711 docs(demo): download the latest release instead of v2.0.45
+exit code 0 (3 s)
+
+## dotnet --version (SDK selected by global.json)
+10.0.405
+exit code 0 (0 s)
+
+## dotnet build LightPOS.sln -c Release
+    30 Warning(s)
+    0 Error(s)
+exit code 0 (4 s)
+
+## dotnet test --solution LightPOS.sln -c Release --no-build
+Test run summary: Passed!
+  total: 343
+  failed: 0
+  succeeded: 343
+exit code 0 (7 s)
+
+## LightPOS\bin\Release\net10.0-windows\LightPOS.exe (start check, Database__Path in a temporary folder)
+OK: window 'LightPOS - User Login (2.0.0)' after 1 s.
+OK: no 'none' window within 5 s; windows: LightPOS - User Management, LightPOS - User Login (2.0.0).
+exit code 0 (7 s)
+
+## LightPOS.exe --self-test
+self-test exit code 0
+exit code 0 (2 s)
+
+## lightpos-migrate import --legacy <copy of the fixture> --target <temporary>
+step done: backup
+step done: users
+step done: categories
+step done: products
+step done: audit
+step done: sales
+step done: verify
+{
+  "AlreadyImported": false,
+  "SourceSha256": "ca400562f245364aff14858cde3567476a029ca237f25a4b144139fb9d9146ec",
+  "BackupPath": "C:\\lpcc\\legacy\\backups\\POS-20261217100400-ca400562.db",
+  "Legacy": {
+    "Users": 3,
+    "Categories": 2,
+    "Products": 5,
+    "AuditEntries": 13,
+    "Sales": 1,
+    "ProductPriceSum": 9.19,
+    "SaleTotalSum": 5.121
+  },
+  "Imported": {
+    "Users": 3,
+    "Categories": 2,
+    "Products": 5,
+    "AuditEntries": 13,
+    "Sales": 1,
+    "ProductPriceSum": 9.19,
+    "SaleTotalSum": 5.121
+  },
+  "CustomersNotImported": 1,
+  "Warnings": [
+    "1 customer record(s) not imported: the new application has no customers; legacy sales keep only their totals."
+  ]
+}
+Imported into <clone>\legacy\LightPOS.db.
+exit code 0 (1 s)
+
+## lightpos-migrate inspect --database <the imported file>
+AuditEntries = 13
+Categories = 2
+LegacyImports = 1
+LegacySales = 1
+Products = 5
+SaleLines = 0
+Sales = 0
+SignInAttempts = 0
+Users = 3
+__EFMigrationsHistory = 3
+__EFMigrationsLock = 0
+exit code 0 (0 s)
+
+## (Get-FileHash POS.db -Algorithm SHA256).Hash.ToLowerInvariant() (docs/rollback.md)
+ca400562f245364aff14858cde3567476a029ca237f25a4b144139fb9d9146ec
+ca400562f245364aff14858cde3567476a029ca237f25a4b144139fb9d9146ec (the fixture in the clone, unchanged)
+exit code 0 (0 s)
+
+## dotnet format LightPOS.sln --verify-no-changes
+exit code 0 (11 s)
+
+## dotnet list LightPOS.sln package --vulnerable --include-transitive
+The given project `LightPOS` has no vulnerable packages given the current sources.
+The given project `ModernUIDoneRight` has no vulnerable packages given the current sources.
+The given project `LightPOS.WinForms.Tests` has no vulnerable packages given the current sources.
+The given project `LightPOS.Core` has no vulnerable packages given the current sources.
+The given project `LightPOS.UnitTests` has no vulnerable packages given the current sources.
+The given project `LightPOS.Infrastructure` has no vulnerable packages given the current sources.
+The given project `LightPOS.Data` has no vulnerable packages given the current sources.
+The given project `LightPOS.IntegrationTests` has no vulnerable packages given the current sources.
+The given project `LightPOS.Migrator` has no vulnerable packages given the current sources.
+The given project `LightPOS.PaymentMock` has no vulnerable packages given the current sources.
+The given project `LightPOS.Presentation` has no vulnerable packages given the current sources.
+exit code 0 (6 s)
+
+## scripts/check-dotnet-runtime.ps1
+OK: SDK 10.0.405 (global.json) bundles runtime 10.0.16; latest 10.0 runtime is 10.0.16.
+OK: Runtime image (Dockerfile) 10.0.16; latest 10.0 runtime is 10.0.16.
+exit code 0 (2 s)
+
+## scripts/check-links.ps1 -External
+BROKEN docs/PROGRESS.md:3 ../CLAUDE.md (no such file)
+30 files, 113 links checked, 1 broken.
+exit code 1 (2 s)
+
+## scripts/build-report.ps1
+Wrote <clone>\LightPOS\docs\report\report.pdf (197106 bytes)
+exit code 0 (4 s)
+
+## docker compose config --quiet
+exit code 0 (0 s)
+
+## git config core.hooksPath .githooks
+.githooks
+exit code 0 (0 s)
+
+## git worktree add ..\lightpos-legacy 51ccabe
+Preparing worktree (detached HEAD 51ccabe)
+HEAD is now at 51ccabe Merge phase 5: payments and receipts
+exit code 0 (0 s)
+
+## dotnet build ..\lightpos-legacy\LightPOS\LightPOS.csproj -c Release
+    60 Warning(s)
+    0 Error(s)
+exit code 0 (3 s)
+
+## Start-Process ..\lightpos-legacy\...\LightPOS.exe -WorkingDirectory <empty folder> (start check)
+OK: window 'LightPOS - User Login' after 1 s.
+exit code 0 (1 s)
+
+## gh release download --repo Fugasss/LightPOS-reengineering --pattern "*.exe" --pattern SHA256SUMS.txt (latest release)
+LightPOS-2.0.45-win-x64.exe
+SHA256SUMS.txt
+hash matches SHA256SUMS.txt: False
+exit code -1 (799 s)
+
+## git worktree remove ..\lightpos-legacy --force
+exit code 0 (0 s)

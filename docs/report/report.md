@@ -58,7 +58,8 @@ control and the risk register.
   were not recorded, so the estimates cannot be compared with reality.
 - **Change control.** Every deviation from the plan is written down with its reason in
   [`docs/PROGRESS.md`](../PROGRESS.md). Examples: the A3 fix was moved before the NHibernate 5
-  upgrade after 22 tests failed without it; the switch of the forms to the new data layer was moved
+  upgrade after the characterisation tests failed without it, with the failing test of the fix
+  in `docs/evidence/phase2/a3-failing-test.txt`; the switch of the forms to the new data layer was moved
   from phase 4 to phase 6 so that each form changes once; PBKDF2 hashing was moved from phase 7 to
   phase 6 because the new login needed it.
 - **Traceability.** Eleven pull requests, one per phase plus one that recorded the first release;
