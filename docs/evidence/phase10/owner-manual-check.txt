@@ -1,0 +1,9 @@
+# Manual check of release v2.0.57 by the owner, reported in the session on 2026-12-17.
+# Not run by the assistant; recorded as the owner stated it.
+
+Form started: LightPOS-2.0.57-win-x64.exe (the single file), on the owner's Windows computer.
+Result: the application started and a cash sale was completed.
+
+Not started by hand: the ZIP form. It is covered by the CI self-test of the release job, which
+unpacks the ZIP and runs LightPOS.exe --self-test (docs/evidence/phase10/release-2.0.57.txt:
+"LightPOS 2.0.57 self-test passed: sale 1, total 3.00, receipt written.").
