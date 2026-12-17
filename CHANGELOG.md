@@ -10,6 +10,12 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ## [Unreleased]
 
+### Added
+
+- A back arrow in the top-left corner of every window. The windows are full-screen without a
+  title bar, so until now Alt+F4 was the only way back to the previous screen; on the first
+  window the arrow ends the application.
+
 ## [2.0.66] - 2026-12-17
 
 The application is the same as in `2.0.57`; only a test changed.
