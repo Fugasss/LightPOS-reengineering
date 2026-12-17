@@ -82,6 +82,30 @@ public sealed class CatalogServiceTests
         Assert.Equal(savesBefore, _f.Store.Saves);
     }
 
+    [Theory]
+    [InlineData("", "Water", "A product needs a barcode.")]
+    [InlineData("111", " ", "A product needs a name.")]
+    public async Task CreateProduct_WithAnEmptyField_SaysWhichFieldIsMissing(string barcode, string name, string message)
+    {
+        _f.SignInAs(Permissions.CreateProducts);
+
+        var result = await Catalog.CreateProductAsync(barcode, name, 1.50m, null, Ct);
+
+        // The window shows this text as it is; the generic .NET message did not name the field.
+        Assert.Equal((ErrorCode.Validation, message), (result.Error!.Code, result.Error.Message));
+        Assert.Empty(_f.Store.Products);
+    }
+
+    [Fact]
+    public async Task CreateCategory_WithoutAName_SaysTheNameIsMissing()
+    {
+        _f.SignInAs(Permissions.CreateProducts);
+
+        var result = await Catalog.CreateCategoryAsync(" ", 0.23m, Ct);
+
+        Assert.Equal((ErrorCode.Validation, "A category needs a name."), (result.Error!.Code, result.Error.Message));
+    }
+
     [Fact]
     public async Task CreateProduct_WithAnUnknownCategory_IsNotFound()
     {

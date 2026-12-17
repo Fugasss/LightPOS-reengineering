@@ -5,7 +5,8 @@ public sealed record Category
 {
     public Category(int id, string name, decimal taxRate)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("A category needs a name.", nameof(name));
         if (taxRate is < 0m or >= 1m)
             throw new ArgumentOutOfRangeException(nameof(taxRate), taxRate, "The tax rate is a fraction from 0 to below 1.");
         if (decimal.Round(taxRate, 4) != taxRate)

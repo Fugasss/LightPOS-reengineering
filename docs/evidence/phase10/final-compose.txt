@@ -1,0 +1,413 @@
+# docker compose with a temporary override that publishes the terminal on 127.0.0.1:18080,
+# because another project's container held 127.0.0.1:8080 on this computer. Run on 2026-12-17.
+# Override file: services.payment-mock.ports: !override ["127.0.0.1:18080:8080"]
+
+﻿## up
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.89kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb
+#5 DONE 0.0s
+
+#6 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 425B done
+#7 DONE 0.0s
+
+#8 [restore  1/16] FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa 0.0s done
+#8 DONE 0.0s
+
+#9 [payment-mock 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb
+#9 resolve mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb 0.0s done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 5.29kB done
+#10 DONE 0.0s
+
+#11 [publish 1/1] RUN dotnet publish src/LightPOS.PaymentMock -c Release --no-restore -o /app
+#11 CACHED
+
+#12 [restore  8/16] COPY src/LightPOS.PaymentMock/LightPOS.PaymentMock.csproj src/LightPOS.PaymentMock/packages.lock.json src/LightPOS.PaymentMock/
+#12 CACHED
+
+#13 [payment-mock 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [restore  6/16] COPY src/LightPOS.Infrastructure/LightPOS.Infrastructure.csproj src/LightPOS.Infrastructure/packages.lock.json src/LightPOS.Infrastructure/
+#14 CACHED
+
+#15 [restore 10/16] COPY tests/LightPOS.IntegrationTests/LightPOS.IntegrationTests.csproj tests/LightPOS.IntegrationTests/packages.lock.json tests/LightPOS.IntegrationTests/
+#15 CACHED
+
+#16 [restore  2/16] WORKDIR /src
+#16 CACHED
+
+#17 [restore  5/16] COPY src/LightPOS.Data/LightPOS.Data.csproj src/LightPOS.Data/packages.lock.json src/LightPOS.Data/
+#17 CACHED
+
+#18 [restore  9/16] COPY tests/LightPOS.UnitTests/LightPOS.UnitTests.csproj tests/LightPOS.UnitTests/packages.lock.json tests/LightPOS.UnitTests/
+#18 CACHED
+
+#19 [restore  7/16] COPY src/LightPOS.Presentation/LightPOS.Presentation.csproj src/LightPOS.Presentation/packages.lock.json src/LightPOS.Presentation/
+#19 CACHED
+
+#20 [restore 16/16] COPY src/LightPOS.PaymentMock/ src/LightPOS.PaymentMock/
+#20 CACHED
+
+#21 [restore 14/16] COPY src/LightPOS.Infrastructure/ src/LightPOS.Infrastructure/
+#21 CACHED
+
+#22 [restore 15/16] COPY src/LightPOS.Presentation/ src/LightPOS.Presentation/
+#22 CACHED
+
+#23 [restore  4/16] COPY src/LightPOS.Core/LightPOS.Core.csproj src/LightPOS.Core/packages.lock.json src/LightPOS.Core/
+#23 CACHED
+
+#24 [restore 13/16] COPY src/LightPOS.Data/ src/LightPOS.Data/
+#24 CACHED
+
+#25 [restore  3/16] COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
+#25 CACHED
+
+#26 [restore 11/16] RUN dotnet restore src/LightPOS.PaymentMock --locked-mode  && dotnet restore tests/LightPOS.UnitTests --locked-mode  && dotnet restore tests/LightPOS.IntegrationTests --locked-mode
+#26 CACHED
+
+#27 [restore 12/16] COPY src/LightPOS.Core/ src/LightPOS.Core/
+#27 CACHED
+
+#28 [payment-mock 3/3] COPY --from=publish /app .
+#28 CACHED
+
+#29 exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:75249078945533b733f0761ea9f2ac9da71eeb20a15697e34ab1f6fdd2520275 done
+#29 exporting config sha256:a714f1595b356ae7044618679889a2c0e76fb20c3119fc5dfcb085945f8fc719 done
+#29 exporting attestation manifest sha256:06203586d5e0a0972c8c38080437d75b9a5b450a36f98685bd7a096be3abc772 0.0s done
+#29 exporting manifest list sha256:b913d1570c35ebd39131419d56a9dedd74c3da004eb8c894a2ecacc766fa9f01 0.0s done
+#29 naming to docker.io/lightpos/payment-mock:local done
+#29 unpacking to docker.io/lightpos/payment-mock:local done
+#29 DONE 0.1s
+
+#30 resolving provenance for metadata file
+#30 DONE 0.0s
+ lightpos/payment-mock:local  Built
+ Network lightpos_default  Creating
+ Network lightpos_default  Created
+ Container lightpos-payment-mock-1  Creating
+ Container lightpos-payment-mock-1  Created
+ Container lightpos-payment-mock-1  Starting
+ Container lightpos-payment-mock-1  Started
+exit 0
+## ps
+NAME                      IMAGE                         COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+lightpos-payment-mock-1   lightpos/payment-mock:local   "dotnet LightPOS.Pay…"   payment-mock   9 seconds ago   Up 8 seconds (healthy)   127.0.0.1:18080->8080/tcp
+## health
+200 {"status":"healthy","mock":true}
+## tests
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.89kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb
+#5 DONE 0.0s
+
+#6 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 425B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [payment-mock 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb
+#9 resolve mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb 0.0s done
+#9 DONE 0.0s
+
+#10 [restore  1/16] FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa
+#10 resolve mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa 0.0s done
+#10 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 5.29kB 0.0s done
+#8 DONE 0.0s
+
+#11 [restore  3/16] COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
+#11 CACHED
+
+#12 [restore  2/16] WORKDIR /src
+#12 CACHED
+
+#13 [restore 14/16] COPY src/LightPOS.Infrastructure/ src/LightPOS.Infrastructure/
+#13 CACHED
+
+#14 [restore  4/16] COPY src/LightPOS.Core/LightPOS.Core.csproj src/LightPOS.Core/packages.lock.json src/LightPOS.Core/
+#14 CACHED
+
+#15 [restore 15/16] COPY src/LightPOS.Presentation/ src/LightPOS.Presentation/
+#15 CACHED
+
+#16 [restore  6/16] COPY src/LightPOS.Infrastructure/LightPOS.Infrastructure.csproj src/LightPOS.Infrastructure/packages.lock.json src/LightPOS.Infrastructure/
+#16 CACHED
+
+#17 [restore 11/16] RUN dotnet restore src/LightPOS.PaymentMock --locked-mode  && dotnet restore tests/LightPOS.UnitTests --locked-mode  && dotnet restore tests/LightPOS.IntegrationTests --locked-mode
+#17 CACHED
+
+#18 [restore 12/16] COPY src/LightPOS.Core/ src/LightPOS.Core/
+#18 CACHED
+
+#19 [restore  7/16] COPY src/LightPOS.Presentation/LightPOS.Presentation.csproj src/LightPOS.Presentation/packages.lock.json src/LightPOS.Presentation/
+#19 CACHED
+
+#20 [payment-mock 2/3] WORKDIR /app
+#20 CACHED
+
+#21 [restore 13/16] COPY src/LightPOS.Data/ src/LightPOS.Data/
+#21 CACHED
+
+#22 [restore 16/16] COPY src/LightPOS.PaymentMock/ src/LightPOS.PaymentMock/
+#22 CACHED
+
+#23 [publish 1/1] RUN dotnet publish src/LightPOS.PaymentMock -c Release --no-restore -o /app
+#23 CACHED
+
+#24 [restore  8/16] COPY src/LightPOS.PaymentMock/LightPOS.PaymentMock.csproj src/LightPOS.PaymentMock/packages.lock.json src/LightPOS.PaymentMock/
+#24 CACHED
+
+#25 [restore 10/16] COPY tests/LightPOS.IntegrationTests/LightPOS.IntegrationTests.csproj tests/LightPOS.IntegrationTests/packages.lock.json tests/LightPOS.IntegrationTests/
+#25 CACHED
+
+#26 [restore  5/16] COPY src/LightPOS.Data/LightPOS.Data.csproj src/LightPOS.Data/packages.lock.json src/LightPOS.Data/
+#26 CACHED
+
+#27 [restore  9/16] COPY tests/LightPOS.UnitTests/LightPOS.UnitTests.csproj tests/LightPOS.UnitTests/packages.lock.json tests/LightPOS.UnitTests/
+#27 CACHED
+
+#28 [payment-mock 3/3] COPY --from=publish /app .
+#28 CACHED
+
+#29 exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:75249078945533b733f0761ea9f2ac9da71eeb20a15697e34ab1f6fdd2520275 done
+#29 exporting config sha256:a714f1595b356ae7044618679889a2c0e76fb20c3119fc5dfcb085945f8fc719 done
+#29 exporting attestation manifest sha256:5f0f7defacecf6f77d7e105158669c3811cb4f240edcdfa75674aae393b2f6f3 0.0s done
+#29 exporting manifest list sha256:f9542771516aa43d76a360fae45b5f2a48cebd454b2060cd3a5485c7ce16f6b3 0.0s done
+#29 naming to docker.io/lightpos/payment-mock:local
+#29 naming to docker.io/lightpos/payment-mock:local done
+#29 unpacking to docker.io/lightpos/payment-mock:local done
+#29 DONE 0.1s
+
+#30 resolving provenance for metadata file
+#30 DONE 0.0s
+ lightpos/payment-mock:local  Built
+ Container lightpos-payment-mock-1  Recreate
+ Container lightpos-payment-mock-1  Recreated
+ Container lightpos-payment-mock-1  Starting
+ Container lightpos-payment-mock-1  Started
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.03kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.89kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 425B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [restore  1/16] FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa 0.0s done
+#8 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 205.10kB 0.1s done
+#7 DONE 0.1s
+
+#9 [restore 13/16] COPY src/LightPOS.Data/ src/LightPOS.Data/
+#9 CACHED
+
+#10 [restore  4/16] COPY src/LightPOS.Core/LightPOS.Core.csproj src/LightPOS.Core/packages.lock.json src/LightPOS.Core/
+#10 CACHED
+
+#11 [restore  9/16] COPY tests/LightPOS.UnitTests/LightPOS.UnitTests.csproj tests/LightPOS.UnitTests/packages.lock.json tests/LightPOS.UnitTests/
+#11 CACHED
+
+#12 [restore 15/16] COPY src/LightPOS.Presentation/ src/LightPOS.Presentation/
+#12 CACHED
+
+#13 [restore  5/16] COPY src/LightPOS.Data/LightPOS.Data.csproj src/LightPOS.Data/packages.lock.json src/LightPOS.Data/
+#13 CACHED
+
+#14 [restore 10/16] COPY tests/LightPOS.IntegrationTests/LightPOS.IntegrationTests.csproj tests/LightPOS.IntegrationTests/packages.lock.json tests/LightPOS.IntegrationTests/
+#14 CACHED
+
+#15 [restore 11/16] RUN dotnet restore src/LightPOS.PaymentMock --locked-mode  && dotnet restore tests/LightPOS.UnitTests --locked-mode  && dotnet restore tests/LightPOS.IntegrationTests --locked-mode
+#15 CACHED
+
+#16 [restore  8/16] COPY src/LightPOS.PaymentMock/LightPOS.PaymentMock.csproj src/LightPOS.PaymentMock/packages.lock.json src/LightPOS.PaymentMock/
+#16 CACHED
+
+#17 [restore  7/16] COPY src/LightPOS.Presentation/LightPOS.Presentation.csproj src/LightPOS.Presentation/packages.lock.json src/LightPOS.Presentation/
+#17 CACHED
+
+#18 [restore  3/16] COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
+#18 CACHED
+
+#19 [restore  2/16] WORKDIR /src
+#19 CACHED
+
+#20 [restore 12/16] COPY src/LightPOS.Core/ src/LightPOS.Core/
+#20 CACHED
+
+#21 [restore 14/16] COPY src/LightPOS.Infrastructure/ src/LightPOS.Infrastructure/
+#21 CACHED
+
+#22 [restore  6/16] COPY src/LightPOS.Infrastructure/LightPOS.Infrastructure.csproj src/LightPOS.Infrastructure/packages.lock.json src/LightPOS.Infrastructure/
+#22 CACHED
+
+#23 [restore 16/16] COPY src/LightPOS.PaymentMock/ src/LightPOS.PaymentMock/
+#23 CACHED
+
+#24 [tests 1/6] COPY tests/LightPOS.UnitTests/ tests/LightPOS.UnitTests/
+#24 DONE 0.0s
+
+#25 [tests 2/6] COPY tests/LightPOS.IntegrationTests/ tests/LightPOS.IntegrationTests/
+#25 DONE 0.0s
+
+#26 [tests 3/6] COPY tests/fixtures/legacy/POS.db tests/fixtures/legacy/POS.db
+#26 DONE 0.0s
+
+#27 [tests 4/6] RUN dotnet build tests/LightPOS.UnitTests -c Release --no-restore  && dotnet build tests/LightPOS.IntegrationTests -c Release --no-restore
+#27 4.498   LightPOS.Core -> /src/src/LightPOS.Core/bin/Release/net10.0/LightPOS.Core.dll
+#27 5.004   LightPOS.Infrastructure -> /src/src/LightPOS.Infrastructure/bin/Release/net10.0/LightPOS.Infrastructure.dll
+#27 5.066   LightPOS.Presentation -> /src/src/LightPOS.Presentation/bin/Release/net10.0/LightPOS.Presentation.dll
+#27 6.098   LightPOS.UnitTests -> /src/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll
+#27 6.114 
+#27 6.115 Build succeeded.
+#27 6.115     0 Warning(s)
+#27 6.115     0 Error(s)
+#27 6.115 
+#27 6.115 Time Elapsed 00:00:05.59
+#27 7.374   LightPOS.Core -> /src/src/LightPOS.Core/bin/Release/net10.0/LightPOS.Core.dll
+#27 7.438   LightPOS.Infrastructure -> /src/src/LightPOS.Infrastructure/bin/Release/net10.0/LightPOS.Infrastructure.dll
+#27 8.136   LightPOS.Data -> /src/src/LightPOS.Data/bin/Release/net10.0/LightPOS.Data.dll
+#27 8.579   LightPOS.PaymentMock -> /src/src/LightPOS.PaymentMock/bin/Release/net10.0/LightPOS.PaymentMock.dll
+#27 9.427   LightPOS.IntegrationTests -> /src/tests/LightPOS.IntegrationTests/bin/Release/net10.0/LightPOS.IntegrationTests.dll
+#27 9.526 
+#27 9.527 Build succeeded.
+#27 9.527     0 Warning(s)
+#27 9.527     0 Error(s)
+#27 9.527 
+#27 9.528 Time Elapsed 00:00:03.19
+#27 DONE 9.6s
+
+#28 [tests 5/6] COPY docker/run-tests.sh /usr/local/bin/run-tests
+#28 DONE 0.0s
+
+#29 [tests 6/6] RUN chmod 755 /usr/local/bin/run-tests
+#29 DONE 0.3s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 9.9s done
+#30 exporting manifest sha256:f307ac322f2cbd8ed268f812ab39cd06dfceb4e327847f244f4661fc034e061d 0.0s done
+#30 exporting config sha256:89cc80f26da63ee4763ea0294614807b9477c6370e00abfc5df2009a0b25938d 0.0s done
+#30 exporting attestation manifest sha256:db57c5d4192987ae820ddfdcaa0cad5b2bbefa86d06670c1e6e65536c0c2426a 0.0s done
+#30 exporting manifest list sha256:80fa9e9e3ab20f93043117cf4ad94d8a6c2605667ca5dc503b40b67a0d13d6e5 0.0s done
+#30 naming to docker.io/lightpos/tests:local done
+#30 unpacking to docker.io/lightpos/tests:local
+#30 unpacking to docker.io/lightpos/tests:local 3.0s done
+#30 DONE 13.0s
+
+#31 resolving provenance for metadata file
+#31 DONE 0.0s
+Running tests from /src/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll (net10.0|x64)
+/src/tests/LightPOS.UnitTests/bin/Release/net10.0/LightPOS.UnitTests.dll (net10.0|x64) passed (1s 037ms)
+
+  In process file artifacts produced:
+    - /artifacts/LightPOS.UnitTests.junit.xml
+    - /artifacts/LightPOS.UnitTests.trx
+
+Test run summary: Passed!
+  total: 265
+  failed: 0
+  succeeded: 265
+  skipped: 0
+  duration: 1s 292ms
+Running tests from /src/tests/LightPOS.IntegrationTests/bin/Release/net10.0/LightPOS.IntegrationTests.dll (net10.0|x64)
+/src/tests/LightPOS.IntegrationTests/bin/Release/net10.0/LightPOS.IntegrationTests.dll (net10.0|x64) passed (3s 300ms)
+
+  In process file artifacts produced:
+    - /artifacts/LightPOS.IntegrationTests.junit.xml
+    - /artifacts/LightPOS.IntegrationTests.trx
+
+Test run summary: Passed!
+  total: 53
+  failed: 0
+  succeeded: 53
+  skipped: 0
+  duration: 3s 543ms
+exit 0
+## logs
+payment-mock-1  | warn: LightPOS.PaymentMock.PaymentStore[2118601219]
+payment-mock-1  |       MOCK payment 84509540024c4faa952ff3b5f6694731: key reused for another amount or currency
+payment-mock-1  | info: LightPOS.PaymentMock.PaymentStore[1692031045]
+payment-mock-1  |       MOCK payment 777d50162d134d7f82cdfade31fc9fe0: Failed, 5.69 EUR, scenario Error
+payment-mock-1  | info: LightPOS.PaymentMock.PaymentStore[1692031045]
+payment-mock-1  |       MOCK payment 010b820412284be88e89cafcacb83026: Approved, 5.69 EUR, scenario Timeout
+payment-mock-1  | info: LightPOS.PaymentMock.PaymentStore[1692031045]
+payment-mock-1  |       MOCK payment 32e941669db9407ca75ac5f2308ea635: Declined, 5.69 EUR, scenario Decline
+payment-mock-1  | info: LightPOS.PaymentMock.PaymentStore[1692031045]
+payment-mock-1  |       MOCK payment 476a313a2ef24cb1a0655bb213e3ab97: Declined, 1.50 EUR, scenario Decline
+payment-mock-1  | info: LightPOS.PaymentMock.PaymentStore[1692031045]
+payment-mock-1  |       MOCK payment 1ad054d623ab47f49477f4fcba85fb04: Approved, 4.50 EUR, scenario Approve
+## down
+ Container lightpos-payment-mock-1  Stopping
+ Container lightpos-payment-mock-1  Stopped
+ Container lightpos-payment-mock-1  Removing
+ Container lightpos-payment-mock-1  Removed
+ Network lightpos_default  Removing
+ Network lightpos_default  Removed
+exit 0

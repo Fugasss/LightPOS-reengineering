@@ -1,0 +1,105 @@
+# Final check of release v2.0.75 and of the demonstration, 2026-12-17
+
+Run by the assistant on the owner's computer (Windows 11, 2560x1440), at the owner's request
+("run and check everything yourself"). The windows were driven with Windows UI Automation from
+PowerShell: real mouse clicks at the element positions and typed text, no test hooks. The lines
+below are the window titles, field values and message texts that UI Automation read back, copied
+from the output of those commands.
+
+## Environment
+
+The .NET 10 SDKs had disappeared from C:\Program Files\dotnet since the previous session (only SDK
+9.0.321 and runtime 10.0.15 were left), so `global.json` (10.0.405) could not be resolved. The
+official archive dotnet-sdk-10.0.405-win-x64.zip, downloaded earlier the same day, was checked
+against the SHA-512 of the release metadata and unpacked into a temporary folder; every command
+below used it through DOTNET_ROOT and PATH. The system installation was not changed.
+
+  local:    0f6f74b00a3a610520f722ae54ef00fdd5039df797eae23f42ed705a0d7d156759ca4aedbf888f5039d60d75e9a547e330e03e3f73a567a06c519fb09237c282
+  official: 0f6f74b00a3a610520f722ae54ef00fdd5039df797eae23f42ed705a0d7d156759ca4aedbf888f5039d60d75e9a547e330e03e3f73a567a06c519fb09237c282
+  match: True
+
+## Gate on master 23c6e55 (raw output: final-gate-2.0.75.txt)
+
+  dotnet format LightPOS.sln --verify-no-changes          exit 0
+  dotnet format LightPOS.Linux.slnf --verify-no-changes   exit 0
+  dotnet build -c Release                                 0 errors, 30 warnings, exit 0
+  dotnet test -c Release                                  total 353, failed 0, succeeded 353
+  dotnet list package --vulnerable --include-transitive   no vulnerable packages in 11 projects
+  docker compose config --quiet                           exit 0
+  scripts/check-dotnet-runtime.ps1                        OK: SDK 10.0.405 bundles runtime 10.0.16; latest 10.0 runtime is 10.0.16.
+                                                          OK: Runtime image (Dockerfile) 10.0.16; latest 10.0 runtime is 10.0.16.
+  scripts/check-links.ps1                                 30 files, 102 links checked, 0 broken
+
+## Release download and self-test
+
+  $ gh release download v2.0.75 --repo Fugasss/LightPOS-reengineering    real 1m13.567s
+  $ sha256sum *.exe *.zip
+  86e3367d8b6fff53fdd07e82d81f417a86824a978da551e8cc6c57c3fc45faeb  LightPOS-2.0.75-win-x64.exe
+  2c8c743b1267a6ea8cd37f514150bb4f12515332e75a0501f2ab5c554347e205  LightPOS-2.0.75-win-x64.zip
+  SHA256SUMS.txt lists the same two hashes.
+  LightPOS-2.0.75-win-x64.exe --self-test                  exit 0
+  LightPOS.exe --self-test (unpacked ZIP)                  exit 0
+
+## The demonstration in the release .exe (empty database, --Database:Path=C:\demo\release\LightPOS.db)
+
+  1. First window "LightPOS - User Management", back arrow "Exit" in the top-left corner.
+  2. Password "short": message "A password has at least 15 characters."
+  3. Password of 18 characters: user created; "LightPOS - User Login (2.0.75)" shows the tile "admin".
+  4. Wrong password: "The user name or the password is wrong."
+  5. Right password: "LightPOS - Menu - admin" with a "Back" arrow.
+  6. Management, Add category: name "Drinks", 23 % preselected: message "Saved Drinks (23 %)."
+     The back arrow of the category window returned to "Management".
+  7. Add Product: Name "Water", Unit Price "1,50", Category "Drinks", Barcode left empty, Save:
+     message "The value cannot be an empty string or composed entirely of whitespace."
+     (empty-barcode-message-2.0.75.png). DEFECT: the message does not say which field is wrong, and
+     docs/demo_script.md did not mention a barcode, so the demonstration stopped here.
+  8. Barcode "5601", Save: message "Saved Water (5601) at 1.50."
+  9. Back arrows: Add Product -> Management -> Menu. Open LightPOS: button "Water (1.85 EUR)".
+ 10. Water twice: "Perform Sale (3.69 EUR)". Payment window "Payment methods - 3.69 EUR" with
+     "Card: MOCK TERMINAL - no real payment"; buttons Money and Card.
+ 11. Money: "Payment - Money", "Total: 3.69 EUR". Cash "3": "That is less than the total of 3.69 EUR."
+     and OK keeps the window open. Cash "5": "Change: 1.31 EUR". OK: message
+     "Sale 1 completed. Change: 1.31 EUR"; the cart shows "Perform Sale (0.00 EUR)".
+ 12. receipts\receipt-000001-20261217183755.txt:
+       MOCK RECEIPT - not a fiscal document
+       LightPOS
+       Sale 1  2026-12-17 18:37 UTC
+       Cashier: admin
+       --------------------------------------------
+       Water
+         2 x 1.50 + 23 % tax                   3.69
+       --------------------------------------------
+       TOTAL EUR                               3.69
+       Paid (Cash)                             5.00
+       Change                                  1.31
+ 13. One Water, Card: "Sale 2 completed. Card reference: SIM-c564f944d55b"; receipt 2 says
+     "Paid (Card) 1.85" and the reference.
+ 14. Back arrows Point of Sale -> Menu -> Login, "Exit" on the login window: the process ended.
+ 15. Restart on the same database: "LightPOS - User Login (2.0.75)" with "admin", no first-run window.
+ 16. As admin: Add user "cashier" with only "Do sales"; Edit user lists "admin" and "cashier".
+     Signed in as cashier: "LightPOS - Menu - cashier" shows "Open LightPOS" and no Management tile.
+
+## The legacy part of the demonstration (commit 51ccabe, as in docs/demo_script.md)
+
+  git worktree add ..\lightpos-legacy 51ccabe; dotnet build ... -c Release: 0 errors, 60 warnings.
+  Started in an empty C:\demo\legacy: administrator created, signed in, category "Drinks" 23 %,
+  product "Water", barcode "5601", price "1,50" saved.
+  Point of sale: button "Water (150,00 ₸)" - F3, a hundred times too high (the currency symbol
+  comes from the Windows region of this computer).
+  Perform Sale, Money: "Payment - Money" holds only the keypad; no control completes the sale - F1.
+
+## Containers (raw output: final-compose.txt)
+
+  127.0.0.1:8080 was held by another project's container on this computer, so the terminal was
+  published on 127.0.0.1:18080 through a temporary override file; the tests reach it inside the
+  compose network and are not affected.
+  up: container healthy; GET /health -> 200 {"status":"healthy","mock":true}
+  --profile test run tests: unit total 265, failed 0; integration total 53, failed 0
+  terminal log lines start with "MOCK payment ..."; down -v removed the container and the network.
+
+## Fix of the defect in step 7 (branch phase/10-required-fields)
+
+  required-fields-failing-test.txt: the three new tests fail with the generic message.
+  After the fix: 356 tests pass; the local build shows "A product needs a barcode." in the same
+  window (empty-barcode-message-fixed.png). docs/demo_script.md now enters barcode 5601 and names
+  the buttons as the windows do ("Perform Sale", "Money").
