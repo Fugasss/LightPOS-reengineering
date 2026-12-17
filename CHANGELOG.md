@@ -10,6 +10,10 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ## [Unreleased]
 
+## [2.0.57] - 2026-12-17
+
+The evaluation and documentation release; it also moves to the .NET 10.0.16 runtime (S9).
+
 ### Added
 
 - `docs/evaluation.md`, `docs/architecture.md` and `docs/modernization.md`.
@@ -17,17 +21,24 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   `scripts/metrics-breakdown.ps1`, which splits lines and complex functions by project.
 - An integration test that a product found by its barcode carries its category and can be priced
   (F10).
+- `docs/demo_script.md`, `docs/DEFENSE_NOTES.md`, `docs/presentation_outline.md` and the course
+  report `docs/report/report.md` with its PDF, built by `scripts/build-report.ps1`.
+- `scripts/check-dotnet-runtime.ps1` (see Security) and `scripts/check-links.ps1`, which checks the
+  links of every tracked Markdown file.
 
 ### Changed
 
 - The coverage gate follows SC5: line coverage of at least 85 % for Core with Presentation (unit
   tests) and for Data (integration tests), instead of 95 % for Core alone.
 - `docs/FINDINGS.md` gives every finding the status and the test of the new code.
+- `README.md` describes the finished application: before and after, quick start, configuration,
+  what is mocked and the documentation index.
+- The demonstration uses the latest release instead of `2.0.45`.
 
 ### Security
 
 - The .NET SDK is 10.0.405 and the MOCK terminal image runs ASP.NET Core 10.0.16. The release
-  `2.0.45` bundles runtime 10.0.9, which misses seven security releases (S9); the next release
+  `2.0.45` bundles runtime 10.0.9, which misses seven security releases (S9); this release
   bundles 10.0.16. The `security` job now also fails when the pinned SDK or the runtime image
   misses a security release, which the package check cannot see.
 
@@ -132,5 +143,6 @@ layered, tested and automatically released .NET 10 application.
 - No package with a known vulnerability (S7); NuGet audit fails the build on high and critical
   advisories.
 
-[Unreleased]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.45...HEAD
+[Unreleased]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.57...HEAD
+[2.0.57]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.45...v2.0.57
 [2.0.45]: https://github.com/Fugasss/LightPOS-reengineering/compare/v0-legacy-baseline...v2.0.45
