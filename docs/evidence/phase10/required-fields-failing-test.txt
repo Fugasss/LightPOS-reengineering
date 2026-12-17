@@ -1,0 +1,34 @@
+﻿$ dotnet test tests\LightPOS.UnitTests -c Release --filter-method "*SaysWhichFieldIsMissing" --filter-method "*SaysTheNameIsMissing"
+# Run on 2026-12-17 on branch phase/10-required-fields, before the fix (SDK 10.0.405).
+Выполнение тестов из H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+сбой LightPOS.UnitTests.Application.CatalogServiceTests.CreateProduct_WithAnEmptyField_SaysWhichFieldIsMissing(barcode: "111", name: " ", message: "A product needs a name.") (35ms)
+  из H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: Tuple (Validation, "A product needs a name.")
+  Actual:   Tuple (Validation, "The value cannot be an empty string or composed en"···)
+    в LightPOS.UnitTests.Application.CatalogServiceTests.CreateProduct_WithAnEmptyField_SaysWhichFieldIsMissing(String barcode, String name, String message) в H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\Application\CatalogServiceTests.cs:95
+    --- End of stack trace from previous location ---
+сбой LightPOS.UnitTests.Application.CatalogServiceTests.CreateProduct_WithAnEmptyField_SaysWhichFieldIsMissing(barcode: "", name: "Water", message: "A product needs a barcode.") (0ms)
+  из H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: Tuple (Validation, "A product needs a barcode.")
+  Actual:   Tuple (Validation, "The value cannot be an empty string or composed en"···)
+    в LightPOS.UnitTests.Application.CatalogServiceTests.CreateProduct_WithAnEmptyField_SaysWhichFieldIsMissing(String barcode, String name, String message) в H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\Application\CatalogServiceTests.cs:95
+    --- End of stack trace from previous location ---
+сбой LightPOS.UnitTests.Application.CatalogServiceTests.CreateCategory_WithoutAName_SaysTheNameIsMissing (2ms)
+  из H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: Tuple (Validation, "A category needs a name.")
+  Actual:   Tuple (Validation, "The value cannot be an empty string or composed en"···)
+    в LightPOS.UnitTests.Application.CatalogServiceTests.CreateCategory_WithoutAName_SaysTheNameIsMissing() в H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\Application\CatalogServiceTests.cs:106
+    --- End of stack trace from previous location ---
+H:\Reenginnering Project\LightPOS\tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64) сбой с ошибками (3) (1s 260ms)
+Код завершения: 2
+
+Сводка тестового запуска: Сбой!
+  итог: 3
+  сбой: 3
+  успешно: 0
+  пропущено: 0
+  длительность: 1s 678ms
+Выполнение теста завершено с кодом выхода неудачного состояния: 2 (сведения: https://aka.ms/testingplatform/exitcodes)

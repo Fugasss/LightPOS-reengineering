@@ -5,8 +5,11 @@ public sealed record Product
 {
     public Product(int id, string barcode, string name, decimal unitPrice, Category? category)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(barcode);
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        // The messages reach the user through CatalogService, so they name the field.
+        if (string.IsNullOrWhiteSpace(barcode))
+            throw new ArgumentException("A product needs a barcode.", nameof(barcode));
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("A product needs a name.", nameof(name));
         if (unitPrice <= 0m)
             throw new ArgumentOutOfRangeException(nameof(unitPrice), unitPrice, "A price must be greater than zero.");
         if (decimal.Round(unitPrice, 2) != unitPrice)

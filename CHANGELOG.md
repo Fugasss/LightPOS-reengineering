@@ -10,6 +10,12 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ## [Unreleased]
 
+### Fixed
+
+- Saving a product without a barcode or a name, or a category without a name, showed the generic
+  .NET message "The value cannot be an empty string or composed entirely of whitespace."; the
+  message now names the missing field, for example "A product needs a barcode."
+
 ## [2.0.75] - 2026-12-17
 
 ### Added
