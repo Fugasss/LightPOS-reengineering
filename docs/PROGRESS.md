@@ -245,7 +245,7 @@ Notes:
 - [x] 5. `CHANGELOG.md`
 - [x] 6. `docs/demo_script.md`
 - [x] 7. `docs/DEFENSE_NOTES.md`
-- [ ] 8. `docs/report/report.md` and PDF
+- [x] 8. `docs/report/report.md` and PDF
 - [ ] 9. "Use of AI tools" section, confirmed by the owner
 - [ ] 10. `docs/presentation_outline.md`
 - [ ] 11. `README.md`
@@ -262,3 +262,4 @@ Notes:
 - Step 5 (2026-12-16): `CHANGELOG.md` now has a section per release in the Keep a Changelog format. `[2.0.45]` states the net change from the legacy baseline, grouped into Added, Changed, Removed, Fixed and Security, instead of the running log of every step that the file had grown into; `[Unreleased]` holds what came after the release. Compare links point to the tags `v0-legacy-baseline` and `v2.0.45`.
 - Step 6 (2026-12-17): `docs/demo_script.md`, about 4.5 minutes: F3 and F1 in the legacy application (commit `51ccabe`, the last one before the windows were rebuilt, because the baseline needs .NET Framework 4.5 build tools), then a cash sale in release `v2.0.45`. Checked: `51ccabe` builds in a fresh worktree and reaches the login window (`smoke-start`); the amounts are those of `SaleServiceTests`; the messages, the receipt folder and the asset names match the code and the release. Not rehearsed: the owner runs through it once on the presentation computer.
 - Step 7 (2026-12-17): `docs/DEFENSE_NOTES.md`, 32 questions in six groups (approach, architecture, data, sales and payments, security, quality and delivery) and the limitations to admit. Checked by script: every linked file and evidence path exists, and every named test exists in `tests/`. The estimate question says plainly that no actual hours were recorded, so the PERT estimates were not compared with reality.
+- Step 8 (2026-12-17): `docs/report/report.md` covers problem, governance, legacy analysis, alternatives, implementation, verification, security, migration and rollback, delivery, what got worse and limitations, and links to the detailed documents. `scripts/build-report.ps1` writes `docs/report/report.pdf`: Markdig 1.6.0 (BSD-2-Clause, in a .NET file-based app pinned on its own, outside the product's central versions) renders the HTML with links pointing to the repository on GitHub, and Edge prints it headless. The section "Use of AI tools" is a draft until the owner confirms it (step 9). Building the script found S9, see below.
