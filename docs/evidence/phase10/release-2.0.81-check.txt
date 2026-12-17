@@ -1,0 +1,26 @@
+# Check of release v2.0.81, 2026-12-17/18 (local time), on the owner's computer
+
+The merge of #20 (CI run 50131852757: test-windows, containers, test-linux, security and release
+all success) published v2.0.81. The download through gh stopped after about 15 MB of each asset on a
+slow network; curl resumed both files.
+
+$ sha256sum -c SHA256SUMS.txt   (line endings converted to LF first)
+LightPOS-2.0.81-win-x64.exe: OK
+LightPOS-2.0.81-win-x64.zip: OK
+
+exe self-test: 0
+zip self-test: 0
+
+The release .exe on an empty database, driven through UI Automation as in final-check-2.0.75.txt;
+the lines are what UI Automation read back:
+
+title: LightPOS - User Login (2.0.81)
+empty category: A category needs a name.
+category: Saved Drinks (23 %).
+no barcode: A product needs a barcode.
+with barcode: Saved Water (5601) at 1.50.
+button: Water (1.85 EUR)
+picker: Payment methods - 3.69 EUR
+cash: Total: 3.69 EUR | Cash received: | Change: 1.31 EUR
+sale: Sale 1 completed. Change: 1.31 EUR
+receipt-000001-20261217194820.txt

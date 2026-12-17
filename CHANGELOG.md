@@ -10,6 +10,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ## [Unreleased]
 
+## [2.0.81] - 2026-12-17
+
 ### Fixed
 
 - Saving a product without a barcode or a name, or a category without a name, showed the generic
@@ -166,7 +168,8 @@ layered, tested and automatically released .NET 10 application.
 - No package with a known vulnerability (S7); NuGet audit fails the build on high and critical
   advisories.
 
-[Unreleased]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.75...HEAD
+[Unreleased]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.81...HEAD
+[2.0.81]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.75...v2.0.81
 [2.0.75]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.66...v2.0.75
 [2.0.66]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.57...v2.0.66
 [2.0.57]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.45...v2.0.57
