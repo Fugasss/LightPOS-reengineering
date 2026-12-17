@@ -79,6 +79,8 @@ namespace NickAc.ModernUIDoneRight.Controls
 
         public Rectangle ControlBounds => new Rectangle(Point.Empty, Size);
 
+        private int _textLeftInset;
+
         public bool IconVisible
         {
             get => _iconVisible;
@@ -114,8 +116,19 @@ namespace NickAc.ModernUIDoneRight.Controls
 
         public Font TextFont { get; set; } = new Font(SystemFonts.CaptionFont.FontFamily, 14f);
 
+        /// <summary>Extra space left of the title, for a control placed on the bar such as a back button.</summary>
+        public int TextLeftInset
+        {
+            get => _textLeftInset;
+            set
+            {
+                _textLeftInset = value;
+                Invalidate();
+            }
+        }
+
         public Rectangle TextRectangle =>
-            Rectangle.FromLTRB((IsSideBarAvailable ? HamburgerButtonSize : 0) + XTextOffset * (IconVisible ? 2 : 1), 0,
+            Rectangle.FromLTRB(TextLeftInset + (IsSideBarAvailable ? HamburgerButtonSize : 0) + XTextOffset * (IconVisible ? 2 : 1), 0,
                 ControlBounds.Right - XTextOffset, ControlBounds.Bottom);
 
         public Rectangle HamburgerRectangle => IsSideBarAvailable
