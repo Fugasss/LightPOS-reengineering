@@ -10,6 +10,15 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ## [Unreleased]
 
+## [2.0.66] - 2026-12-17
+
+The application is the same as in `2.0.57`; only a test changed.
+
+### Fixed
+
+- A race in an importer test: it copied a database in WAL mode while its connection was open,
+  which once gave a malformed copy in CI. The copy is now made with `VACUUM INTO`.
+
 ## [2.0.57] - 2026-12-17
 
 The evaluation and documentation release; it also moves to the .NET 10.0.16 runtime (S9).
@@ -143,6 +152,7 @@ layered, tested and automatically released .NET 10 application.
 - No package with a known vulnerability (S7); NuGet audit fails the build on high and critical
   advisories.
 
-[Unreleased]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.57...HEAD
+[Unreleased]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.66...HEAD
+[2.0.66]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.57...v2.0.66
 [2.0.57]: https://github.com/Fugasss/LightPOS-reengineering/compare/v2.0.45...v2.0.57
 [2.0.45]: https://github.com/Fugasss/LightPOS-reengineering/compare/v0-legacy-baseline...v2.0.45
