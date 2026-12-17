@@ -1,0 +1,42 @@
+﻿# PaymentMockLogTests before the fix, 2026-12-17T10:01:06Z, commit 709e836 plus the new test
+Running tests from <repo>\tests\LightPOS.IntegrationTests\bin\Release\net10.0\LightPOS.IntegrationTests.dll (net10.0|x64)
+failed LightPOS.IntegrationTests.PaymentMockLogTests.EveryPaymentLogMessage_SaysMock (246ms)
+  from <repo>\tests\LightPOS.IntegrationTests\bin\Release\net10.0\LightPOS.IntegrationTests.dll (net10.0|x64)
+  Assert.All() Failure: 3 out of 3 items in the collection did not pass.
+  [0]: Item:  Tuple ("LightPOS.PaymentMock.PaymentStore", "Payment cae0e576be5b43a4b37c5ca7d9d55f88: Approved"···)
+       Error: Assert.StartsWith() Failure: String start does not match
+              String:         "Payment cae0e576be5b43a4b37c5ca7d9d55f88: Approved"···
+              Expected start: "MOCK"
+  [1]: Item:  Tuple ("LightPOS.PaymentMock.PaymentStore", "Payment cae0e576be5b43a4b37c5ca7d9d55f88: repeated"···)
+       Error: Assert.StartsWith() Failure: String start does not match
+              String:         "Payment cae0e576be5b43a4b37c5ca7d9d55f88: repeated"···
+              Expected start: "MOCK"
+  [2]: Item:  Tuple ("LightPOS.PaymentMock.PaymentStore", "Payment cae0e576be5b43a4b37c5ca7d9d55f88: key reus"···)
+       Error: Assert.StartsWith() Failure: String start does not match
+              String:         "Payment cae0e576be5b43a4b37c5ca7d9d55f88: key reus"···
+              Expected start: "MOCK"
+    --- End of stack trace from previous location ---
+<repo>\tests\LightPOS.IntegrationTests\bin\Release\net10.0\LightPOS.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1s 068ms)
+Exit code: 2
+  Standard output: info: Microsoft.Hosting.Lifetime[0]
+        Application started. Press Ctrl+C to shut down.
+  info: Microsoft.Hosting.Lifetime[0]
+        Hosting environment: Development
+  info: Microsoft.Hosting.Lifetime[0]
+        Content root path: <repo>\src\LightPOS.PaymentMock
+  info: LightPOS.PaymentMock.PaymentStore[1692031045]
+        Payment cae0e576be5b43a4b37c5ca7d9d55f88: Approved, 5.69 EUR, scenario Approve
+  info: LightPOS.PaymentMock.PaymentStore[1815429281]
+        Payment cae0e576be5b43a4b37c5ca7d9d55f88: repeated request, answered with the stored status Approved
+  warn: LightPOS.PaymentMock.PaymentStore[2118601219]
+        Payment cae0e576be5b43a4b37c5ca7d9d55f88: key reused for another amount or currency
+  info: Microsoft.Hosting.Lifetime[0]
+        Application is shutting down...
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1s 274ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

@@ -33,6 +33,8 @@ The legacy state of the application is tagged `v0-legacy-baseline`
 
 ### Fixed
 
+- The log messages of the MOCK payment terminal start with "MOCK", so a log read on its own
+  cannot be taken for real payments.
 - 15 compiler warnings in the window code: view events and properties that hide obsolete members
   of `Form` and `Control` say so, and an unchecked cast is a pattern match.
 
