@@ -244,7 +244,7 @@ Notes:
 - [x] 4. `docs/modernization.md`
 - [x] 5. `CHANGELOG.md`
 - [x] 6. `docs/demo_script.md`
-- [ ] 7. `docs/DEFENSE_NOTES.md`
+- [x] 7. `docs/DEFENSE_NOTES.md`
 - [ ] 8. `docs/report/report.md` and PDF
 - [ ] 9. "Use of AI tools" section, confirmed by the owner
 - [ ] 10. `docs/presentation_outline.md`
@@ -261,3 +261,4 @@ Notes:
 - Step 4 (2026-12-16): `docs/modernization.md`: five strategies, a weighted decision matrix whose weights and scores are labelled as the author's assessment (totals computed from them: B 455 of 500, then C 350, A 310, D 245, E 240), and a roadmap of nine steps that build on the current layers.
 - Step 5 (2026-12-16): `CHANGELOG.md` now has a section per release in the Keep a Changelog format. `[2.0.45]` states the net change from the legacy baseline, grouped into Added, Changed, Removed, Fixed and Security, instead of the running log of every step that the file had grown into; `[Unreleased]` holds what came after the release. Compare links point to the tags `v0-legacy-baseline` and `v2.0.45`.
 - Step 6 (2026-12-17): `docs/demo_script.md`, about 4.5 minutes: F3 and F1 in the legacy application (commit `51ccabe`, the last one before the windows were rebuilt, because the baseline needs .NET Framework 4.5 build tools), then a cash sale in release `v2.0.45`. Checked: `51ccabe` builds in a fresh worktree and reaches the login window (`smoke-start`); the amounts are those of `SaleServiceTests`; the messages, the receipt folder and the asset names match the code and the release. Not rehearsed: the owner runs through it once on the presentation computer.
+- Step 7 (2026-12-17): `docs/DEFENSE_NOTES.md`, 32 questions in six groups (approach, architecture, data, sales and payments, security, quality and delivery) and the limitations to admit. Checked by script: every linked file and evidence path exists, and every named test exists in `tests/`. The estimate question says plainly that no actual hours were recorded, so the PERT estimates were not compared with reality.
