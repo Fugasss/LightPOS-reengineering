@@ -1,0 +1,38 @@
+# Release v2.0.57, published by the merge of phase 10 (PR #12, merge commit 1074678), 2026-12-17.
+# Sources: gh run view 50031153302 (CI on master), gh release view v2.0.57, and SHA256SUMS.txt
+# downloaded from the release. Lines are copied from that output.
+
+## CI run 50031153302 on master, commit 1074678
+containers success
+security success      (includes scripts/check-dotnet-runtime.ps1)
+test-linux success
+test-windows success
+release success
+
+## release job
+Version 2.0.57; changed outside the documentation: 25 file(s); release exists: False; build: True; upload: True
+dotnet-install: Installed version is 10.0.16
+dotnet-install: Installed version is 10.0.405
+Self-test both forms (the .exe alone in an empty folder, then the unpacked ZIP):
+LightPOS 2.0.57 self-test passed: sale 1, total 3.00, receipt written.
+LightPOS 2.0.57 self-test passed: sale 1, total 3.00, receipt written.
+Checksums:
+c39dc79eac6cf26f45011187f8f1bb5bcc08295148651c9f214f4b61658b77de  LightPOS-2.0.57-win-x64.exe
+426b53a1aa49c37aff48f18a8b65b59e6562d3a7aa1092772fdd6da47f7ffea1  LightPOS-2.0.57-win-x64.zip
+
+## gh release view v2.0.57 (marked Latest)
+LICENSE 1084
+LightPOS-2.0.57-win-x64.exe 126672983
+LightPOS-2.0.57-win-x64.zip 55965251
+SHA256SUMS.txt 190
+THIRD-PARTY-NOTICES.txt 3915
+
+## SHA256SUMS.txt as downloaded from the release (same as the job computed)
+c39dc79eac6cf26f45011187f8f1bb5bcc08295148651c9f214f4b61658b77de  LightPOS-2.0.57-win-x64.exe
+426b53a1aa49c37aff48f18a8b65b59e6562d3a7aa1092772fdd6da47f7ffea1  LightPOS-2.0.57-win-x64.zip
+
+## Not run locally
+The .exe and the ZIP were not downloaded and started on this computer: the network delivered about
+10 MB in 10 minutes, so the download was stopped. The same SDK published both forms locally before
+the merge, with runtime 10.0.16 in coreclr.dll and both self-tests passing
+(docs/evidence/phase10/s9-gate.txt). Starting both assets on Windows is on the owner's checklist.
