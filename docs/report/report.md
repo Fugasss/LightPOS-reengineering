@@ -208,7 +208,7 @@ The roadmap for further work is in [`docs/modernization.md`](../modernization.md
 
 ## 12. Use of AI tools
 
-> Draft, to be confirmed by the owner (plan, phase 10 step 9).
+Confirmed by the owner on 2026-12-17.
 
 - **Tool.** Claude Code (Anthropic), a command-line coding assistant, with the model Claude
   Opus 5.5, on the owner's Windows computer.

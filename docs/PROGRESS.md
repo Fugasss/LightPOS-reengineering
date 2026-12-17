@@ -246,7 +246,7 @@ Notes:
 - [x] 6. `docs/demo_script.md`
 - [x] 7. `docs/DEFENSE_NOTES.md`
 - [x] 8. `docs/report/report.md` and PDF
-- [ ] 9. "Use of AI tools" section, confirmed by the owner
+- [x] 9. "Use of AI tools" section, confirmed by the owner
 - [x] 10. `docs/presentation_outline.md`
 - [x] 11. `README.md`
 - [ ] 12. Link check and clean-clone run of every documented command
@@ -267,3 +267,4 @@ Notes:
 - Step 10 (2026-12-17): `docs/presentation_outline.md`, 13 slides for about 9 minutes with the live demonstration in the middle, the source of every number under its slide, backup slides and speaker notes. Slide 12 takes the "Use of AI tools" section of the report, which waits for the owner's confirmation (step 9).
 - Mock label in the logs (2026-12-17), found while writing the README: the working rules ask for every simulated part to be labelled as a mock in the UI, the README and the logs, but the three log messages of `LightPOS.PaymentMock` began with "Payment". `PaymentMockLogTests.EveryPaymentLogMessage_SaysMock` captures the log of a charge, a repeated request and a key conflict; it failed for all three (`docs/evidence/phase10/mock-log-failing-test.txt`) and passes now. 343 tests pass.
 - Step 11 (2026-12-17): `README.md` follows section 6 of the plan: badges and the payment window capture of phase 6 with its MOCK notice, origin, a before-and-after table whose values come from `docs/evaluation.md`, what changed, quick start, first run, what is mocked, a configuration table read from `ServiceRegistration` and `HttpPaymentGateway`, legacy upgrade, development, documentation index, credits and licence. The author is named by the GitHub handle, which the repository already shows. Every relative link was checked to exist.
+- Step 9 (2026-12-17): the section "Use of AI tools" of the report (tool and model, stages, how the results were checked, limits) was put to the owner, who confirmed it as written; the draft note is replaced by the date of the confirmation. Slide 12 of the outline uses it.
