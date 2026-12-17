@@ -62,7 +62,7 @@ control and the risk register.
   in `docs/evidence/phase2/a3-failing-test.txt`; the switch of the forms to the new data layer was moved
   from phase 4 to phase 6 so that each form changes once; PBKDF2 hashing was moved from phase 7 to
   phase 6 because the new login needed it.
-- **Traceability.** Eleven pull requests, one per phase plus one that recorded the first release;
+- **Traceability.** Twelve pull requests, one per phase plus one that recorded the first release;
   every step is one or a few Conventional Commits that build and start.
 
 ## 4. Legacy analysis
@@ -121,7 +121,7 @@ and with every deviation, is [`docs/PROGRESS.md`](../PROGRESS.md).
 | 7 Security | #8 | PBKDF2 hashing, stored sign-in throttle, password length, a test for every permission, Dependabot, CodeQL, threat model |
 | 8 Containers | #9 | Multi-stage `Dockerfile`, `docker-compose.yml`, CI job |
 | 9 CI and releases | #10, #11 | Four check jobs and a release job; release `v2.0.45` |
-| 10 Evaluation | open | Metrics after, evaluation, architecture, this report |
+| 10 Evaluation | #12 | Metrics after, evaluation, architecture, this report; S9 (outdated runtime) fixed |
 
 The target architecture is described in [`docs/architecture.md`](../architecture.md):
 `WinForms -> Presentation -> Core`, `Data -> Core`, `Infrastructure -> Core`, with a test for
