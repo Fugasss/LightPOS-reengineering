@@ -165,7 +165,16 @@ public sealed class LegacyImporterTests : IDisposable
     {
         await using (var existing = await TestDatabase.CreateAsync(Ct))
         {
-            File.Copy(existing.Path, TargetPath);
+            // Not File.Copy: the database is in WAL mode and its pooled connection is still open, so
+            // part of it is in the -wal file, and a ClearAllPools of a test running in parallel can
+            // checkpoint into the main file while it is copied, which gave a malformed copy in CI.
+            // VACUUM INTO writes a complete, consistent copy whatever the journal and the pool do.
+            await using var connection = new SqliteConnection($"Data Source={existing.Path};Pooling=False");
+            await connection.OpenAsync(Ct);
+            await using var vacuum = connection.CreateCommand();
+            vacuum.CommandText = "VACUUM INTO $target";
+            vacuum.Parameters.AddWithValue("$target", TargetPath);
+            await vacuum.ExecuteNonQueryAsync(Ct);
         }
 
         var before = Hash(TargetPath);
