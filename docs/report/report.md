@@ -142,9 +142,9 @@ shows data and raises events.
   tests) and `release`. CodeQL runs separately.
 - **Manual checks.** The owner ran the application by hand during phase 6 and reported the UI
   defects the tests had missed, among them the cash window that showed only a keypad (F1) and a
-  cut-off card button; both were fixed and are covered by tests. On release `v2.0.57` the owner started
-  the `.exe` and completed a cash sale; the ZIP form was checked by the CI self-test only
-  (`docs/evidence/phase10/owner-manual-check.txt`).
+  cut-off card button; both were fixed and are covered by tests. The owner completed a cash sale with
+  both release forms: the `.exe` of `v2.0.57` and the ZIP of `v2.0.66`, which has the same
+  application (`docs/evidence/phase10/owner-manual-check.txt`).
 - **Success criteria.** SC1 to SC8 with their evidence are in
   [`docs/evaluation.md`](../evaluation.md#success-criteria).
 
@@ -203,7 +203,7 @@ The detail is in [`docs/evaluation.md`](../evaluation.md#what-got-worse-and-why)
   analyzers; the new projects have none.
 
 Limitations: the 2018 window layout without DPI awareness; Presentation coverage of 75.4 %; A7
-partly fixed; release files not code-signed; the ZIP form of the release was not started by hand.
+partly fixed; release files not code-signed.
 
 The roadmap for further work is in [`docs/modernization.md`](../modernization.md#roadmap).
 

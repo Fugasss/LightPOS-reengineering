@@ -38,7 +38,7 @@ Infrastructure 302, Migrator 92 and PaymentMock 161 lines.
 | ID | Criterion | Status | Evidence |
 |---|---|---|---|
 | SC1 | A clean clone builds with one command | **met** | CI builds every push on fresh runners: run 49758965474 passed all five jobs (`docs/evidence/phase9/release-2.0.45.txt`); the compose commands ran on a fresh clone (`docs/evidence/phase8/compose-acceptance.txt`); the documented commands ran on a fresh clone (`docs/evidence/after/clean-clone.txt`) |
-| SC2 | A cash and a mock card sale can be completed and are stored | **met** | `PaymentSaleTests` (card through both MOCK terminals), `RepositoryTests.ServicesOnTheDataLayer_StoreAndReadEverything` (cash), `--self-test` of both release files (`release-2.0.45.txt`). The owner ran the application by hand and reported two UI defects, both fixed; the owner started the `.exe` of release `v2.0.57` and completed a cash sale (`docs/evidence/phase10/owner-manual-check.txt`) |
+| SC2 | A cash and a mock card sale can be completed and are stored | **met** | `PaymentSaleTests` (card through both MOCK terminals), `RepositoryTests.ServicesOnTheDataLayer_StoreAndReadEverything` (cash), `--self-test` of both release files (`release-2.0.45.txt`). The owner ran the application by hand and reported two UI defects, both fixed; the owner completed a cash sale with the `.exe` of `v2.0.57` and with the ZIP of `v2.0.66` (`docs/evidence/phase10/owner-manual-check.txt`) |
 | SC3 | All confirmed defects fixed, each with a regression test | **met, one partly** | `docs/FINDINGS.md`: 30 findings of the analysis and 2 found later (S8, S9) are fixed; A7 is partly fixed (three drawing fallbacks remain) |
 | SC4 | No known vulnerable packages, transitive included | **met** | `vulnerable-packages.txt`: 0; the `security` job checks every push. The runtime is not a package: release `v2.0.45` bundles runtime 10.0.9, which misses seven security releases (S9). Fixed after the release (runtime 10.0.16, `docs/evidence/phase10/`), and the `security` job now checks the runtime too; `v2.0.45` itself stays affected |
 | SC5 | Line coverage of Core, Data and Presentation at least 85 % together | **met** | Unit run 88.7 % for Core with Presentation, integration run 92.0 % for Data, each gated at 85 % in CI (`coverage.txt`) |
@@ -73,6 +73,6 @@ Infrastructure 302, Migrator 92 and PaymentMock 161 lines.
 - The release files are not code-signed.
 - The database, receipts and logs are plain files of the Windows account
   (`docs/threat-model.md`).
-- The manual checks in the Windows UI were done by the owner during phase 6 and on the `.exe` of
-  release `v2.0.57` (a cash sale); the ZIP form of the release was checked by the CI self-test
-  only.
+- The manual checks in the Windows UI were done by the owner during phase 6 and on both release
+  forms: the `.exe` of `v2.0.57` and the ZIP of `v2.0.66` (same application), each with a cash
+  sale.

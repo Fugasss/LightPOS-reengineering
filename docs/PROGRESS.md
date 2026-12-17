@@ -227,7 +227,7 @@ Notes:
 - [x] 1. `ci.yml` with `test-linux`, `test-windows`, `security`, `containers`
 - [x] 2. `release` job: single-file `.exe` and ZIP, self-test, checksums
 - [x] 3. Branch protection requested from the owner (2026-12-16, in the session report; the owner decides)
-- [ ] Acceptance: the merge publishes a release, the owner starts both assets
+- [x] Acceptance: the merge publishes a release, the owner starts both assets (the `.exe` of `v2.0.57` and the ZIP of `v2.0.66`, see phase 10 notes)
 
 Notes:
 
@@ -274,3 +274,4 @@ Notes:
 - Owner's manual check (2026-12-17): the owner started `LightPOS-2.0.57-win-x64.exe` and completed a cash sale; the ZIP form was not started by hand. Recorded in `docs/evidence/phase10/owner-manual-check.txt`; SC2 is met without remark, and the evaluation, report and defence notes say what was checked by hand.
 - Flaky test (2026-12-17): the `containers` job on `master` after the documentation-only merge of #14 failed in `LegacyImporterTests.AnUnrelatedExistingTarget_IsLeftAlone` with `SQLite Error 11: 'database disk image is malformed'` (`docs/evidence/phase10/flaky-copy-test-ci.txt`); the same test had passed in that job on the two merges before and in every local run. Cause: the test copied a freshly migrated database with `File.Copy` while its pooled connection was open; EF Core creates SQLite databases in WAL mode, and a `ClearAllPools` from a test class running in parallel can checkpoint into the main file during the copy. The test now takes the copy with `VACUUM INTO` over a connection outside the pool. The race cannot be forced on demand, so there is no failing-before run of the new code; the integration tests passed five times in a row locally. The importer itself was right: it left the damaged target alone, and `lightpos-migrate` reports a `SqliteException` as a failure without a stack trace. The change is in `tests/`, so its merge publishes a release whose application is unchanged.
 - Release (2026-12-17): the merge of #15 (CI run on `14d1c7b`, all five jobs green) published `v2.0.66`; its application is that of `v2.0.57`, only a test changed. `CHANGELOG.md` gives it a section.
+- Owner's manual check of the ZIP (2026-12-17): the owner unpacked the ZIP of `v2.0.66`, started it and completed a cash sale (`docs/evidence/phase10/owner-manual-check.txt`). With the `.exe` of `v2.0.57`, which has the same application, both release forms were started by hand, so the phase 9 acceptance is met. The evaluation, report and defence notes no longer list the ZIP as unchecked.
