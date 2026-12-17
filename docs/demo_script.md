@@ -24,10 +24,12 @@ Windows 10 or 11 with the .NET 10 SDK and the GitHub CLI.
    Start-Process ..\lightpos-legacy\LightPOS\bin\Release\net10.0-windows\LightPOS.exe -WorkingDirectory C:\demo\legacy
    ```
 
-2. The current release, in its own data folder so that the demo starts empty:
+2. The latest release, in its own data folder so that the demo starts empty. Use the latest one,
+   not `v2.0.45`: that first release bundles a .NET runtime with known vulnerabilities (S9).
+   Below, `<version>` stands for its version, as in the file names of the release:
 
    ```powershell
-   gh release download v2.0.45 --repo Fugasss/LightPOS-reengineering --dir C:\demo\release --pattern "*.exe" --pattern SHA256SUMS.txt
+   gh release download --repo Fugasss/LightPOS-reengineering --dir C:\demo\release --pattern "*.exe" --pattern SHA256SUMS.txt
    ```
 
 3. Have both windows ready to start; close everything else.
@@ -40,9 +42,9 @@ Windows 10 or 11 with the .NET 10 SDK and the GitHub CLI.
 | 0:20 | Legacy: sign in as `admin`, Management, add a category `Drinks` with 23 %, then a product `Water`, price `1,50` | "The price field accepts a comma." |
 | 0:50 | Point of sale: the price of Water is a hundred times too high | "F3: the form validated `1,50` but saved the raw text; the invariant culture read the comma as a thousands separator, so 1,50 became 150." |
 | 1:10 | Add it to the cart, Pay, Money: only a keypad, nothing completes the sale | "F1: the cash payment always returned Canceled. No sale could ever be completed." |
-| 1:30 | Close the legacy application. Show `SHA256SUMS.txt` and `(Get-FileHash .\LightPOS-2.0.45-win-x64.exe -Algorithm SHA256).Hash` | "The release is built and tested by CI on every merge: a portable `.exe` and a ZIP, with checksums." |
-| 1:50 | `C:\demo\release\LightPOS-2.0.45-win-x64.exe --Database:Path=C:\demo\release\LightPOS.db`: the first-run window | "The first start asks for an administrator; passwords need 15 characters." |
-| 2:10 | Create the administrator; the login window shows `(2.0.45)` in its title; sign in, add `Drinks` 23 % and `Water` at `1,50` | "Same input as before." |
+| 1:30 | Close the legacy application. Show `SHA256SUMS.txt` and `(Get-FileHash .\LightPOS-<version>-win-x64.exe -Algorithm SHA256).Hash` | "The release is built and tested by CI on every merge: a portable `.exe` and a ZIP, with checksums." |
+| 1:50 | `C:\demo\release\LightPOS-<version>-win-x64.exe --Database:Path=C:\demo\release\LightPOS.db`: the first-run window | "The first start asks for an administrator; passwords need 15 characters." |
+| 2:10 | Create the administrator; the login window shows the version in its title; sign in, add `Drinks` 23 % and `Water` at `1,50` | "Same input as before." |
 | 2:40 | Point of sale: Water costs **1.85 EUR** with tax | "1.50 plus 23 % tax, rounded to cents." |
 | 2:55 | Add two, Pay, Cash, type `5`: the window shows the change, OK | "The cash window now takes the amount, refuses less than the total and shows the change." |
 | 3:20 | The message "Sale 1 completed. Change: 1.31 EUR" | "The sale is stored with its lines, the time and the cashier, and audited." |
