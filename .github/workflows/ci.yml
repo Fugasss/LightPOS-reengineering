@@ -113,6 +113,12 @@ jobs:
           $out
           if ($LASTEXITCODE -ne 0 -or ($out -match 'has the following vulnerable packages')) { exit 1 }
 
+      # The runtime bundled into the release and the runtime image are not NuGet packages, so the
+      # step above cannot see their vulnerabilities (S9).
+      - name: .NET runtime security releases
+        shell: pwsh
+        run: ./scripts/check-dotnet-runtime.ps1
+
   containers:
     # The acceptance commands of docker-compose.yml on a clean checkout: the payment terminal image
     # starts and becomes healthy, and the tests in their own image pass against it.

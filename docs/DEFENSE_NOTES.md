@@ -35,7 +35,7 @@ phase 6 so that every form changes only once.
 Phase 1 confirmed each one with a test or a code search before anything was changed
 ([FINDINGS.md](FINDINGS.md), `docs/evidence/phase1/`). Two hypotheses were wrong in detail (D3,
 D4) and were recorded as "changed"; four new defects (F9 to F12) came up while the legacy fixture
-was built (F11 by reading the code), and S8 later from the permission tests.
+was built (F11 by reading the code), S8 later from the permission tests, and S9 in phase 10.
 
 ## Architecture
 
@@ -158,7 +158,10 @@ operations with only its permission, with every other permission and signed out
 **Did you find anything new?**
 S8: `CreateUser` or `ModifyUser` alone was enough to hand out every permission, own account
 included. The permission tests found it; the failing output is in
-`docs/evidence/phase7/s8-failing-tests.txt`.
+`docs/evidence/phase7/s8-failing-tests.txt`. S9: the pinned SDK shipped runtime 10.0.9, seven
+security releases behind; `v2.0.45` bundles it. The package check cannot see the runtime, so a
+new check compares the SDK and the image with Microsoft's release metadata
+([check-dotnet-runtime.ps1](../scripts/check-dotnet-runtime.ps1)).
 
 **What does the threat model not cover?**
 Whoever controls the Windows account controls the database, receipts, logs and audit log; the

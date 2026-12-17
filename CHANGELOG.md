@@ -24,6 +24,13 @@ The legacy state of the application is tagged `v0-legacy-baseline`
   tests) and for Data (integration tests), instead of 95 % for Core alone.
 - `docs/FINDINGS.md` gives every finding the status and the test of the new code.
 
+### Security
+
+- The .NET SDK is 10.0.405 and the MOCK terminal image runs ASP.NET Core 10.0.16. The release
+  `2.0.45` bundles runtime 10.0.9, which misses seven security releases (S9); the next release
+  bundles 10.0.16. The `security` job now also fails when the pinned SDK or the runtime image
+  misses a security release, which the package check cannot see.
+
 ### Fixed
 
 - 15 compiler warnings in the window code: view events and properties that hide obsolete members

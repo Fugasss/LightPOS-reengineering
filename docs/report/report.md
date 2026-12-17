@@ -19,7 +19,7 @@ acceptance check. The result runs on .NET 10, keeps its windows as passive views
 core, stores its data through EF Core in SQLite, imports the legacy database with a backup and a
 tested way back, and is released by CI as a single `.exe` and a ZIP (`v2.0.45`). All eight
 success criteria are met, two with a remark: the manual sale on the release is still to be done by
-the owner, and one of 31 findings is only partly fixed (`docs/evaluation.md`).
+the owner, and one of 32 findings is only partly fixed (`docs/evaluation.md`).
 
 | | Before | After | Source |
 |---|---|---|---|
@@ -71,14 +71,14 @@ The baseline was measured with `scripts/metrics.ps1` (lizard 1.26.1, InspectCode
 duplication 5.16 %, 3 vulnerable package warnings, no tests
 ([`docs/evidence/baseline/summary.md`](../evidence/baseline/summary.md)).
 
-[`docs/FINDINGS.md`](../FINDINGS.md) lists 31 findings in four groups, each with its evidence and
+[`docs/FINDINGS.md`](../FINDINGS.md) lists 32 findings in four groups, each with its evidence and
 its fix:
 
 | Group | Count | Examples |
 |---|---|---|
 | Functional (F) | 12 | F1 cash payment always cancelled; F3 `1,50` stored as `150`; F9 to F12 found while building the legacy fixture |
 | Data (D) | 4 | D1 a sale has no date; D2 selling a product again moves it from its previous sale |
-| Security (S) | 8 | S1 `BinaryFormatter` configuration; S2 plug-ins loaded from the working directory; S4 weak hashing; S8 found in phase 7 |
+| Security (S) | 9 | S1 `BinaryFormatter` configuration; S2 plug-ins loaded from the working directory; S4 weak hashing; S8 found in phase 7; S9, an outdated .NET runtime, found in phase 10 |
 | Architecture (A) | 7 | A1 no UI pattern; A2 static data access; A3 commit after failure |
 
 Two hypotheses were wrong in detail and are marked "changed": the quantity sold was not stored at
@@ -149,7 +149,7 @@ shows data and raises events.
 ## 8. Security
 
 [`docs/threat-model.md`](../threat-model.md) names the trust boundaries, assets and threats.
-S1 to S8 are fixed, each with the tests named in `docs/FINDINGS.md`:
+S1 to S9 are fixed, each with the tests or checks named in `docs/FINDINGS.md`:
 
 - No deserialisation of untrusted files and no plug-in loading; a test checks every assembly.
 - PBKDF2-HMAC-SHA256 with 600,000 iterations (OWASP Password Storage Cheat Sheet,
@@ -161,6 +161,9 @@ S1 to S8 are fixed, each with the tests named in `docs/FINDINGS.md`:
 - Permissions are checked in the services on every call; `PermissionTests` runs each protected
   operation with only its permission, with every other one and signed out.
 - No vulnerable packages, checked on every push; Dependabot and CodeQL.
+- The .NET runtime bundled into the release is checked against Microsoft's security releases
+  (S9): release `v2.0.45` bundles runtime 10.0.9, which misses seven of them; the SDK is now
+  10.0.405 with runtime 10.0.16, and the next release carries it.
 
 The main limit: whoever controls the Windows account controls the database, receipts and logs.
 

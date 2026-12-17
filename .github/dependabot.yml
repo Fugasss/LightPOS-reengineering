@@ -14,6 +14,14 @@ updates:
       prefix: build
       include: scope
 
+  # The SDK in global.json, which also fixes the runtime that the release bundles (S9).
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+
   # The base images of the Dockerfile, pinned by digest.
   - package-ecosystem: docker
     directory: /

@@ -1,0 +1,44 @@
+# Gate after the S9 fix, run locally 2026-12-17 on Windows 11 with SDK 10.0.405 (runtime 10.0.16).
+# Lines below are copied from the command output; nothing was run in CI yet.
+
+$ dotnet --version
+10.0.405
+
+$ dotnet restore LightPOS.sln --locked-mode
+exit code 0
+
+$ dotnet format LightPOS.sln --verify-no-changes
+exit code 0
+
+$ dotnet build LightPOS.sln -c Release
+    30 Warning(s)
+    0 Error(s)
+exit code 0   (the 30 warnings are the legacy UI code of docs/evaluation.md)
+
+$ dotnet test --solution LightPOS.sln -c Release --no-build
+Test run summary: Passed!
+  total: 342
+  failed: 0
+  succeeded: 342
+
+$ dotnet list LightPOS.sln package --vulnerable --include-transitive
+every project: "has no vulnerable packages given the current sources"
+
+$ docker compose config --quiet
+exit code 0
+
+# Release forms, published as the release job does (BuildNumber=0), into an empty folder each
+$ dotnet publish LightPOS/LightPOS.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=embedded
+exit code 0
+$ dotnet publish LightPOS/LightPOS.csproj -c Release -r win-x64 --self-contained
+exit code 0
+coreclr.dll ProductVersion: 10,0,1626,57010 @Commit: 70751fcf866e05a69b085a8d9e233b5da81aef80
+System.Windows.Forms.dll ProductVersion: 10.0.16+70751fcf866e05a69b085a8d9e233b5da81aef80
+single-file LightPOS.exe --self-test (alone in an empty folder): exit code 0
+folder LightPOS.exe --self-test: exit code 0
+
+# Start check with Database__Path set to a temporary file
+$ scripts/smoke-start.ps1 -ForbiddenTitle none -SettleSeconds 8
+OK: window 'LightPOS - User Login (2.0.0)' after 1 s.
+OK: no 'none' window within 8 s; windows: LightPOS - User Management, LightPOS - User Login (2.0.0).
+(the temporary database was created; the first-run window "User Management" opened)
