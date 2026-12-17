@@ -24,7 +24,8 @@ namespace NickAc.LightPOS.Frontend.Forms.Products
 
         public event EventHandler? SaveChosen;
 
-        public event EventHandler? Closed;
+        // Hides the obsolete Form.Closed on purpose; the view interface names its event Closed.
+        public new event EventHandler? Closed;
 
         public string CategoryName => textBox1.Text;
 

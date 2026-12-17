@@ -1,0 +1,16 @@
+# Tests per project: dotnet test --project <project> -c Release --no-build, 2026-12-16T09:19:05Z, commit c164607
+## tests/LightPOS.UnitTests
+  total: 262
+  failed: 0
+  succeeded: 262
+  skipped: 0
+## tests/LightPOS.IntegrationTests
+  total: 52
+  failed: 0
+  succeeded: 52
+  skipped: 0
+## tests/LightPOS.WinForms.Tests
+  total: 28
+  failed: 0
+  succeeded: 28
+  skipped: 0

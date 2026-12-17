@@ -1,0 +1,21 @@
+# NuGet audit warnings from build.log (NU1901-NU1904)
+
+# dotnet list LightPOS.sln package --vulnerable --include-transitive
+# exit code: 0
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `LightPOS` has no vulnerable packages given the current sources.
+The given project `ModernUIDoneRight` has no vulnerable packages given the current sources.
+The given project `LightPOS.WinForms.Tests` has no vulnerable packages given the current sources.
+The given project `LightPOS.Core` has no vulnerable packages given the current sources.
+The given project `LightPOS.UnitTests` has no vulnerable packages given the current sources.
+The given project `LightPOS.Infrastructure` has no vulnerable packages given the current sources.
+The given project `LightPOS.Data` has no vulnerable packages given the current sources.
+The given project `LightPOS.IntegrationTests` has no vulnerable packages given the current sources.
+The given project `LightPOS.Migrator` has no vulnerable packages given the current sources.
+The given project `LightPOS.PaymentMock` has no vulnerable packages given the current sources.
+The given project `LightPOS.Presentation` has no vulnerable packages given the current sources.

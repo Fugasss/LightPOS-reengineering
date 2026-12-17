@@ -1,6 +1,6 @@
 # Progress
 
-The plan is in [`REENGINEERING_PLAN.md`](REENGINEERING_PLAN.md); the working rules are in [`../CLAUDE.md`](../CLAUDE.md).
+The plan is in [`REENGINEERING_PLAN.md`](REENGINEERING_PLAN.md); the working rules for the assistant are kept locally, outside the repository.
 One line per step. A step is checked only after its acceptance check was run and passed.
 Notes record splits, deviations from the plan and anything that was not run.
 
@@ -238,16 +238,35 @@ Notes:
 
 ## Phase 10: Evaluation and documentation
 
-- [ ] 1. Metrics after, `docs/evidence/after/`
-- [ ] 2. `docs/evaluation.md`
-- [ ] 3. `docs/architecture.md`
-- [ ] 4. `docs/modernization.md`
-- [ ] 5. `CHANGELOG.md`
-- [ ] 6. `docs/demo_script.md`
-- [ ] 7. `docs/DEFENSE_NOTES.md`
-- [ ] 8. `docs/report/report.md` and PDF
-- [ ] 9. "Use of AI tools" section, confirmed by the owner
-- [ ] 10. `docs/presentation_outline.md`
-- [ ] 11. `README.md`
-- [ ] 12. Link check and clean-clone run of every documented command
-- [ ] Acceptance: every number in the documentation is in `docs/evidence/`
+- [x] 1. Metrics after, `docs/evidence/after/`
+- [x] 2. `docs/evaluation.md`
+- [x] 3. `docs/architecture.md`
+- [x] 4. `docs/modernization.md`
+- [x] 5. `CHANGELOG.md`
+- [x] 6. `docs/demo_script.md`
+- [x] 7. `docs/DEFENSE_NOTES.md`
+- [x] 8. `docs/report/report.md` and PDF
+- [x] 9. "Use of AI tools" section, confirmed by the owner
+- [x] 10. `docs/presentation_outline.md`
+- [x] 11. `README.md`
+- [x] 12. Link check and clean-clone run of every documented command
+- [x] Acceptance: every number in the documentation is in `docs/evidence/`
+
+Notes:
+
+- Step 1 (2026-12-16): `scripts/metrics.ps1 -OutDir docs/evidence/after` with the baseline tool versions (lizard 1.26.1, InspectCode 2026.3.1). The first run found 15 compiler warnings in the phase 6 window code, which the WinForms project does not treat as errors; they were fixed (`fix(ui): resolve the compiler warnings of the view code`) and the measurement repeated on that commit. `scripts/metrics-breakdown.ps1` splits lines and complex functions by project (`breakdown.md`); `tests.txt`, `tests-by-project.txt` and `coverage.txt` hold the final test and coverage runs.
+- SC5 correction (2026-12-16): writing the evaluation showed that the phase 9 gate checked only Core (95 %), while SC5 asks for Core, Data and Presentation together at 85 %. `test-linux` now gates the unit-test run (Core and Presentation: 88.7 %) and the integration-test run (Data without the generated migrations: 92.0 %) at 85 % each, so their union is at least 85 % (`docs/evidence/after/coverage.txt`).
+- Step 2 (2026-12-16): `docs/evaluation.md` compares the two measurements, gives SC1 to SC8 their status and evidence, and lists what got worse (size, mean complexity, three new functions above CCN 10, analyzer and InspectCode warnings) with the reason. Writing it found findings still marked "confirmed" although their code had been replaced; they now carry the status and test of the new code, and F10 got the integration test it lacked. The tests and coverage in `docs/evidence/after/` were run again after that test (342 tests).
+- Step 3 (2026-12-16): `docs/architecture.md`: projects and dependencies, the dependency rules with the test that enforces each, the layers, composition and windows, a card sale as a sequence diagram taken from `PointOfSalePresenter.PayAsync` and `SaleService`, the schema and the deployment.
+- Step 4 (2026-12-16): `docs/modernization.md`: five strategies, a weighted decision matrix whose weights and scores are labelled as the author's assessment (totals computed from them: B 455 of 500, then C 350, A 310, D 245, E 240), and a roadmap of nine steps that build on the current layers.
+- Step 5 (2026-12-16): `CHANGELOG.md` now has a section per release in the Keep a Changelog format. `[2.0.45]` states the net change from the legacy baseline, grouped into Added, Changed, Removed, Fixed and Security, instead of the running log of every step that the file had grown into; `[Unreleased]` holds what came after the release. Compare links point to the tags `v0-legacy-baseline` and `v2.0.45`.
+- Step 6 (2026-12-17): `docs/demo_script.md`, about 4.5 minutes: F3 and F1 in the legacy application (commit `51ccabe`, the last one before the windows were rebuilt, because the baseline needs .NET Framework 4.5 build tools), then a cash sale in release `v2.0.45`. Checked: `51ccabe` builds in a fresh worktree and reaches the login window (`smoke-start`); the amounts are those of `SaleServiceTests`; the messages, the receipt folder and the asset names match the code and the release. Not rehearsed: the owner runs through it once on the presentation computer.
+- Step 7 (2026-12-17): `docs/DEFENSE_NOTES.md`, 32 questions in six groups (approach, architecture, data, sales and payments, security, quality and delivery) and the limitations to admit. Checked by script: every linked file and evidence path exists, and every named test exists in `tests/`. The estimate question says plainly that no actual hours were recorded, so the PERT estimates were not compared with reality.
+- Step 8 (2026-12-17): `docs/report/report.md` covers problem, governance, legacy analysis, alternatives, implementation, verification, security, migration and rollback, delivery, what got worse and limitations, and links to the detailed documents. `scripts/build-report.ps1` writes `docs/report/report.pdf`: Markdig 1.6.0 (BSD-2-Clause, in a .NET file-based app pinned on its own, outside the product's central versions) renders the HTML with links pointing to the repository on GitHub, and Edge prints it headless. The section "Use of AI tools" is a draft until the owner confirms it (step 9). Building the script found S9, see below.
+- S9 (2026-12-17), found while building the report script: a .NET file-based app defaults to Native AOT, which pulled `Microsoft.DotNet.ILCompiler` 10.0.9, and NuGet audit refused it (GHSA-p3jp-9v83-76w9, CVE-2026-111497, Brotli decoder). The advisory also covers the runtime packs: the pinned SDK 10.0.301 ships runtime 10.0.9, which release `v2.0.45` bundles and the MOCK terminal image runs, and which misses seven security releases (10.0.10 to 10.0.16). `dotnet list package --vulnerable` cannot see this, because the runtime is not a package reference. New `scripts/check-dotnet-runtime.ps1` reads the SDK of `global.json` and the runtime image of the `Dockerfile` and fails if a later servicing release of the channel fixed security issues; it failed first (`docs/evidence/phase10/s9-failing-check.txt`). Fix: SDK 10.0.405 (runtime 10.0.16), images `sdk:10.0.405` and `aspnet:10.0.16-noble-chiseled` pinned by digest (read from the registry; the same method reproduced both old digests), the check in the `security` job, Dependabot for the SDK. Locally SDK 10.0.405 was unpacked next to 10.0.301 from the official archive after checking its SHA-512; `dotnet.exe` itself was kept because Rider held it open. Gate, both release forms with runtime 10.0.16 and their self-tests, and the start check passed (`docs/evidence/phase10/s9-gate.txt`). Not run: the container build, because Docker was not running; the CI `containers` job builds the new images. `v2.0.45` stays affected; the merge of this phase publishes a release with the new runtime.
+- Step 10 (2026-12-17): `docs/presentation_outline.md`, 13 slides for about 9 minutes with the live demonstration in the middle, the source of every number under its slide, backup slides and speaker notes. Slide 12 takes the "Use of AI tools" section of the report, which waits for the owner's confirmation (step 9).
+- Mock label in the logs (2026-12-17), found while writing the README: the working rules ask for every simulated part to be labelled as a mock in the UI, the README and the logs, but the three log messages of `LightPOS.PaymentMock` began with "Payment". `PaymentMockLogTests.EveryPaymentLogMessage_SaysMock` captures the log of a charge, a repeated request and a key conflict; it failed for all three (`docs/evidence/phase10/mock-log-failing-test.txt`) and passes now. 343 tests pass.
+- Step 11 (2026-12-17): `README.md` follows section 6 of the plan: badges and the payment window capture of phase 6 with its MOCK notice, origin, a before-and-after table whose values come from `docs/evaluation.md`, what changed, quick start, first run, what is mocked, a configuration table read from `ServiceRegistration` and `HttpPaymentGateway`, legacy upgrade, development, documentation index, credits and licence. The author is named by the GitHub handle, which the repository already shows. Every relative link was checked to exist.
+- Step 9 (2026-12-17): the section "Use of AI tools" of the report (tool and model, stages, how the results were checked, limits) was put to the owner, who confirmed it as written; the draft note is replaced by the date of the confirmation. Slide 12 of the outline uses it.
+- Step 12 (2026-12-17): `scripts/check-links.ps1` checks relative links, heading anchors and, with `-External`, web links of every tracked Markdown file; a throwaway repository with a bad path and a bad anchor made it fail as it should. A fresh clone of the pushed branch (commit `625b711`) ran every documented command (`docs/evidence/after/clean-clone.txt`): build, 343 tests, start check, `--self-test`, the legacy import of the fixture and `inspect`, the backup hash, format, vulnerable packages, the runtime check, the report build, the compose config, the hook setting and the demo preparation with the legacy build at `51ccabe`. The link check found `PROGRESS.md` linking to the local-only `CLAUDE.md`, which existed on this computer and so had passed here; the link is gone and the checker now accepts only tracked files. Not complete on the clone: the release download, stopped by hand after 13 minutes of a slow network (it passed in phase 9), and the three compose commands, because Docker was not running; CI ran them on a fresh checkout of the same commit (run 50027076777, all jobs green, the terminal log reads "MOCK payment ..."). Not run: `scripts/metrics.ps1` and the rollback drill, whose outputs are in `docs/evidence/after/` and `docs/evidence/phase6/`.
+- Acceptance (2026-12-17): the measured numbers of README, report, evaluation, defence notes and outline were looked up in `docs/evidence/` (tests per project, coverage, lines, complexity, duplication, warnings, inspections, vulnerable packages, runtime versions, PBKDF2 iterations). One number had no evidence file, the 22 tests that failed in phase 2 before the A3 fix; the report and the defence notes now point to `docs/evidence/phase2/a3-failing-test.txt` instead of quoting it. The estimates (`governance.md`) and the decision matrix (`modernization.md`) are the author's assessment and are labelled so; they are not measurements.

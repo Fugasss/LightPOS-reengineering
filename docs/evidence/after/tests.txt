@@ -1,0 +1,19 @@
+# dotnet test --solution LightPOS.sln -c Release --no-build
+# 2026-12-16T09:19:05Z, commit c164607
+Running tests from tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64)
+Running tests from tests\LightPOS.IntegrationTests\bin\Release\net10.0\LightPOS.IntegrationTests.dll (net10.0|x64)
+Running tests from tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64) passed (756ms)
+tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64) passed (2s 611ms)
+tests\LightPOS.IntegrationTests\bin\Release\net10.0\LightPOS.IntegrationTests.dll (net10.0|x64) passed (5s 419ms)
+
+Test run summary: Passed!
+  tests\LightPOS.UnitTests\bin\Release\net10.0\LightPOS.UnitTests.dll (net10.0|x64) passed (756ms)
+  tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64) passed (2s 611ms)
+  tests\LightPOS.IntegrationTests\bin\Release\net10.0\LightPOS.IntegrationTests.dll (net10.0|x64) passed (5s 419ms)
+
+  total: 342
+  failed: 0
+  succeeded: 342
+  skipped: 0
+  duration: 5s 790ms

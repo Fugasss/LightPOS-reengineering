@@ -46,7 +46,7 @@ user name, password and permissions. Everything the application stores is a file
 | Actions cannot be traced | Sign-ins, failures, blocked attempts, user, catalogue and sale changes are audited with the UTC time (S6) | `AuthenticationServiceTests`, `UserServiceTests`, `CatalogServiceTests`, `SaleServiceTests` |
 | A file planted in the working directory runs code | No `BinaryFormatter` cache and no plug-in loading any more; the legacy backend is removed (S1, S2) | `ArchitectureTests.Application_LoadsNoPluginsAndUsesNoBinaryFormatter` |
 | A card is charged twice after a timeout | The payment id is the idempotency key; after a timeout the client asks for the status instead of charging again | `PaymentMockTests`, `PaymentSaleTests` |
-| A vulnerable or replaced dependency | Lock files with locked restore in CI, vulnerable-package check, actions pinned by commit, Dependabot and CodeQL (S7) | CI workflows |
+| A vulnerable or replaced dependency | Lock files with locked restore in CI, vulnerable-package check, actions pinned by commit, Dependabot and CodeQL (S7); the pinned SDK and runtime image are checked against the .NET security releases (S9) | CI workflows, `scripts/check-dotnet-runtime.ps1` |
 
 ## Limits
 

@@ -13,6 +13,8 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <!-- Line coverage of Data for the gate in CI (MIT). -->
+    <PackageReference Include="coverlet.MTP" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
 

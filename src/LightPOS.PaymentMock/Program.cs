@@ -149,13 +149,14 @@ namespace LightPOS.PaymentMock
         }
 
         // Logs carry the key, amount, currency, status and scenario only; there is no personal or card data.
-        [LoggerMessage(Level = LogLevel.Information, Message = "Payment {Key}: {Status}, {Amount} {Currency}, scenario {Scenario}")]
+        // Each message starts with MOCK so that nobody reading the log takes it for a real payment.
+        [LoggerMessage(Level = LogLevel.Information, Message = "MOCK payment {Key}: {Status}, {Amount} {Currency}, scenario {Scenario}")]
         private static partial void LogCharged(ILogger logger, string key, PaymentStatus status, decimal amount, string currency, Scenario scenario);
 
-        [LoggerMessage(Level = LogLevel.Information, Message = "Payment {Key}: repeated request, answered with the stored status {Status}")]
+        [LoggerMessage(Level = LogLevel.Information, Message = "MOCK payment {Key}: repeated request, answered with the stored status {Status}")]
         private static partial void LogRepeated(ILogger logger, string key, PaymentStatus status);
 
-        [LoggerMessage(Level = LogLevel.Warning, Message = "Payment {Key}: key reused for another amount or currency")]
+        [LoggerMessage(Level = LogLevel.Warning, Message = "MOCK payment {Key}: key reused for another amount or currency")]
         private static partial void LogConflict(ILogger logger, string key);
     }
 }

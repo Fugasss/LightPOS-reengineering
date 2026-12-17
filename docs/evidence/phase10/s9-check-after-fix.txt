@@ -1,0 +1,4 @@
+﻿# scripts/check-dotnet-runtime.ps1 after the fix, 2026-12-17T09:55:12Z, SDK 10.0.405
+OK: SDK 10.0.405 (global.json) bundles runtime 10.0.16; latest 10.0 runtime is 10.0.16.
+OK: Runtime image (Dockerfile) 10.0.16; latest 10.0 runtime is 10.0.16.
+exit code 0
