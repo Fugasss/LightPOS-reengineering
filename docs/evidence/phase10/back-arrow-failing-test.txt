@@ -1,0 +1,42 @@
+﻿# FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt before the fix, 2026-12-17T12:07:12Z, commit d85238d plus the new test
+Running tests from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "ManagementForm") (202ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "MoneyCurrencyForm") (85ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "CurrencyPickerForm") (63ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "ModifyUserForm") (134ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "ModifyProductForm") (70ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "MainMenuForm") (107ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "SelectUserForm") (68ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "UserLoginForm") (69ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "PointOfSaleForm") (121ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+failed LightPOS.WinForms.Tests.FormTests.EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(name: "ModifyCategoryForm") (59ms)
+  from <repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64)
+  Assert.Single() Failure: The collection was empty
+<repo>\tests\LightPOS.WinForms.Tests\bin\Release\net10.0-windows\LightPOS.WinForms.Tests.dll (net10.0|x64) failed with 10 error(s) (2s 843ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 38
+  failed: 10
+  succeeded: 28
+  skipped: 0
+  duration: 3s 042ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

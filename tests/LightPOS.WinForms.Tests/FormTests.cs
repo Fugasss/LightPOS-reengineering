@@ -29,25 +29,55 @@ namespace LightPOS.WinForms.Tests
         {
             Sta.Run(() =>
             {
-                using Form form = name switch
-                {
-                    nameof(UserLoginForm) => new UserLoginForm(),
-                    nameof(SelectUserForm) => new SelectUserForm(),
-                    nameof(ModifyUserForm) => new ModifyUserForm(),
-                    nameof(MainMenuForm) => new MainMenuForm(),
-                    nameof(ManagementForm) => new ManagementForm(),
-                    nameof(PointOfSaleForm) => new PointOfSaleForm(),
-                    nameof(CurrencyPickerForm) => new CurrencyPickerForm(),
-                    nameof(MoneyCurrencyForm) => new MoneyCurrencyForm(),
-                    nameof(ModifyProductForm) => new ModifyProductForm(),
-                    _ => new ModifyCategoryForm(),
-                };
+                using var form = Create(name);
                 form.Opacity = 0;
                 form.Show();
                 Application.DoEvents();
                 form.Close();
             });
         }
+
+        // The windows are full-screen without a title bar, so without this arrow the only way back
+        // to the previous screen was Alt+F4.
+        [Theory]
+        [MemberData(nameof(Forms))]
+        public void EveryForm_HasABackArrowInTheTopLeftCorner_ThatClosesIt(string name)
+        {
+            Sta.Run(() =>
+            {
+                using var owner = new Form { Opacity = 0, ShowInTaskbar = false };
+                owner.Show();
+                using var form = Create(name);
+                form.Opacity = 0;
+                form.Show(owner);
+                Application.DoEvents();
+
+                var back = Assert.Single(form.Controls.Find("backButton", searchAllChildren: true));
+                var bar = ((TemplateForm)form).appBar1;
+                Assert.Same(bar, back.Parent);
+                Assert.True(back.Visible, "The back arrow is hidden.");
+                Assert.True(back.Left < 20 && back.Top >= 0 && back.Bottom <= bar.Height, $"The back arrow is not in the top-left corner: {back.Bounds}.");
+                Assert.True(bar.TextRectangle.Left >= back.Right, $"The title starts at {bar.TextRectangle.Left} and covers the arrow ending at {back.Right}.");
+
+                ((IButtonControl)back).PerformClick();
+                Application.DoEvents();
+                Assert.False(form.Visible, "The back arrow did not close the window.");
+            });
+        }
+
+        private static TemplateForm Create(string name) => name switch
+        {
+            nameof(UserLoginForm) => new UserLoginForm(),
+            nameof(SelectUserForm) => new SelectUserForm(),
+            nameof(ModifyUserForm) => new ModifyUserForm(),
+            nameof(MainMenuForm) => new MainMenuForm(),
+            nameof(ManagementForm) => new ManagementForm(),
+            nameof(PointOfSaleForm) => new PointOfSaleForm(),
+            nameof(CurrencyPickerForm) => new CurrencyPickerForm(),
+            nameof(MoneyCurrencyForm) => new MoneyCurrencyForm(),
+            nameof(ModifyProductForm) => new ModifyProductForm(),
+            _ => new ModifyCategoryForm(),
+        };
 
         [Fact]
         public void PaymentButton_AwayFromTheLeftEdge_StaysInsideItself()
