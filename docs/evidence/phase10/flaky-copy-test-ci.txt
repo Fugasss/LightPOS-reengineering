@@ -1,0 +1,18 @@
+# CI run 50038565422 (master, commit 167fd6a, a documentation-only merge), job containers, 2026-12-17.
+# The same test passed in this job on 1074678 and 4f720dc and in every local run; the failure is a race, see PROGRESS.md.
+
+failed LightPOS.IntegrationTests.LegacyImporterTests.AnUnrelatedExistingTarget_IsLeftAlone (40ms)
+  from /src/tests/LightPOS.IntegrationTests/bin/Release/net10.0/LightPOS.IntegrationTests.dll (net10.0|x64)
+  Assert.Throws() Failure: Exception type was not an exact match
+  Expected: typeof(LightPOS.Data.Legacy.LegacyImportException)
+  Actual:   typeof(Microsoft.Data.Sqlite.SqliteException)
+  ---- Microsoft.Data.Sqlite.SqliteException : SQLite Error 11: 'database disk image is malformed'.
+    at LightPOS.IntegrationTests.LegacyImporterTests.AnUnrelatedExistingTarget_IsLeftAlone() in /src/tests/LightPOS.IntegrationTests/LegacyImporterTests.cs:173
+    --- End of stack trace from previous location ---
+    ----- Inner Stack Trace -----
+    at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+    at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+    at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+    at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+    at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+    at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader()
