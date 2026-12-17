@@ -17,9 +17,9 @@ SHA-256, and there were no tests, CI or releases.
 The application was re-engineered in eleven phases, each ending in a merged pull request with an
 acceptance check. The result runs on .NET 10, keeps its windows as passive views over a layered
 core, stores its data through EF Core in SQLite, imports the legacy database with a backup and a
-tested way back, and is released by CI as a single `.exe` and a ZIP (`v2.0.45`). All eight
-success criteria are met, two with a remark: the manual sale on the release is still to be done by
-the owner, and one of 32 findings is only partly fixed (`docs/evaluation.md`).
+tested way back, and is released by CI as a single `.exe` and a ZIP (first `v2.0.45`, now
+`v2.0.57`). All eight success criteria are met; one of 32 findings is only partly fixed
+(`docs/evaluation.md`).
 
 | | Before | After | Source |
 |---|---|---|---|
@@ -28,7 +28,7 @@ the owner, and one of 32 findings is only partly fixed (`docs/evaluation.md`).
 | Vulnerable package warnings | 3 | 0 | `vulnerable-packages.txt` (baseline, after) |
 | `DataManager.` calls in the UI project | 32 | 0 | `datamanager-calls.txt` (baseline, after) |
 | A sale can be completed | no (F1, F2, F9) | cash and MOCK card | `docs/FINDINGS.md`, `docs/evidence/phase9/release-2.0.45.txt` |
-| Releases | none | `v2.0.45`, built and self-tested by CI | `docs/evidence/phase9/release-2.0.45.txt` |
+| Releases | none | `v2.0.45`, then `v2.0.57` with runtime 10.0.16, built and self-tested by CI | `docs/evidence/phase9/release-2.0.45.txt`, `docs/evidence/phase10/release-2.0.57.txt` |
 
 ## 2. Problem
 
@@ -142,8 +142,9 @@ shows data and raises events.
   tests) and `release`. CodeQL runs separately.
 - **Manual checks.** The owner ran the application by hand during phase 6 and reported the UI
   defects the tests had missed, among them the cash window that showed only a keypad (F1) and a
-  cut-off card button; both were fixed and are covered by tests. The final manual checklist on the
-  release is open.
+  cut-off card button; both were fixed and are covered by tests. On release `v2.0.57` the owner started
+  the `.exe` and completed a cash sale; the ZIP form was checked by the CI self-test only
+  (`docs/evidence/phase10/owner-manual-check.txt`).
 - **Success criteria.** SC1 to SC8 with their evidence are in
   [`docs/evaluation.md`](../evaluation.md#success-criteria).
 
@@ -202,8 +203,7 @@ The detail is in [`docs/evaluation.md`](../evaluation.md#what-got-worse-and-why)
   analyzers; the new projects have none.
 
 Limitations: the 2018 window layout without DPI awareness; Presentation coverage of 75.4 %; A7
-partly fixed; release files not code-signed; the final manual checklist on the release is the
-owner's and still open.
+partly fixed; release files not code-signed; the ZIP form of the release was not started by hand.
 
 The roadmap for further work is in [`docs/modernization.md`](../modernization.md#roadmap).
 

@@ -207,5 +207,5 @@ The mock payment terminal and the test run; the desktop application itself stays
 - A7 is only partly fixed: three drawing fallbacks still swallow exceptions.
 - The release is not code-signed; SmartScreen warns on first start.
 - Legacy sales keep only their totals, because the legacy schema had nothing more.
-- The final manual checklist on the release is the owner's and is listed as open in
-  [PROGRESS.md](PROGRESS.md).
+- Of the release, only the `.exe` was started by hand (a cash sale on `v2.0.57`); the ZIP form
+  was checked by the CI self-test only.
